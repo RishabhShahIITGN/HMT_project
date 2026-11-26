@@ -1,10 +1,10 @@
-# Two-Chamber Pin Fin Heat Transfer Optimization
+# Two-Chamber Pin Fin Heat Transfer Optimization & Error Propagation
 
 [![GitHub Pages](https://img.shields.io/badge/Live_Demo-GitHub_Pages-blue?style=flat&logo=github)](https://rishabhshahiitgn.github.io/HMT_project/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Field](https://img.shields.io/badge/Discipline-Heat_%26_Mass_Transfer-orange.svg)]()
 
-An interactive engineering web application and thermodynamic solver for optimizing the insertion depth ($d$) of an aluminum pin fin spanning between two forced-convection wind-tunnel chambers separated by an insulating partition wall.
+An interactive engineering web application, thermodynamic solver, and **experimental error propagation framework** for optimizing the insertion depth ($d$) of an aluminum pin fin spanning between two forced-convection wind-tunnel chambers separated by an insulating partition wall.
 
 Developed for the **Heat & Mass Transfer (HMT)** laboratory project at the **Indian Institute of Technology Gandhinagar (IITGN)**.
 
@@ -14,22 +14,28 @@ Developed for the **Heat & Mass Transfer (HMT)** laboratory project at the **Ind
 
 Given:
 - A cylindrical **Aluminum 6082** pin fin of total length $L = 100\text{ mm}$ and outer diameter $D = 19.52\text{ mm}$.
-- An insulating separation layer of thickness $t_{wall} = 6.0\text{ mm}$ isolating the two chambers.
+- An insulating separation layer of thickness $t_{\text{wall}} = 6.0\text{ mm}$ isolating the two chambers.
 - **Hot Chamber**: Steady-state air temperature $T_1$ and cross-flow velocity $v_1$.
 - **Cold Chamber**: Steady-state air temperature $T_2$ and cross-flow velocity $v_2$.
+- **Experimental Uncertainties**:
+  - Thermocouple temperature measurement error: $\pm 2.0^\circ\text{C}$ ($\delta T_1 = \pm 2^\circ\text{C}$, $\delta T_2 = \pm 2^\circ\text{C}$)
+  - Anemometer air velocity measurement error: $\pm 5.0\%$ ($\frac{\delta v}{v} = 0.05$)
+  - Vernier caliper least count for dimensions: $\pm 0.02\text{ mm}$ ($\delta L = \delta D = \delta t_{\text{wall}} = \pm 0.02\text{ mm}$)
 
-**Goal**: Determine the **optimum exposed length $d$ in the hot chamber** ($d_{opt,hot}$) that maximizes the steady-state heat transfer rate ($q_{max}$) from the hot chamber into the cold chamber.
+**Goals**:
+1. Determine the **optimum exposed length $d$ in the hot chamber** ($d_{\text{opt,hot}}$) that maximizes the steady-state heat transfer rate ($q_{\text{max}}$).
+2. Perform rigorous **error propagation** via Gauss's Kline-McClintock variance formula to report the **experimental uncertainty $\pm \delta d$** and the resulting **feasible tolerance range $[d_{\min}, d_{\max}]$**.
 
 ---
 
-## ⚙️ Mathematical Modeling & Derivation
+## ⚙️ Mathematical Modeling & Derivations
 
 ### 1. Geometric Parameters
 - Total Rod Length: $L = 100\text{ mm} = 0.100\text{ m}$
 - Rod Outer Diameter: $D = 19.52\text{ mm} = 0.01952\text{ m}$
-- Partition Thickness: $t_{wall} = 6.0\text{ mm} = 0.006\text{ m}$
+- Partition Thickness: $t_{\text{wall}} = 6.0\text{ mm} = 0.006\text{ m}$
 - Effective Exposed Convective Length:
-  $$L_{eff} = L - t_{wall} = 100 - 6 = 94.0\text{ mm} = 0.094\text{ m}$$
+  $$L_{\text{eff}} = L - t_{\text{wall}} = 100 - 6 = 94.0\text{ mm} = 0.094\text{ m}$$
 - Cross-Sectional Area:
   $$A_c = \frac{\pi D^2}{4} = 2.993 \times 10^{-4}\text{ m}^2$$
 - Perimeter:
@@ -38,7 +44,7 @@ Given:
 ---
 
 ### 2. Forced Convection: Churchill-Bernstein Correlation
-For cross-flow across a circular cylinder, the convection coefficient $h$ is calculated using the Churchill-Bernstein correlation:
+For external cross-flow over a circular cylinder, the convection coefficient $h$ is calculated from the Churchill-Bernstein correlation:
 
 $$Re_D = \frac{v D}{\nu}$$
 
@@ -46,93 +52,88 @@ $$Nu_D = 0.3 + \frac{0.62 \cdot Re_D^{1/2} \cdot Pr^{1/3}}{\left[1 + \left(\frac
 
 $$h = \frac{Nu_D \cdot k_f}{D}$$
 
-Fluid properties ($\rho, \mu, \nu, k_f, Pr$) for dry air are evaluated dynamically at each chamber's steady-state temperature using Sutherland's law and temperature-dependent polynomial fits.
+Fluid thermophysical properties ($\rho, \mu, \nu, k_f, Pr$) for dry air are evaluated dynamically at each chamber's steady-state temperature using Sutherland's law and temperature polynomial fits.
 
 ---
 
-### 3. Pin Fin Parameters
+### 3. Pin Fin Parameters & Series Thermal Resistance
 For each chamber $i \in \{1, 2\}$:
 - Fin decay parameter:
   $$m_i = \sqrt{\frac{h_i P}{k A_c}} = \sqrt{\frac{4 h_i}{k D}}$$
 - Characteristic fin factor:
   $$M_i = \sqrt{h_i P k A_c}$$
 
----
-
-### 4. Thermal Resistance Network
-The heat flow travels through three thermal resistances in series:
-1. **Hot-Side Fin Resistance**:
-   $$R_1(d) = \frac{1}{M_1 \tanh(m_1 d)}$$
-2. **Separation Wall Axial Conduction Resistance**:
-   $$R_{wall} = \frac{t_{wall}}{k A_c}$$
-3. **Cold-Side Fin Resistance**:
-   $$R_2(L_{eff} - d) = \frac{1}{M_2 \tanh(m_2 (L_{eff} - d))}$$
-
-Total Series Resistance:
-$$R_{total}(d) = R_1(d) + R_{wall} + R_2(L_{eff} - d)$$
-
-Heat Transfer Rate:
-$$q(d) = \frac{T_1 - T_2}{R_{total}(d)}$$
+Heat travels through three thermal resistances in series:
+$$R_{\text{total}}(d) = R_1(d) + R_{\text{wall}} + R_2(L_{\text{eff}} - d) = \frac{1}{M_1 \tanh(m_1 d)} + \frac{t_{\text{wall}}}{k A_c} + \frac{1}{M_2 \tanh(m_2 (L_{\text{eff}} - d))}$$
 
 ---
 
-### 5. Calculus Optimization for $d_{opt,hot}$
-To maximize $q(d)$, we minimize $R_{total}(d)$ by differentiating with respect to $d$:
+### 4. Calculus Optimization for $d_{\text{opt,hot}}$
+Setting $\frac{d R_{\text{total}}}{dd} = 0$:
 
-$$\frac{d R_{total}}{dd} = -\frac{m_1}{M_1 \sinh^2(m_1 d)} + \frac{m_2}{M_2 \sinh^2(m_2 (L_{eff} - d))} = 0$$
+$$\sinh(m_1 d) = \sinh(m_2 (L_{\text{eff}} - d)) \implies m_1 \cdot d = m_2 \cdot (L_{\text{eff}} - d)$$
 
-Because $\frac{m_1}{M_1} = \frac{m_2}{M_2} = \frac{1}{k A_c}$, the factors cancel:
+Solving directly for $d_{\text{opt,hot}}$:
 
-$$\sinh(m_1 d) = \sinh(m_2 (L_{eff} - d)) \implies m_1 \cdot d = m_2 \cdot (L_{eff} - d)$$
+$$d_{\text{opt,hot}} = \frac{m_2}{m_1 + m_2} L_{\text{eff}} = \frac{\sqrt{h_2}}{\sqrt{h_1} + \sqrt{h_2}} L_{\text{eff}} = \frac{L_{\text{eff}}}{1 + \sqrt{\frac{h_1}{h_2}}}$$
 
-Solving for $d$ ($d_{opt,hot}$):
+Complementary cold-chamber length:
+$$d_{\text{opt,cold}} = L_{\text{eff}} - d_{\text{opt,hot}} = \frac{L_{\text{eff}}}{1 + \sqrt{\frac{h_2}{h_1}}}$$
 
-$$d_{opt,hot} = \frac{m_2}{m_1 + m_2} L_{eff} = \frac{\sqrt{h_2}}{\sqrt{h_1} + \sqrt{h_2}} L_{eff} = \frac{L_{eff}}{1 + \sqrt{\frac{h_1}{h_2}}}$$
+---
 
-And the complementary length in the cold chamber:
+### 5. Experimental Error Propagation (Kline-McClintock Method)
 
-$$d_{opt,cold} = L_{eff} - d_{opt,hot} = \frac{L_{eff}}{1 + \sqrt{\frac{h_2}{h_1}}}$$
+The standard uncertainty $\sigma_d$ is propagated from all experimental variables using the Gauss error formula:
+
+$$\sigma_d = \sqrt{ \sum_{i} \left( \frac{\partial d}{\partial x_i} \delta x_i \right)^2 }$$
+
+where $x_i \in \{T_1, T_2, v_1, v_2, L, D, t_{\text{wall}}\}$.
+
+#### Typical Baseline Uncertainty Budget ($T_1=45^\circ\text{C}, T_2=25^\circ\text{C}, v_1=2\text{ m/s}, v_2=1\text{ m/s}$):
+| Variable ($x_i$) | Nominal Value | Instrument Error ($\delta x_i$) | Error Contribution ($|c_i|$) | Variance Share (%) |
+|---|---|---|---|---|
+| **Hot Velocity ($v_1$)** | $2.0\text{ m/s}$ | $\pm 0.10\text{ m/s}$ ($\pm 5\%$) | $\pm 0.301\text{ mm}$ | **50.8%** |
+| **Cold Velocity ($v_2$)** | $1.0\text{ m/s}$ | $\pm 0.05\text{ m/s}$ ($\pm 5\%$) | $\pm 0.296\text{ mm}$ | **49.1%** |
+| **Rod Length ($L$)** | $100.0\text{ mm}$ | $\pm 0.02\text{ mm}$ (Vernier LC) | $\pm 0.009\text{ mm}$ | **0.05%** |
+| **Wall Thickness ($t_{\text{wall}}$)** | $6.0\text{ mm}$ | $\pm 0.02\text{ mm}$ (Vernier LC) | $\pm 0.009\text{ mm}$ | **0.05%** |
+| **Hot Temp ($T_1$)** | $45.0^\circ\text{C}$ | $\pm 2.0^\circ\text{C}$ (Thermocouple) | $\pm 0.005\text{ mm}$ | **0.01%** |
+| **Cold Temp ($T_2$)** | $25.0^\circ\text{C}$ | $\pm 2.0^\circ\text{C}$ (Thermocouple) | $\pm 0.004\text{ mm}$ | **0.01%** |
+| **Diameter ($D$)** | $19.52\text{ mm}$ | $\pm 0.02\text{ mm}$ (Vernier LC) | $\pm 0.0001\text{ mm}$ | **< 0.01%** |
+
+#### Key Experimental Findings:
+1. **Optimum Insertion Length**: $d = 42.88 \pm 0.42\text{ mm}$ ($\pm 0.99\%$).
+2. **Recommended $1\sigma$ Range**: $[42.46\text{ mm} — 43.31\text{ mm}]$.
+3. **Worst-Case Conservative Bounds**: $[42.26\text{ mm} — 43.51\text{ mm}]$.
+4. **Dominant Source of Uncertainty**: Air velocity measurements contribute **~99.9%** of the total variance in $d$, because $d$ is governed by $\sqrt{h_1 / h_2} \propto (v_1 / v_2)^{0.25}$.
+5. **Temperature Influence**: Thermocouple errors cancel out in the ratio $\sqrt{h_1 / h_2}$, but propagate directly into the overall driving potential $\Delta T = T_1 - T_2$, giving an uncertainty of $\pm 14.1\%$ in the maximum heat transfer rate ($q_{\text{max}} = 0.795 \pm 0.112\text{ W}$).
 
 ---
 
 ## 💻 Web Application Features
 
-1. **Live Synchronized Inputs**:
-   - $T_1, T_2$: Hot and cold steady-state temperatures (°C).
-   - $v_1, v_2$: Hot and cold air velocities (m/s).
-   - Sliders and number inputs with instant recalculation.
-2. **Hero Result Display**:
-   - Prominently showcases the exact optimum $d$ in the hot chamber (in mm and meters).
-   - Shows $d_{cold}$, $q_{max}$ (Watts), and minimum thermal resistance ($K/W$).
-3. **Interactive 2D Scaled Apparatus Schematic**:
-   - Vector SVG cross-section of the two chambers and 6 mm partition wall.
-   - Dynamic rod vertical positioning based on $d_{opt,hot}$ and $d_{opt,cold}$.
-   - Realistic thermal color gradient along the pin fin.
-   - Airflow arrows and dimension callout lines.
-4. **Interactive Plots (Chart.js)**:
-   - $q(d)$ vs $d$: Parabolic heat transfer curve displaying the optimum peak.
-   - $R_{total}(d)$ vs $d$: Series resistance breakdown showing the resistance minimum.
-   - $T(y)$ Profile: Axial temperature distribution along the rod from hot tip to cold tip.
-5. **Full Thermodynamic Summary Table**:
-   - Live parameter listing matching laboratory report standards (Re, Nu, h, m, M, R, etc.).
-6. **Zero-Build Architecture**:
-   - Built with pure HTML5, Tailwind CSS, Vanilla JS, KaTeX, and Chart.js.
-   - Hosted effortlessly on GitHub Pages without bundler dependencies.
+1. **Live Synchronized Controls**: Real-time sliders and number boxes for temperatures, air velocities, and instrument error tolerances.
+2. **Comprehensive Hero Callout**: Displays nominal $d$, $\pm \delta d$, standard range $[d_{\min}, d_{\max}]$, and worst-case bounds.
+3. **Interactive Scaled 2D SVG Schematic**: Displays the hot duct, 6 mm separation wall, and cold duct, with dynamic vertical shifting of the pin fin and visual tolerance band indicators.
+4. **Interactive Charts (Chart.js)**:
+   - $q(d)$ vs $d$ with shaded uncertainty confidence band.
+   - $R_{\text{total}}(d)$ series resistance curve.
+   - Axial temperature distribution $T(y)$ from tip to tip.
+5. **Full Uncertainty Budget & Parameter Table**: Parameter-by-parameter sensitivity analysis and variance breakdown.
+6. **Print / Lab Report Generator**: One-click print styling for reports.
 
 ---
 
 ## 🚀 Running Locally
-
-Clone the repository and open `index.html` in any modern web browser:
 
 ```bash
 git clone https://github.com/RishabhShahIITGN/HMT_project.git
 cd HMT_project
 python3 -m http.server 8000
 ```
-Open `http://localhost:8000` in your browser.
+Open `http://localhost:8000` in your web browser.
 
-Alternatively, run the standalone Python solver for verification:
+Or run the offline Python validation solver:
 ```bash
 python3 simulation.py
 ```
