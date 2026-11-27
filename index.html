@@ -829,40 +829,205 @@
         </table>
       </div>
 
-      <!-- Analytical Calculus Proof Box -->
-      <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-5 space-y-4">
-        <h3 class="text-xs font-bold uppercase tracking-wider text-amber-300 flex items-center gap-2">
-          <i data-lucide="award" class="w-4 h-4 text-amber-400"></i> Calculus Derivation & Error Propagation Formula
-        </h3>
-        <p class="text-xs text-slate-300 leading-relaxed">
-          The total thermal resistance of the two-chamber system is given by the series sum:
-        </p>
-        <div class="text-xs text-center bg-slate-900/90 py-3 px-4 rounded-lg border border-slate-800 text-slate-200 overflow-x-auto">
-          $$R_{\text{total}}(d) = \frac{1}{M_1 \tanh(m_1 d)} + \frac{t_{\text{wall}}}{k A_c} + \frac{1}{M_2 \tanh(m_2 (L_{\text{eff}} - d))}$$
+      <!-- Governing Equations, Analytical Calculus Proof & Error Propagation -->
+      <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl">
+        <div class="border-b border-slate-800 pb-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h3 class="text-sm sm:text-base font-bold uppercase tracking-wider text-amber-300 flex items-center gap-2.5">
+              <i data-lucide="book-open" class="w-5 h-5 text-amber-400"></i>
+              Governing Equations, Calculus Derivation & Error Propagation
+            </h3>
+            <span class="px-2.5 py-1 rounded-md text-[11px] font-mono font-semibold bg-amber-500/10 text-amber-300 border border-amber-500/30">
+              Conjugate Heat Transfer & Uncertainty Analysis
+            </span>
+          </div>
+          <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+            Complete mathematical formulation connecting experimental micromanometer aerodynamics, cross-flow boundary layer correlations (Churchill-Bernstein), extended surface conduction-convection, analytical calculus optimization for insertion length, and Kline-McClintock multi-variable uncertainty propagation.
+          </p>
         </div>
-        <p class="text-xs text-slate-300 leading-relaxed">
-          To maximize the heat transfer rate $q(d) = \Delta T / R_{\text{total}}(d)$, we differentiate $R_{\text{total}}(d)$ with respect to $d$ and set the derivative to zero:
-        </p>
-        <div class="text-xs text-center bg-slate-900/90 py-3 px-4 rounded-lg border border-slate-800 text-slate-200 overflow-x-auto">
-          $$\frac{d R_{\text{total}}}{dd} = -\frac{m_1}{M_1 \sinh^2(m_1 d)} + \frac{m_2}{M_2 \sinh^2(m_2 (L_{\text{eff}} - d))} = 0$$
-        </div>
-        <p class="text-xs text-slate-300 leading-relaxed">
-          Because $m_1 / M_1 = m_2 / M_2 = 1 / (k \cdot A_c)$, the prefactors cancel identically, leaving:
-        </p>
-        <div class="text-xs text-center bg-slate-900/90 py-3 px-4 rounded-lg border border-slate-800 text-amber-300 font-bold overflow-x-auto">
-          $$\sinh(m_1 d) = \sinh(m_2 (L_{\text{eff}} - d)) \implies m_1 \cdot d = m_2 \cdot (L_{\text{eff}} - d)$$
-        </div>
-        <p class="text-xs text-slate-300 leading-relaxed">
-          Solving directly for the optimum length in the hot chamber $d$:
-        </p>
-        <div class="text-xs text-center bg-slate-900/90 py-3 px-4 rounded-lg border border-slate-800 text-emerald-300 font-bold overflow-x-auto">
-          $$d_{\text{opt,hot}} = \frac{m_2}{m_1 + m_2} L_{\text{eff}} = \frac{\sqrt{h_2}}{\sqrt{h_1} + \sqrt{h_2}} L_{\text{eff}} = \frac{L_{\text{eff}}}{1 + \sqrt{\frac{h_1}{h_2}}}$$
-        </div>
-        <p class="text-xs text-slate-300 leading-relaxed">
-          The propagated uncertainty $\delta d$ is computed via Gauss's Kline-McClintock formula:
-        </p>
-        <div class="text-xs text-center bg-slate-900/90 py-3 px-4 rounded-lg border border-slate-800 text-amber-300 font-bold overflow-x-auto">
-          $$\delta d = \sqrt{ \sum_{i} \left( \frac{\partial d}{\partial x_i} \delta x_i \right)^2 }, \quad \text{where } x_i \in \{T_1, T_2, v_1, v_2, L, D, t_{\text{wall}}\}$$
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- 1. Digital Micromanometer & Velocity -->
+          <div class="bg-slate-900/80 border border-slate-800/90 rounded-xl p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-bold text-sky-300 flex items-center gap-2">
+                <i data-lucide="gauge" class="w-4 h-4 text-sky-400"></i> 1. Dynamic Pressure & Air Velocity
+              </h4>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-950/60 text-sky-300 border border-sky-800/50">Bernoulli / Pitot</span>
+            </div>
+            <p class="text-[11px] text-slate-300 leading-relaxed">
+              Air density is calculated from the ideal gas law at local chamber temperature $T_i$ and atmospheric pressure $P_{\text{atm}} = 101.325\text{ kPa}$:
+            </p>
+            <div class="text-xs text-center bg-slate-950/90 py-2.5 px-3 rounded-lg border border-slate-800/80 text-sky-200 overflow-x-auto">
+              $$\rho_i = \frac{P_{\text{atm}}}{R_{\text{spec}} \cdot (T_i + 273.15)}, \quad R_{\text{spec}} = 287.05\text{ J/(kg}\cdot\text{K)}$$
+            </div>
+            <p class="text-[11px] text-slate-300 leading-relaxed">
+              The digital micromanometer measures dynamic differential pressure $\Delta P_i$, converting to air velocity:
+            </p>
+            <div class="text-xs text-center bg-slate-950/90 py-2.5 px-3 rounded-lg border border-slate-800/80 text-sky-200 font-bold overflow-x-auto">
+              $$v_i = \sqrt{\frac{2 \, \Delta P_i}{\rho_i}}$$
+            </div>
+          </div>
+
+          <!-- 2. Reynolds Number in Cross Flow -->
+          <div class="bg-slate-900/80 border border-slate-800/90 rounded-xl p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-bold text-cyan-300 flex items-center gap-2">
+                <i data-lucide="wind" class="w-4 h-4 text-cyan-400"></i> 2. Reynolds Number ($Re_D$)
+              </h4>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-950/60 text-cyan-300 border border-cyan-800/50">Cross-Flow Cylinder</span>
+            </div>
+            <p class="text-[11px] text-slate-300 leading-relaxed">
+              Characterizes the boundary layer regime for cross-flow normal to the Aluminum rod of diameter $D = 19.52\text{ mm}$:
+            </p>
+            <div class="text-xs text-center bg-slate-950/90 py-2.5 px-3 rounded-lg border border-slate-800/80 text-cyan-200 font-bold overflow-x-auto">
+              $$Re_{D,i} = \frac{v_i \cdot D}{\nu(T_i)} = \frac{\rho_i \cdot v_i \cdot D}{\mu(T_i)}$$
+            </div>
+            <p class="text-[11px] text-slate-300 leading-relaxed">
+              Temperature-dependent kinematic viscosity $\nu(T)$ and thermal conductivity $k_f(T)$ are evaluated at the bulk air temperature:
+            </p>
+            <div class="text-xs text-center bg-slate-950/90 py-2.5 px-3 rounded-lg border border-slate-800/80 text-cyan-200 overflow-x-auto">
+              $$\nu(T) \approx 1.33 \times 10^{-5} \left(\frac{T + 273.15}{273.15}\right)^{1.75} \quad [\text{m}^2/\text{s}]$$
+            </div>
+          </div>
+
+          <!-- 3. Churchill-Bernstein Nusselt Number -->
+          <div class="bg-slate-900/80 border border-slate-800/90 rounded-xl p-4 space-y-2.5 md:col-span-2">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-bold text-amber-300 flex items-center gap-2">
+                <i data-lucide="activity" class="w-4 h-4 text-amber-400"></i> 3. Nusselt Number ($Nu_D$) & Convection Coefficient ($h$)
+              </h4>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-950/60 text-amber-300 border border-amber-800/50">Churchill-Bernstein (1977)</span>
+            </div>
+            <p class="text-[11px] text-slate-300 leading-relaxed">
+              Valid across all Reynolds numbers for cross-flow past a circular cylinder ($Re_D \cdot Pr \ge 0.2$):
+            </p>
+            <div class="text-xs text-center bg-slate-950/90 py-3 px-4 rounded-lg border border-slate-800/80 text-amber-200 font-bold overflow-x-auto">
+              $$Nu_{D,i} = 0.3 + \frac{0.62 \, Re_{D,i}^{1/2} \, Pr^{1/3}}{\left[ 1 + \left(\frac{0.4}{Pr}\right)^{2/3} \right]^{1/4}} \left[ 1 + \left( \frac{Re_{D,i}}{282{,}000} \right)^{5/8} \right]^{4/5}$$
+            </div>
+            <p class="text-[11px] text-slate-300 leading-relaxed">
+              The external forced convection heat transfer coefficient $h_i$ is then directly computed by:
+            </p>
+            <div class="text-xs text-center bg-slate-950/90 py-2.5 px-3 rounded-lg border border-slate-800/80 text-amber-300 font-bold overflow-x-auto">
+              $$h_i = \frac{Nu_{D,i} \cdot k_{f,i}}{D} \quad \left[\text{W}/(\text{m}^2\cdot\text{K})\right]$$
+            </div>
+          </div>
+
+          <!-- 4. Conjugate Fin Parameters -->
+          <div class="bg-slate-900/80 border border-slate-800/90 rounded-xl p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-bold text-emerald-300 flex items-center gap-2">
+                <i data-lucide="layers" class="w-4 h-4 text-emerald-400"></i> 4. Fin Parameters ($m$ and $M$)
+              </h4>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-950/60 text-emerald-300 border border-emerald-800/50">Extended Surface</span>
+            </div>
+            <p class="text-[11px] text-slate-300 leading-relaxed">
+              For a solid circular rod, cross-sectional area $A_c = \frac{\pi D^2}{4}$ and perimeter $P = \pi D$. The fin decay parameter is:
+            </p>
+            <div class="text-xs text-center bg-slate-950/90 py-2.5 px-3 rounded-lg border border-slate-800/80 text-emerald-200 font-bold overflow-x-auto">
+              $$m_i = \sqrt{\frac{h_i \cdot P}{k \cdot A_c}} = \sqrt{\frac{4 h_i}{k D}} \quad [\text{m}^{-1}]$$
+            </div>
+            <p class="text-[11px] text-slate-300 leading-relaxed">
+              The characteristic conductance coefficient $M_i$ establishes thermal current capacity:
+            </p>
+            <div class="text-xs text-center bg-slate-950/90 py-2.5 px-3 rounded-lg border border-slate-800/80 text-emerald-200 font-bold overflow-x-auto">
+              $$M_i = \sqrt{h_i P k A_c} = k A_c m_i = \frac{\pi}{4} D^2 k m_i \quad [\text{W/K}]$$
+            </div>
+          </div>
+
+          <!-- 5. Series Thermal Resistance Network -->
+          <div class="bg-slate-900/80 border border-slate-800/90 rounded-xl p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-bold text-violet-300 flex items-center gap-2">
+                <i data-lucide="git-commit" class="w-4 h-4 text-violet-400"></i> 5. Dual-Chamber Thermal Resistance
+              </h4>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-violet-950/60 text-violet-300 border border-violet-800/50">Series Network</span>
+            </div>
+            <p class="text-[11px] text-slate-300 leading-relaxed">
+              With partition wall thickness $t_{\text{wall}}$, the effective exposed rod length is $L_{\text{eff}} = L - t_{\text{wall}}$. With insulated tips at the far acrylic boundaries:
+            </p>
+            <div class="text-xs text-center bg-slate-950/90 py-2.5 px-3 rounded-lg border border-slate-800/80 text-violet-200 font-bold overflow-x-auto">
+              $$R_{\text{total}}(d) = \underbrace{\frac{1}{M_1 \tanh(m_1 d)}}_{R_{\text{fin,hot}}} + \underbrace{\frac{t_{\text{wall}}}{k A_c}}_{R_{\text{wall}}} + \underbrace{\frac{1}{M_2 \tanh(m_2 (L_{\text{eff}} - d))}}_{R_{\text{fin,cold}}}$$
+            </div>
+            <p class="text-[11px] text-slate-300 leading-relaxed">
+              The wall conduction resistance $R_{\text{wall}}$ is constant and independent of insertion depth $d$.
+            </p>
+          </div>
+
+          <!-- 6. Calculus Optimization -->
+          <div class="bg-slate-900/80 border border-slate-800/90 rounded-xl p-4 space-y-2.5 md:col-span-2">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-bold text-emerald-300 flex items-center gap-2">
+                <i data-lucide="award" class="w-4 h-4 text-emerald-400"></i> 6. Analytical Calculus Optimization: Minimizing $R_{\text{total}}$
+              </h4>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-950/60 text-emerald-300 border border-emerald-800/50">Optimal Depth Derivation</span>
+            </div>
+            <p class="text-[11px] text-slate-300 leading-relaxed">
+              To maximize cross-chamber heat transfer $q_{\text{rod}}(d) = \frac{T_1 - T_2}{R_{\text{total}}(d)}$, we differentiate $R_{\text{total}}(d)$ with respect to insertion length $d$ and set $\frac{d R_{\text{total}}}{dd} = 0$:
+            </p>
+            <div class="text-xs text-center bg-slate-950/90 py-3 px-4 rounded-lg border border-slate-800/80 text-slate-200 overflow-x-auto">
+              $$\frac{d R_{\text{total}}}{dd} = -\frac{m_1}{M_1 \sinh^2(m_1 d)} + \frac{m_2}{M_2 \sinh^2(m_2 (L_{\text{eff}} - d))} = 0$$
+            </div>
+            <p class="text-[11px] text-slate-300 leading-relaxed">
+              Because $\frac{m_1}{M_1} = \frac{m_2}{M_2} = \frac{1}{k \cdot A_c}$, the material geometric prefactors cancel identically, reducing to:
+            </p>
+            <div class="text-xs text-center bg-slate-950/90 py-2.5 px-4 rounded-lg border border-slate-800/80 text-amber-300 font-bold overflow-x-auto">
+              $$\sinh(m_1 d) = \sinh(m_2 (L_{\text{eff}} - d)) \iff m_1 \cdot d = m_2 \cdot (L_{\text{eff}} - d)$$
+            </div>
+            <p class="text-[11px] text-slate-300 leading-relaxed">
+              Solving explicitly for the optimal hot-chamber insertion depth $d_{\text{opt,hot}}$:
+            </p>
+            <div class="text-xs text-center bg-slate-950/90 py-3 px-4 rounded-lg border border-slate-800/80 text-emerald-300 font-extrabold text-sm overflow-x-auto">
+              $$d_{\text{opt,hot}} = \frac{m_2}{m_1 + m_2} L_{\text{eff}} = \frac{\sqrt{h_2}}{\sqrt{h_1} + \sqrt{h_2}} L_{\text{eff}} = \frac{L_{\text{eff}}}{1 + \sqrt{\frac{h_1}{h_2}}}$$
+            </div>
+            <p class="text-[11px] text-slate-400 leading-relaxed">
+              Physical Insight: The chamber with the <em>lower</em> convective heat transfer coefficient ($h$) requires a <em>longer</em> exposed fin length ($d \propto 1/\sqrt{h}$) to balance the thermal conductance between hot pickup and cold rejection.
+            </p>
+          </div>
+
+          <!-- 7. Heat Transfer Rates: q_rod vs Q_air -->
+          <div class="bg-slate-900/80 border border-slate-800/90 rounded-xl p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-bold text-rose-300 flex items-center gap-2">
+                <i data-lucide="zap" class="w-4 h-4 text-rose-400"></i> 7. Heat Rates: $q_{\text{rod}}$ vs. $\dot{Q}_{\text{air}}$
+              </h4>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-rose-950/60 text-rose-300 border border-rose-800/50">Energy Balance</span>
+            </div>
+            <p class="text-[11px] text-slate-300 leading-relaxed">
+              <strong>Rod Heat Transfer Rate ($q_{\text{rod}}$)</strong>: The cross-chamber conductive-convective heat flow through the Aluminum pin fin:
+            </p>
+            <div class="text-xs text-center bg-slate-950/90 py-2.5 px-3 rounded-lg border border-slate-800/80 text-rose-300 font-bold overflow-x-auto">
+              $$q_{\text{rod,max}} = \frac{T_1 - T_2}{R_{\text{total}}(d_{\text{opt}})} \approx 0.795\text{ W}$$
+            </div>
+            <p class="text-[11px] text-slate-300 leading-relaxed">
+              <strong>Bulk Air Sensible Duty ($\dot{Q}_{\text{air}}$)</strong>: Total power delivered by the room heater to maintain steady airflow:
+            </p>
+            <div class="text-xs text-center bg-slate-950/90 py-2.5 px-3 rounded-lg border border-slate-800/80 text-rose-200 overflow-x-auto">
+              $$\dot{Q}_{\text{air}} = \dot{m} C_p (T_1 - T_{\text{amb}}) = \rho_1 A_{\text{duct}} v_1 C_p (T_1 - T_{\text{amb}}) \approx 500\text{--}650\text{ W}$$
+            </div>
+          </div>
+
+          <!-- 8. Kline-McClintock Error Propagation -->
+          <div class="bg-slate-900/80 border border-slate-800/90 rounded-xl p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-bold text-amber-300 flex items-center gap-2">
+                <i data-lucide="scale" class="w-4 h-4 text-amber-400"></i> 8. Kline-McClintock Uncertainty Propagation
+              </h4>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-950/60 text-amber-300 border border-amber-800/50">Gauss Formula</span>
+            </div>
+            <p class="text-[11px] text-slate-300 leading-relaxed">
+              The combined standard uncertainty in optimal insertion length $\sigma_d$ is propagated from all experimental variables:
+            </p>
+            <div class="text-xs text-center bg-slate-950/90 py-2.5 px-3 rounded-lg border border-slate-800/80 text-amber-300 font-bold overflow-x-auto">
+              $$\sigma_d = \sqrt{ \sum_{i=1}^{N} \left( \frac{\partial d}{\partial x_i} \delta x_i \right)^2 }, \quad x_i \in \{T_1, T_2, v_1, v_2, L, D, t_{\text{wall}}\}$$
+            </div>
+            <p class="text-[11px] text-slate-300 leading-relaxed">
+              Yielding the experimental positioning tolerance band:
+            </p>
+            <div class="text-xs text-center bg-slate-950/90 py-2.5 px-3 rounded-lg border border-slate-800/80 text-amber-200 font-bold overflow-x-auto">
+              $$d \in [d_{\text{opt}} - \sigma_d, \; d_{\text{opt}} + \sigma_d] \implies [41.76\text{ mm}, \; 42.60\text{ mm}]$$
+            </div>
+          </div>
         </div>
       </div>
     </div>

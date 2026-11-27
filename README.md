@@ -43,7 +43,16 @@ Given:
 
 ---
 
-### 2. Forced Convection: Churchill-Bernstein Correlation
+### 2. Flow Aerodynamics & Dynamic Pressure Measurement
+Chamber air velocities are measured experimentally using a **digital micromanometer** connected to a pitot probe:
+- Ideal Gas Air Density at bulk chamber temperature $T_i$ and atmospheric pressure $P_{\text{atm}} = 101.325\text{ kPa}$:
+  $$\rho_i = \frac{P_{\text{atm}}}{R_{\text{spec}} \cdot (T_i + 273.15)}, \quad R_{\text{spec}} = 287.05\text{ J/(kg}\cdot\text{K)}$$
+- Bernoulli Dynamic Pressure to Velocity:
+  $$v_i = \sqrt{\frac{2 \, \Delta P_i}{\rho_i}}$$
+
+---
+
+### 3. Forced Convection: Churchill-Bernstein Correlation
 For external cross-flow over a circular cylinder, the convection coefficient $h$ is calculated from the Churchill-Bernstein correlation:
 
 $$Re_D = \frac{v D}{\nu}$$
@@ -56,7 +65,7 @@ Fluid thermophysical properties ($\rho, \mu, \nu, k_f, Pr$) for dry air are eval
 
 ---
 
-### 3. Pin Fin Parameters & Series Thermal Resistance
+### 4. Pin Fin Parameters & Series Thermal Resistance
 For each chamber $i \in \{1, 2\}$:
 - Fin decay parameter:
   $$m_i = \sqrt{\frac{h_i P}{k A_c}} = \sqrt{\frac{4 h_i}{k D}}$$
@@ -68,7 +77,7 @@ $$R_{\text{total}}(d) = R_1(d) + R_{\text{wall}} + R_2(L_{\text{eff}} - d) = \fr
 
 ---
 
-### 4. Calculus Optimization for $d_{\text{opt,hot}}$
+### 5. Calculus Optimization for $d_{\text{opt,hot}}$
 Setting $\frac{d R_{\text{total}}}{dd} = 0$:
 
 $$\sinh(m_1 d) = \sinh(m_2 (L_{\text{eff}} - d)) \implies m_1 \cdot d = m_2 \cdot (L_{\text{eff}} - d)$$
@@ -82,7 +91,17 @@ $$d_{\text{opt,cold}} = L_{\text{eff}} - d_{\text{opt,hot}} = \frac{L_{\text{eff
 
 ---
 
-### 5. Experimental Error Propagation (Kline-McClintock Method)
+### 6. Heat Transfer Rates: Rod Transfer vs. Heater Duty
+- **Maximum Pin-Fin Heat Transfer Rate ($q_{\text{rod}}$)**:
+  $$q_{\text{rod,max}} = \frac{T_1 - T_2}{R_{\text{total}}(d_{\text{opt}})} \approx 0.795\text{ W}$$
+  This is the physical objective being maximized through insertion length tuning.
+- **Air Sensible Heating Duty ($\dot{Q}_{\text{air}}$)**:
+  $$\dot{Q}_{\text{air}} = \dot{m} C_p (T_1 - T_{\text{ambient}}) = \rho_1 A_{\text{duct}} v_1 C_p (T_1 - T_{\text{ambient}}) \approx 500\text{--}650\text{ W}$$
+  This represents the gross electric power supplied by the room heater to maintain elevated airflow temperature.
+
+---
+
+### 7. Experimental Error Propagation (Kline-McClintock Method)
 
 The standard uncertainty $\sigma_d$ is propagated from all experimental variables using the Gauss error formula:
 
