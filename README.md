@@ -136,9 +136,15 @@ where $x_i \in \{T_1, T_2, \Delta P_1, \Delta P_2, d, L, D, t_{\text{wall}}, k\}
 
 ## 💻 Web Application Features
 
-1. **Direct Insertion Length Control**: Real-time slider and numeric inputs for $d$, with live dual readouts of $d$ (hot) and $d_{\text{cold}}$ (cold), plus quick preset buttons ($20, 40, 47, 65, 80\text{ mm}$ and "Snap Peak").
+1. **Cold Chamber Distance ($d_{\text{cold}}$) Primary Measurement & Dual Coupled Controls**:
+   - Real-time slider and numeric input for measured cold chamber distance $d_{\text{cold}}$ (measured experimentally using a Vernier caliper in the accessible upper cold duct).
+   - Bi-directionally synchronized in real-time with the hot chamber exposure slider ($d_{\text{hot}} = L_{\text{eff}} - d_{\text{cold}} = 94 - d_{\text{cold}}$).
+   - Quick measured distance presets ($d_c = 74, 54, 47, 29, 14\text{ mm}$) and "Snap Peak" calculus optimal button.
 2. **Comprehensive Hero Callout**: Displays nominal $q_{\text{rod}}$, experimental uncertainty $\pm \delta q$, $1\sigma$ range $[q_{\min}, q_{\max}]$, and operating efficiency ratio relative to theoretical peak.
-3. **Interactive Scaled 2D SVG Schematic**: Displays the hot duct, 6 mm separation wall, and cold duct, with dynamic vertical shifting of the pin fin to match $d$ exactly, live tip temperatures, and dimension callouts.
+3. **Interactive Scaled 2D SVG Schematic**:
+   - Accurately depicts the **Upper Cold Chamber Duct** (flow left-to-right $\rightarrow$) and **Lower Hot Chamber Duct** with heater blower (counter/antiparallel flow right-to-left $\leftarrow$), separated by the $6\text{ mm}$ ceramic insulation partition.
+   - Dynamic vertical shifting and real-time thermal gradient transition that follows the physical rod movement across the ceramic partition.
+   - Live tip temperatures, airflow streamline vectors, and tolerance bracket callouts.
 4. **Interactive Charts (Chart.js)**:
    - $q(d)$ vs $d$ curve across the full insertion spectrum with an animated active operating marker at selected $d$ and shaded uncertainty confidence band.
    - $R_{\text{total}}(d)$ series resistance curve with component breakdown.
