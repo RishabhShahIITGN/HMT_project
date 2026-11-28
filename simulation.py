@@ -57,6 +57,11 @@ def calc_d_opt(T1, T2, v1, v2, L, D, t_wall):
     ratio = math.sqrt(conv1['h'] / conv2['h'])
     return L_eff / (1.0 + ratio)
 
+def calc_velocity_from_pressure(delta_P, T_celsius):
+    air = get_air_properties(T_celsius)
+    v = math.sqrt(2.0 * max(1e-6, delta_P) / air['rho'])
+    return v, air['rho']
+
 def calc_q_raw(T1, T2, v1, v2, d, L=0.100, D=0.01952, t_wall=0.006, k_al=170.0):
     L_eff = L - t_wall
     d_cold = L_eff - d
@@ -87,25 +92,42 @@ def calc_q_raw(T1, T2, v1, v2, d, L=0.100, D=0.01952, t_wall=0.006, k_al=170.0):
 
     return (T1 - T2) / R_total
 
-def solve_heat_transfer_for_d(T1, T2, v1, v2, d=0.040, L=0.100, D=0.01952, t_wall=0.006, k_al=170.0,
-                              err_T=2.0, err_v_pct=5.0, err_d=0.0005, err_caliper=0.00002):
+def calc_q_with_pressure(T1, T2, P1, P2, d, L=0.100, D=0.01952, t_wall=0.006, k_al=170.0):
+    v1, _ = calc_velocity_from_pressure(P1, T1)
+    v2, _ = calc_velocity_from_pressure(P2, T2)
+    return calc_q_raw(T1, T2, v1, v2, d, L, D, t_wall, k_al)
+
+def solve_heat_transfer_for_d(T1, T2, P1=2.22, P2=0.59, v1=None, v2=None, d=0.040,
+                              L=0.100, D=0.01952, t_wall=0.006, k_al=170.0,
+                              err_T=2.0, err_p_pct=5.0, err_d=0.0005, err_caliper=0.00002):
+    # If velocities not explicitly given, compute from micromanometer dynamic pressure
+    air1 = get_air_properties(T1)
+    air2 = get_air_properties(T2)
+    if v1 is None:
+        v1 = math.sqrt(2.0 * max(1e-6, P1) / air1['rho'])
+    else:
+        P1 = 0.5 * air1['rho'] * (v1 ** 2)
+
+    if v2 is None:
+        v2 = math.sqrt(2.0 * max(1e-6, P2) / air2['rho'])
+    else:
+        P2 = 0.5 * air2['rho'] * (v2 ** 2)
+
     L_eff = L - t_wall
     d_cold = L_eff - d
-    P = math.pi * D
+    P_rod = math.pi * D
     Ac = math.pi * (D ** 2) / 4.0
 
-    air1 = get_air_properties(T1)
     conv1 = churchill_bernstein(v1, D, air1)
     h1 = conv1['h']
 
-    air2 = get_air_properties(T2)
     conv2 = churchill_bernstein(v2, D, air2)
     h2 = conv2['h']
 
     m1 = math.sqrt((4.0 * h1) / (k_al * D))
     m2 = math.sqrt((4.0 * h2) / (k_al * D))
-    M1 = math.sqrt(h1 * P * k_al * Ac)
-    M2 = math.sqrt(h2 * P * k_al * Ac)
+    M1 = math.sqrt(h1 * P_rod * k_al * Ac)
+    M2 = math.sqrt(h2 * P_rod * k_al * Ac)
     R_wall = t_wall / (k_al * Ac)
 
     R1 = 1.0 / (M1 * math.tanh(m1 * d))
@@ -123,11 +145,11 @@ def solve_heat_transfer_for_d(T1, T2, v1, v2, d=0.040, L=0.100, D=0.01952, t_wal
     q_max = delta_T / R_total_opt
     efficiency_pct = (q_rod / q_max) * 100.0
 
-    # Error propagation on q
+    # Error propagation on q (Kline-McClintock)
     delta_T1 = err_T
     delta_T2 = err_T
-    delta_v1 = (err_v_pct / 100.0) * v1
-    delta_v2 = (err_v_pct / 100.0) * v2
+    delta_P1 = (err_p_pct / 100.0) * P1
+    delta_P2 = (err_p_pct / 100.0) * P2
     delta_d_val = err_d
     delta_L = err_caliper
     delta_D = err_caliper
@@ -135,15 +157,15 @@ def solve_heat_transfer_for_d(T1, T2, v1, v2, d=0.040, L=0.100, D=0.01952, t_wal
     delta_k = 2.0
 
     param_list = [
-        ('T1', T1, delta_T1, lambda val: calc_q_raw(val, T2, v1, v2, d, L, D, t_wall, k_al)),
-        ('T2', T2, delta_T2, lambda val: calc_q_raw(T1, val, v1, v2, d, L, D, t_wall, k_al)),
-        ('v1', v1, delta_v1, lambda val: calc_q_raw(T1, T2, val, v2, d, L, D, t_wall, k_al)),
-        ('v2', v2, delta_v2, lambda val: calc_q_raw(T1, T2, v1, val, d, L, D, t_wall, k_al)),
-        ('d',  d,  delta_d_val, lambda val: calc_q_raw(T1, T2, v1, v2, val, L, D, t_wall, k_al)),
-        ('L',  L,  delta_L,  lambda val: calc_q_raw(T1, T2, v1, v2, d, val, D, t_wall, k_al)),
-        ('D',  D,  delta_D,  lambda val: calc_q_raw(T1, T2, v1, v2, d, L, val, t_wall, k_al)),
-        ('tw', t_wall, delta_tw, lambda val: calc_q_raw(T1, T2, v1, v2, d, L, D, val, k_al)),
-        ('k',  k_al, delta_k, lambda val: calc_q_raw(T1, T2, v1, v2, d, L, D, t_wall, val)),
+        ('T1',  T1, delta_T1, lambda val: calc_q_with_pressure(val, T2, P1, P2, d, L, D, t_wall, k_al)),
+        ('T2',  T2, delta_T2, lambda val: calc_q_with_pressure(T1, val, P1, P2, d, L, D, t_wall, k_al)),
+        ('ΔP1', P1, delta_P1, lambda val: calc_q_with_pressure(T1, T2, val, P2, d, L, D, t_wall, k_al)),
+        ('ΔP2', P2, delta_P2, lambda val: calc_q_with_pressure(T1, T2, P1, val, d, L, D, t_wall, k_al)),
+        ('d',   d,  delta_d_val, lambda val: calc_q_with_pressure(T1, T2, P1, P2, val, L, D, t_wall, k_al)),
+        ('L',   L,  delta_L,  lambda val: calc_q_with_pressure(T1, T2, P1, P2, d, val, D, t_wall, k_al)),
+        ('D',   D,  delta_D,  lambda val: calc_q_with_pressure(T1, T2, P1, P2, d, L, val, t_wall, k_al)),
+        ('tw',  t_wall, delta_tw, lambda val: calc_q_with_pressure(T1, T2, P1, P2, d, L, D, val, k_al)),
+        ('k',   k_al, delta_k, lambda val: calc_q_with_pressure(T1, T2, P1, P2, d, L, D, t_wall, val)),
     ]
 
     unc_breakdown = {}
@@ -167,6 +189,12 @@ def solve_heat_transfer_for_d(T1, T2, v1, v2, d=0.040, L=0.100, D=0.01952, t_wal
     q_range_gauss = (max(0, q_rod - sigma_q), q_rod + sigma_q)
 
     return {
+        'P1': P1,
+        'P2': P2,
+        'v1': v1,
+        'v2': v2,
+        'rho1': air1['rho'],
+        'rho2': air2['rho'],
         'd': d,
         'd_cold': d_cold,
         'q_rod': q_rod,
@@ -188,15 +216,18 @@ def solve_heat_transfer_for_d(T1, T2, v1, v2, d=0.040, L=0.100, D=0.01952, t_wal
     }
 
 if __name__ == '__main__':
-    T1, T2, v1, v2 = 45.0, 25.0, 2.0, 1.0
+    T1, T2 = 45.0, 25.0
+    P1_meas, P2_meas = 2.22, 0.59  # Dynamic pressure in Pascals measured by micromanometer
     d_chosen = 0.040  # 40 mm insertion in hot chamber
 
-    res = solve_heat_transfer_for_d(T1=T1, T2=T2, v1=v1, v2=v2, d=d_chosen)
+    res = solve_heat_transfer_for_d(T1=T1, T2=T2, P1=P1_meas, P2=P2_meas, d=d_chosen)
 
     print("==================================================================")
     print(" Two-Chamber Pin Fin Heat Transfer Solver (Steady-State)")
     print("==================================================================")
-    print(f"Inputs: T1 = {T1:.1f} °C, T2 = {T2:.1f} °C, v1 = {v1:.1f} m/s, v2 = {v2:.1f} m/s")
+    print(f"Temperatures: T1 = {T1:.1f} °C, T2 = {T2:.1f} °C")
+    print(f"Hot Chamber : ΔP1 = {res['P1']:.2f} Pa (Micromanometer) ➔ v1 = {res['v1']:.2f} m/s (ρ1 = {res['rho1']:.3f} kg/m³)")
+    print(f"Cold Chamber: ΔP2 = {res['P2']:.2f} Pa (Micromanometer) ➔ v2 = {res['v2']:.2f} m/s (ρ2 = {res['rho2']:.3f} kg/m³)")
     print(f"Selected Hot Insertion Depth d : {res['d']*1000:.1f} mm (Cold Exposure: {res['d_cold']*1000:.1f} mm)")
     print(f"Total Thermal Resistance R_tot : {res['R_total']:.2f} K/W (R1={res['R1']:.2f}, R2={res['R2']:.2f}, R_wall={res['R_wall']:.3f})")
     print(f"\n>>> PRIMARY OUTPUT: Rod Heat Transfer Rate q = {res['q_rod']:.3f} +/- {res['sigma_q']:.3f} W ({(res['sigma_q']/res['q_rod'])*100:.1f}%)")
@@ -216,8 +247,9 @@ if __name__ == '__main__':
     print(" --------+-------------+---------------+-----------+-----------")
     for d_test_mm in [10, 20, 30, 40, res['d_opt_hot']*1000, 47, 60, 70, 80, 85]:
         d_m = d_test_mm / 1000.0
-        q_val = calc_q_raw(T1, T2, v1, v2, d_m)
+        q_val = calc_q_with_pressure(T1, T2, res['P1'], res['P2'], d_m)
         r_tot = (T1 - T2) / q_val if q_val > 0 else 0
         pct = (q_val / res['q_max']) * 100.0
         marker = " <-- PEAK" if abs(d_test_mm - res['d_opt_hot']*1000) < 0.1 else (" <-- ACTIVE" if abs(d_test_mm - d_chosen*1000) < 0.1 else "")
         print(f"  {d_test_mm:6.1f} | {94.0 - d_test_mm:11.1f} | {r_tot:13.2f} | {q_val:9.3f} | {pct:8.1f}%{marker}")
+

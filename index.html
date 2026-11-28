@@ -310,22 +310,36 @@
               </div>
             </div>
 
-            <!-- v1 Input -->
+            <!-- Dynamic Pressure ΔP1 Input (Digital Micromanometer) -->
             <div class="space-y-1.5">
               <div class="flex justify-between text-xs">
-                <label for="inputV1" class="font-medium text-slate-300 flex items-center gap-1">
-                  Air Flow Velocity (v₁)
+                <label for="inputP1" class="font-medium text-slate-300 flex items-center gap-1">
+                  <span>Micromanometer Pressure (<span class="text-rose-300 font-mono">ΔP₁</span>)</span>
                 </label>
                 <div class="flex items-center gap-1">
-                  <input id="inputV1" type="number" step="0.1" value="2.0" class="w-20 bg-slate-900 border border-rose-800 text-rose-300 text-right px-2 py-0.5 rounded font-mono text-xs focus:ring-1 focus:ring-rose-500 outline-none" />
-                  <span class="text-slate-400">m/s</span>
+                  <input id="inputP1" type="number" step="0.05" min="0.05" max="100.0" value="2.22" class="w-20 bg-slate-900 border border-rose-800 text-rose-300 text-right px-2 py-0.5 rounded font-mono text-xs focus:ring-1 focus:ring-rose-500 outline-none" />
+                  <span class="text-slate-400 font-mono">Pa</span>
                 </div>
               </div>
-              <input id="sliderV1" type="range" min="0.1" max="15" step="0.1" value="2.0" class="w-full accent-rose-500 bg-slate-800 h-1.5 rounded-lg cursor-pointer" />
+              <input id="sliderP1" type="range" min="0.1" max="30.0" step="0.1" value="2.2" class="w-full accent-rose-500 bg-slate-800 h-1.5 rounded-lg cursor-pointer" />
               <div class="flex justify-between text-[10px] text-slate-400 font-mono">
-                <span>0.1 m/s</span>
-                <span>7.5 m/s</span>
-                <span>15.0 m/s</span>
+                <span>0.1 Pa</span>
+                <span>15.0 Pa</span>
+                <span>30.0 Pa</span>
+              </div>
+            </div>
+
+            <!-- Display Calculated Velocity v1 -->
+            <div class="bg-slate-900/90 border border-rose-900/60 rounded-xl p-3 flex items-center justify-between text-xs font-mono shadow-inner">
+              <div class="space-y-0.5">
+                <span class="text-[10px] uppercase font-sans text-rose-300 font-bold flex items-center gap-1">
+                  <i data-lucide="wind" class="w-3 h-3 text-rose-400"></i> Calculated Velocity (v₁)
+                </span>
+                <span class="text-[10px] text-slate-400 font-sans block">v₁ = √(2·ΔP₁ / ρ₁)</span>
+              </div>
+              <div class="text-right">
+                <div class="text-base font-bold text-rose-300 font-mono"><span id="dispV1">2.00</span> <span class="text-xs font-normal text-slate-400">m/s</span></div>
+                <div class="text-[10px] text-slate-500 font-mono">ρ₁ = <span id="dispRho1">1.110</span> kg/m³</div>
               </div>
             </div>
           </div>
@@ -359,45 +373,59 @@
               </div>
             </div>
 
-            <!-- v2 Input -->
+            <!-- Dynamic Pressure ΔP2 Input (Digital Micromanometer) -->
             <div class="space-y-1.5">
               <div class="flex justify-between text-xs">
-                <label for="inputV2" class="font-medium text-slate-300 flex items-center gap-1">
-                  Air Flow Velocity (v₂)
+                <label for="inputP2" class="font-medium text-slate-300 flex items-center gap-1">
+                  <span>Micromanometer Pressure (<span class="text-sky-300 font-mono">ΔP₂</span>)</span>
                 </label>
                 <div class="flex items-center gap-1">
-                  <input id="inputV2" type="number" step="0.1" value="1.0" class="w-20 bg-slate-900 border border-sky-800 text-sky-300 text-right px-2 py-0.5 rounded font-mono text-xs focus:ring-1 focus:ring-sky-500 outline-none" />
-                  <span class="text-slate-400">m/s</span>
+                  <input id="inputP2" type="number" step="0.05" min="0.05" max="100.0" value="0.59" class="w-20 bg-slate-900 border border-sky-800 text-sky-300 text-right px-2 py-0.5 rounded font-mono text-xs focus:ring-1 focus:ring-sky-500 outline-none" />
+                  <span class="text-slate-400 font-mono">Pa</span>
                 </div>
               </div>
-              <input id="sliderV2" type="range" min="0.1" max="15" step="0.1" value="1.0" class="w-full accent-sky-500 bg-slate-800 h-1.5 rounded-lg cursor-pointer" />
+              <input id="sliderP2" type="range" min="0.1" max="30.0" step="0.1" value="0.6" class="w-full accent-sky-500 bg-slate-800 h-1.5 rounded-lg cursor-pointer" />
               <div class="flex justify-between text-[10px] text-slate-400 font-mono">
-                <span>0.1 m/s</span>
-                <span>7.5 m/s</span>
-                <span>15.0 m/s</span>
+                <span>0.1 Pa</span>
+                <span>15.0 Pa</span>
+                <span>30.0 Pa</span>
+              </div>
+            </div>
+
+            <!-- Display Calculated Velocity v2 -->
+            <div class="bg-slate-900/90 border border-sky-900/60 rounded-xl p-3 flex items-center justify-between text-xs font-mono shadow-inner">
+              <div class="space-y-0.5">
+                <span class="text-[10px] uppercase font-sans text-sky-300 font-bold flex items-center gap-1">
+                  <i data-lucide="wind" class="w-3 h-3 text-sky-400"></i> Calculated Velocity (v₂)
+                </span>
+                <span class="text-[10px] text-slate-400 font-sans block">v₂ = √(2·ΔP₂ / ρ₂)</span>
+              </div>
+              <div class="text-right">
+                <div class="text-base font-bold text-sky-300 font-mono"><span id="dispV2">1.00</span> <span class="text-xs font-normal text-slate-400">m/s</span></div>
+                <div class="text-[10px] text-slate-500 font-mono">ρ₂ = <span id="dispRho2">1.184</span> kg/m³</div>
               </div>
             </div>
           </div>
 
           <!-- Quick Presets -->
           <div class="space-y-2 pt-2 border-t border-slate-800">
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block">Presets:</span>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block font-sans">Lab Flow Presets (Micromanometer ΔP):</span>
             <div class="grid grid-cols-2 gap-2 text-xs">
               <button id="presetBaseline" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-left border border-slate-700 transition">
-                <span class="font-bold block text-white">Default Lab Run</span>
-                <span class="text-[10px] text-slate-400">T: 45°/25°C, v: 2.0/1.0 m/s</span>
+                <span class="font-bold block text-white font-sans">Default Lab Run</span>
+                <span class="text-[10px] text-slate-400 font-mono">ΔP: 2.22/0.59 Pa ➔ 2.0/1.0 m/s</span>
               </button>
               <button id="presetEqual" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-left border border-slate-700 transition">
-                <span class="font-bold block text-white">Equal Velocities</span>
-                <span class="text-[10px] text-slate-400">T: 50°/25°C, v: 2.0/2.0 m/s</span>
+                <span class="font-bold block text-white font-sans">Equal Velocities</span>
+                <span class="text-[10px] text-slate-400 font-mono">ΔP: 2.18/2.37 Pa ➔ 2.0/2.0 m/s</span>
               </button>
               <button id="presetHighHot" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-left border border-slate-700 transition">
-                <span class="font-bold block text-white">High Hot Flow</span>
-                <span class="text-[10px] text-slate-400">T: 60°/25°C, v: 5.0/1.0 m/s</span>
+                <span class="font-bold block text-white font-sans">High Hot Pressure</span>
+                <span class="text-[10px] text-slate-400 font-mono">ΔP: 13.8/0.59 Pa ➔ 5.0/1.0 m/s</span>
               </button>
               <button id="presetHighCold" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-left border border-slate-700 transition">
-                <span class="font-bold block text-white">High Cold Flow</span>
-                <span class="text-[10px] text-slate-400">T: 50°/20°C, v: 1.0/4.0 m/s</span>
+                <span class="font-bold block text-white font-sans">High Cold Pressure</span>
+                <span class="text-[10px] text-slate-400 font-mono">ΔP: 0.55/9.50 Pa ➔ 1.0/4.0 m/s</span>
               </button>
             </div>
           </div>
@@ -423,10 +451,10 @@
             </div>
 
             <div class="bg-slate-800/50 p-2.5 rounded-xl border border-slate-700/60">
-              <label class="text-[11px] text-slate-400 block mb-1">Velocity Error (δv)</label>
+              <label class="text-[11px] text-slate-400 block mb-1">Micromanometer (δΔP)</label>
               <div class="flex items-center justify-between">
                 <span class="text-amber-400 font-mono">±</span>
-                <input id="inputErrV" type="number" step="0.5" value="5.0" class="w-16 bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 font-mono text-amber-300 text-right outline-none text-xs" />
+                <input id="inputErrP" type="number" step="0.5" value="5.0" class="w-16 bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 font-mono text-amber-300 text-right outline-none text-xs" />
                 <span class="text-slate-400 ml-1">%</span>
               </div>
             </div>
@@ -583,8 +611,8 @@
                 <line x1="55" y1="145" x2="225" y2="145" />
                 <line x1="55" y1="180" x2="225" y2="180" />
               </g>
-              <rect x="55" y="82" width="165" height="24" rx="4" fill="#4c0519" fill-opacity="0.8" stroke="#f43f5e" stroke-width="1" />
-              <text x="65" y="98" fill="#fda4af" font-size="12" font-family="monospace" font-weight="bold">v₁ = <tspan id="svgV1">2.0</tspan> m/s (±5%) ➔</text>
+              <rect x="55" y="80" width="235" height="26" rx="4" fill="#4c0519" fill-opacity="0.85" stroke="#f43f5e" stroke-width="1" />
+              <text x="65" y="97" fill="#fda4af" font-size="11" font-family="monospace" font-weight="bold">ΔP₁ = <tspan id="svgP1">2.22</tspan> Pa ➔ v₁ = <tspan id="svgV1">2.00</tspan> m/s</text>
 
               <!-- Middle: Separation Partition Layer (t_wall = 6.0 mm) -->
               <!-- y=225 to y=253 (height 28px) -->
@@ -606,8 +634,8 @@
                 <line x1="55" y1="340" x2="225" y2="340" />
                 <line x1="55" y1="375" x2="225" y2="375" />
               </g>
-              <rect x="55" y="277" width="165" height="24" rx="4" fill="#082f49" fill-opacity="0.8" stroke="#38bdf8" stroke-width="1" />
-              <text x="65" y="293" fill="#bae6fd" font-size="12" font-family="monospace" font-weight="bold">v₂ = <tspan id="svgV2">1.0</tspan> m/s (±5%) ➔</text>
+              <rect x="55" y="275" width="235" height="26" rx="4" fill="#082f49" fill-opacity="0.85" stroke="#38bdf8" stroke-width="1" />
+              <text x="65" y="292" fill="#bae6fd" font-size="11" font-family="monospace" font-weight="bold">ΔP₂ = <tspan id="svgP2">0.59</tspan> Pa ➔ v₂ = <tspan id="svgV2">1.00</tspan> m/s</text>
 
               <!-- Aluminum Pin Fin Rod (Dynamically Positioned) -->
               <!-- Rod Center X = 430, Width = 48 (Radius X = 24) -->
@@ -805,18 +833,18 @@
             <tr class="hover:bg-slate-800/30">
               <td class="py-2.5 px-4 font-sans font-medium text-white">Chamber Steady-State Temp</td>
               <td class="py-2.5 px-3 text-sky-300 font-bold">T_∞</td>
-              <td class="py-2.5 px-4 text-slate-400 font-sans">User Input (±2°C)</td>
+              <td class="py-2.5 px-4 text-slate-400 font-sans">Thermocouple Reading (±2°C)</td>
               <td id="tblT1" class="py-2.5 px-3 text-rose-300 font-bold">45.0</td>
               <td id="tblT2" class="py-2.5 px-3 text-sky-300 font-bold">25.0</td>
               <td class="py-2.5 px-3 text-slate-400">°C</td>
             </tr>
-            <tr class="hover:bg-slate-800/30">
-              <td class="py-2.5 px-4 font-sans font-medium text-white">Air Flow Velocity</td>
-              <td class="py-2.5 px-3 text-sky-300 font-bold">v</td>
-              <td class="py-2.5 px-4 text-slate-400 font-sans">User Input (±5%)</td>
-              <td id="tblV1" class="py-2.5 px-3 text-rose-300 font-bold">2.0</td>
-              <td id="tblV2" class="py-2.5 px-3 text-sky-300 font-bold">1.0</td>
-              <td class="py-2.5 px-3 text-slate-400">m/s</td>
+            <tr class="hover:bg-slate-800/30 bg-amber-950/20">
+              <td class="py-2.5 px-4 font-sans font-medium text-amber-200">Micromanometer Dynamic Pressure</td>
+              <td class="py-2.5 px-3 text-amber-300 font-bold">ΔP</td>
+              <td class="py-2.5 px-4 text-slate-400 font-sans">Primary Measured Input (Pitot Tube)</td>
+              <td id="tblP1" class="py-2.5 px-3 text-amber-300 font-bold">2.22</td>
+              <td id="tblP2" class="py-2.5 px-3 text-amber-300 font-bold">0.59</td>
+              <td class="py-2.5 px-3 text-slate-400">Pa</td>
             </tr>
             <tr class="hover:bg-slate-800/30">
               <td class="py-2.5 px-4 font-sans font-medium text-white">Air Density</td>
@@ -825,6 +853,14 @@
               <td id="tblRho1" class="py-2.5 px-3">1.109</td>
               <td id="tblRho2" class="py-2.5 px-3">1.184</td>
               <td class="py-2.5 px-3 text-slate-400">kg/m³</td>
+            </tr>
+            <tr class="hover:bg-slate-800/30 bg-sky-950/20">
+              <td class="py-2.5 px-4 font-sans font-medium text-sky-200">Calculated Air Flow Velocity</td>
+              <td class="py-2.5 px-3 text-sky-300 font-bold">v</td>
+              <td class="py-2.5 px-4 text-slate-400 font-sans">√(2 · ΔP / ρ)</td>
+              <td id="tblV1" class="py-2.5 px-3 text-rose-300 font-bold">2.00</td>
+              <td id="tblV2" class="py-2.5 px-3 text-sky-300 font-bold">1.00</td>
+              <td class="py-2.5 px-3 text-slate-400">m/s</td>
             </tr>
             <tr class="hover:bg-slate-800/30">
               <td class="py-2.5 px-4 font-sans font-medium text-white">Kinematic Viscosity</td>
@@ -1232,6 +1268,14 @@
       return (T1 - T2) / R_total;
     }
 
+    function calcQWithPressure(T1, T2, P1, P2, d_m, L, D, twall, k_al) {
+      const air1 = getAirProperties(T1);
+      const v1 = Math.sqrt((2.0 * Math.max(1e-4, P1)) / air1.rho);
+      const air2 = getAirProperties(T2);
+      const v2 = Math.sqrt((2.0 * Math.max(1e-4, P2)) / air2.rho);
+      return calcQRaw(T1, T2, v1, v2, d_m, L, D, twall, k_al);
+    }
+
     function calcDOptRaw(T1, T2, v1, v2, L, D, twall) {
       const Leff = L - twall;
       const air1 = getAirProperties(T1);
@@ -1242,8 +1286,16 @@
       return Leff / (1.0 + ratio);
     }
 
+    function calcDOptWithPressure(T1, T2, P1, P2, L, D, twall) {
+      const air1 = getAirProperties(T1);
+      const v1 = Math.sqrt((2.0 * Math.max(1e-4, P1)) / air1.rho);
+      const air2 = getAirProperties(T2);
+      const v2 = Math.sqrt((2.0 * Math.max(1e-4, P2)) / air2.rho);
+      return calcDOptRaw(T1, T2, v1, v2, L, D, twall);
+    }
+
     function calculateSystemWithUncertainty(params) {
-      const { T1, T2, v1, v2, d_mm, L_mm, D_mm, twall_mm, k_al, err_T, err_v_pct, err_d_mm, err_caliper_mm } = params;
+      const { T1, T2, P1, P2, d_mm, L_mm, D_mm, twall_mm, k_al, err_T, err_p_pct, err_d_mm, err_caliper_mm } = params;
 
       const L = L_mm / 1000.0;
       const D = D_mm / 1000.0;
@@ -1259,13 +1311,15 @@
       const Ac = (Math.PI * Math.pow(D, 2)) / 4.0;
       const P = Math.PI * D;
 
-      // Hot side (1)
+      // Hot side (1) - fluid properties and velocity from dynamic pressure
       const air1 = getAirProperties(T1);
+      const v1 = Math.sqrt((2.0 * Math.max(1e-4, P1)) / air1.rho);
       const conv1 = churchillBernstein(v1, D, air1);
       const h1 = conv1.h;
 
-      // Cold side (2)
+      // Cold side (2) - fluid properties and velocity from dynamic pressure
       const air2 = getAirProperties(T2);
+      const v2 = Math.sqrt((2.0 * Math.max(1e-4, P2)) / air2.rho);
       const conv2 = churchillBernstein(v2, D, air2);
       const h2 = conv2.h;
 
@@ -1306,8 +1360,8 @@
       // --- Error Propagation on q (Kline-McClintock) ---
       const delta_T1 = err_T;
       const delta_T2 = err_T;
-      const delta_v1 = (err_v_pct / 100.0) * v1;
-      const delta_v2 = (err_v_pct / 100.0) * v2;
+      const delta_P1 = (err_p_pct / 100.0) * P1;
+      const delta_P2 = (err_p_pct / 100.0) * P2;
       const delta_d = err_d_mm / 1000.0;
       const delta_L = err_caliper_mm / 1000.0;
       const delta_D = err_caliper_mm / 1000.0;
@@ -1315,15 +1369,15 @@
       const delta_k = 2.0; // W/(m*K)
 
       const varList = [
-        { name: 'Hot Temperature (T₁)', sym: 'T₁', valStr: `${T1.toFixed(1)} °C`, errStr: `±${delta_T1.toFixed(1)} °C`, val: T1, err: delta_T1, fn: (v) => calcQRaw(v, T2, v1, v2, d_m, L, D, twall, k_al) },
-        { name: 'Cold Temperature (T₂)', sym: 'T₂', valStr: `${T2.toFixed(1)} °C`, errStr: `±${delta_T2.toFixed(1)} °C`, val: T2, err: delta_T2, fn: (v) => calcQRaw(T1, v, v1, v2, d_m, L, D, twall, k_al) },
-        { name: 'Hot Velocity (v₁)', sym: 'v₁', valStr: `${v1.toFixed(1)} m/s`, errStr: `±${delta_v1.toFixed(2)} m/s (${err_v_pct}%)`, val: v1, err: delta_v1, fn: (v) => calcQRaw(T1, T2, v, v2, d_m, L, D, twall, k_al) },
-        { name: 'Cold Velocity (v₂)', sym: 'v₂', valStr: `${v2.toFixed(1)} m/s`, errStr: `±${delta_v2.toFixed(2)} m/s (${err_v_pct}%)`, val: v2, err: delta_v2, fn: (v) => calcQRaw(T1, T2, v1, v, d_m, L, D, twall, k_al) },
-        { name: 'Insertion Depth (d)', sym: 'd', valStr: `${d_selected_mm.toFixed(1)} mm`, errStr: `±${(delta_d*1000).toFixed(2)} mm`, val: d_m, err: delta_d, fn: (v) => calcQRaw(T1, T2, v1, v2, v, L, D, twall, k_al) },
-        { name: 'Total Rod Length (L)', sym: 'L', valStr: `${(L*1000).toFixed(1)} mm`, errStr: `±${(delta_L*1000).toFixed(2)} mm`, val: L, err: delta_L, fn: (v) => calcQRaw(T1, T2, v1, v2, d_m, v, D, twall, k_al) },
-        { name: 'Rod Diameter (D)', sym: 'D', valStr: `${(D*1000).toFixed(2)} mm`, errStr: `±${(delta_D*1000).toFixed(2)} mm`, val: D, err: delta_D, fn: (v) => calcQRaw(T1, T2, v1, v2, d_m, L, v, twall, k_al) },
-        { name: 'Wall Thickness (t_wall)', sym: 't_wall', valStr: `${(twall*1000).toFixed(1)} mm`, errStr: `±${(delta_tw*1000).toFixed(2)} mm`, val: twall, err: delta_tw, fn: (v) => calcQRaw(T1, T2, v1, v2, d_m, L, D, v, k_al) },
-        { name: 'Thermal Conductivity (k)', sym: 'k', valStr: `${k_al.toFixed(0)} W/m·K`, errStr: `±${delta_k.toFixed(1)} W/m·K`, val: k_al, err: delta_k, fn: (v) => calcQRaw(T1, T2, v1, v2, d_m, L, D, twall, v) }
+        { name: 'Hot Temperature (T₁)', sym: 'T₁', valStr: `${T1.toFixed(1)} °C`, errStr: `±${delta_T1.toFixed(1)} °C`, val: T1, err: delta_T1, fn: (v) => calcQWithPressure(v, T2, P1, P2, d_m, L, D, twall, k_al) },
+        { name: 'Cold Temperature (T₂)', sym: 'T₂', valStr: `${T2.toFixed(1)} °C`, errStr: `±${delta_T2.toFixed(1)} °C`, val: T2, err: delta_T2, fn: (v) => calcQWithPressure(T1, v, P1, P2, d_m, L, D, twall, k_al) },
+        { name: 'Hot Pressure (ΔP₁)', sym: 'ΔP₁', valStr: `${P1.toFixed(2)} Pa (v₁=${v1.toFixed(2)} m/s)`, errStr: `±${delta_P1.toFixed(2)} Pa (${err_p_pct}%)`, val: P1, err: delta_P1, fn: (v) => calcQWithPressure(T1, T2, v, P2, d_m, L, D, twall, k_al) },
+        { name: 'Cold Pressure (ΔP₂)', sym: 'ΔP₂', valStr: `${P2.toFixed(2)} Pa (v₂=${v2.toFixed(2)} m/s)`, errStr: `±${delta_P2.toFixed(2)} Pa (${err_p_pct}%)`, val: P2, err: delta_P2, fn: (v) => calcQWithPressure(T1, T2, P1, v, d_m, L, D, twall, k_al) },
+        { name: 'Insertion Depth (d)', sym: 'd', valStr: `${d_selected_mm.toFixed(1)} mm`, errStr: `±${(delta_d*1000).toFixed(2)} mm`, val: d_m, err: delta_d, fn: (v) => calcQWithPressure(T1, T2, P1, P2, v, L, D, twall, k_al) },
+        { name: 'Total Rod Length (L)', sym: 'L', valStr: `${(L*1000).toFixed(1)} mm`, errStr: `±${(delta_L*1000).toFixed(2)} mm`, val: L, err: delta_L, fn: (v) => calcQWithPressure(T1, T2, P1, P2, d_m, v, D, twall, k_al) },
+        { name: 'Rod Diameter (D)', sym: 'D', valStr: `${(D*1000).toFixed(2)} mm`, errStr: `±${(delta_D*1000).toFixed(2)} mm`, val: D, err: delta_D, fn: (v) => calcQWithPressure(T1, T2, P1, P2, d_m, L, v, twall, k_al) },
+        { name: 'Wall Thickness (t_wall)', sym: 't_wall', valStr: `${(twall*1000).toFixed(1)} mm`, errStr: `±${(delta_tw*1000).toFixed(2)} mm`, val: twall, err: delta_tw, fn: (v) => calcQWithPressure(T1, T2, P1, P2, d_m, L, D, v, k_al) },
+        { name: 'Thermal Conductivity (k)', sym: 'k', valStr: `${k_al.toFixed(0)} W/m·K`, errStr: `±${delta_k.toFixed(1)} W/m·K`, val: k_al, err: delta_k, fn: (v) => calcQWithPressure(T1, T2, P1, P2, d_m, L, D, twall, v) }
       ];
 
       let sum_sq = 0.0;
@@ -1359,7 +1413,7 @@
       const range_worst_q = [Math.max(0, q_rod - worst_case_q), q_rod + worst_case_q];
 
       return {
-        T1, T2, v1, v2, d_m, d_selected_mm, d_cold_mm, L, D, twall, L_eff, Ac, P, k_al,
+        T1, T2, P1, P2, v1, v2, d_m, d_selected_mm, d_cold_mm, L, D, twall, L_eff, Ac, P, k_al,
         air1, air2, conv1, conv2,
         m1, m2, M1, M2, R_wall,
         R1, R2, R_total,
@@ -1596,8 +1650,8 @@
     function syncAndCompute() {
       const T1 = parseFloat(document.getElementById('inputT1').value);
       const T2 = parseFloat(document.getElementById('inputT2').value);
-      const v1 = parseFloat(document.getElementById('inputV1').value);
-      const v2 = parseFloat(document.getElementById('inputV2').value);
+      const P1 = parseFloat(document.getElementById('inputP1').value);
+      const P2 = parseFloat(document.getElementById('inputP2').value);
 
       const d_input_el = document.getElementById('inputDhot');
       const d_slider_el = document.getElementById('sliderDhot');
@@ -1609,7 +1663,8 @@
       const k_al = parseFloat(document.getElementById('inputK').value);
 
       const err_T = parseFloat(document.getElementById('inputErrT').value);
-      const err_v_pct = parseFloat(document.getElementById('inputErrV').value);
+      const err_p_el = document.getElementById('inputErrP');
+      const err_p_pct = err_p_el ? parseFloat(err_p_el.value) : 5.0;
       const err_d_el = document.getElementById('inputErrD');
       const err_d_mm = err_d_el ? parseFloat(err_d_el.value) : 0.50;
       const err_caliper_mm = parseFloat(document.getElementById('inputErrCaliper').value);
@@ -1618,8 +1673,8 @@
         alert("Hot chamber temperature T1 must be strictly greater than cold chamber temperature T2.");
         return;
       }
-      if (v1 <= 0 || v2 <= 0) {
-        alert("Velocities must be positive.");
+      if (P1 <= 0 || P2 <= 0) {
+        alert("Pressures must be strictly positive.");
         return;
       }
 
@@ -1633,12 +1688,23 @@
       if (d_mm > max_d) d_mm = max_d;
 
       const res = calculateSystemWithUncertainty({
-        T1, T2, v1, v2, d_mm, L_mm, D_mm, twall_mm, k_al,
-        err_T, err_v_pct, err_d_mm, err_caliper_mm
+        T1, T2, P1, P2, d_mm, L_mm, D_mm, twall_mm, k_al,
+        err_T, err_p_pct, err_d_mm, err_caliper_mm
       });
 
       const d_hot_mm = res.d_selected_mm;
       const d_cold_mm = res.d_cold_mm;
+
+      // Update Calculated Velocity Badges in Environmental Input Card
+      const dispV1 = document.getElementById('dispV1');
+      if (dispV1) dispV1.textContent = res.v1.toFixed(2);
+      const dispRho1 = document.getElementById('dispRho1');
+      if (dispRho1) dispRho1.textContent = res.air1.rho.toFixed(3);
+
+      const dispV2 = document.getElementById('dispV2');
+      if (dispV2) dispV2.textContent = res.v2.toFixed(2);
+      const dispRho2 = document.getElementById('dispRho2');
+      if (dispRho2) dispRho2.textContent = res.air2.rho.toFixed(3);
 
       // Update Hero Outputs (Primary Output = q_rod)
       document.getElementById('heroQ').textContent = res.q_rod.toFixed(3);
@@ -1702,9 +1768,15 @@
 
       // Update SVG Schematic
       document.getElementById('svgT1').textContent = T1.toFixed(1);
-      document.getElementById('svgV1').textContent = v1.toFixed(1);
+      const svgP1 = document.getElementById('svgP1');
+      if (svgP1) svgP1.textContent = P1.toFixed(2);
+      document.getElementById('svgV1').textContent = res.v1.toFixed(2);
+
       document.getElementById('svgT2').textContent = T2.toFixed(1);
-      document.getElementById('svgV2').textContent = v2.toFixed(1);
+      const svgP2 = document.getElementById('svgP2');
+      if (svgP2) svgP2.textContent = P2.toFixed(2);
+      document.getElementById('svgV2').textContent = res.v2.toFixed(2);
+
       document.getElementById('svgTwall').textContent = twall_mm.toFixed(1);
       document.getElementById('svgDimD').textContent = d_hot_mm.toFixed(1);
       document.getElementById('svgDimSigma').textContent = err_d_mm.toFixed(2);
@@ -1829,8 +1901,12 @@
       // Update Table Values
       document.getElementById('tblT1').textContent = T1.toFixed(1);
       document.getElementById('tblT2').textContent = T2.toFixed(1);
-      document.getElementById('tblV1').textContent = v1.toFixed(1);
-      document.getElementById('tblV2').textContent = v2.toFixed(1);
+      const tblP1 = document.getElementById('tblP1');
+      if (tblP1) tblP1.textContent = P1.toFixed(2);
+      const tblP2 = document.getElementById('tblP2');
+      if (tblP2) tblP2.textContent = P2.toFixed(2);
+      document.getElementById('tblV1').textContent = res.v1.toFixed(2);
+      document.getElementById('tblV2').textContent = res.v2.toFixed(2);
       document.getElementById('tblRho1').textContent = res.air1.rho.toFixed(3);
       document.getElementById('tblRho2').textContent = res.air2.rho.toFixed(3);
       document.getElementById('tblNu1').textContent = (res.air1.nu * 1e5).toFixed(2) + ' × 10⁻⁵';
@@ -1895,11 +1971,11 @@
 
       bindInputSlider('inputT1', 'sliderT1');
       bindInputSlider('inputT2', 'sliderT2');
-      bindInputSlider('inputV1', 'sliderV1');
-      bindInputSlider('inputV2', 'sliderV2');
+      bindInputSlider('inputP1', 'sliderP1');
+      bindInputSlider('inputP2', 'sliderP2');
       bindInputSlider('inputDhot', 'sliderDhot');
 
-      ['inputL', 'inputD', 'inputTwall', 'inputK', 'inputErrT', 'inputErrV', 'inputErrD', 'inputErrCaliper'].forEach(id => {
+      ['inputL', 'inputD', 'inputTwall', 'inputK', 'inputErrT', 'inputErrP', 'inputErrD', 'inputErrCaliper'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.addEventListener('input', syncAndCompute);
       });
@@ -1958,62 +2034,63 @@
         btnPopt.addEventListener('click', () => {
           const T1 = parseFloat(document.getElementById('inputT1').value);
           const T2 = parseFloat(document.getElementById('inputT2').value);
-          const v1 = parseFloat(document.getElementById('inputV1').value);
-          const v2 = parseFloat(document.getElementById('inputV2').value);
+          const P1 = parseFloat(document.getElementById('inputP1').value);
+          const P2 = parseFloat(document.getElementById('inputP2').value);
           const L_mm = parseFloat(document.getElementById('inputL').value);
           const D_mm = parseFloat(document.getElementById('inputD').value);
           const twall_mm = parseFloat(document.getElementById('inputTwall').value);
-          const d_opt_m = calcDOptRaw(T1, T2, v1, v2, L_mm / 1000.0, D_mm / 1000.0, twall_mm / 1000.0);
+          const d_opt_m = calcDOptWithPressure(T1, T2, P1, P2, L_mm / 1000.0, D_mm / 1000.0, twall_mm / 1000.0);
           setInsertionDepth(d_opt_m * 1000.0);
         });
       }
 
-      // Flow Presets
+      // Flow Presets (Micromanometer Differential Pressure in Pa)
       document.getElementById('presetBaseline').addEventListener('click', () => {
         document.getElementById('inputT1').value = 45.0; document.getElementById('sliderT1').value = 45.0;
         document.getElementById('inputT2').value = 25.0; document.getElementById('sliderT2').value = 25.0;
-        document.getElementById('inputV1').value = 2.0;  document.getElementById('sliderV1').value = 2.0;
-        document.getElementById('inputV2').value = 1.0;  document.getElementById('sliderV2').value = 1.0;
+        document.getElementById('inputP1').value = 2.22; document.getElementById('sliderP1').value = 2.2;
+        document.getElementById('inputP2').value = 0.59; document.getElementById('sliderP2').value = 0.6;
         setInsertionDepth(40.0);
       });
 
       document.getElementById('presetEqual').addEventListener('click', () => {
         document.getElementById('inputT1').value = 50.0; document.getElementById('sliderT1').value = 50.0;
         document.getElementById('inputT2').value = 25.0; document.getElementById('sliderT2').value = 25.0;
-        document.getElementById('inputV1').value = 2.0;  document.getElementById('sliderV1').value = 2.0;
-        document.getElementById('inputV2').value = 2.0;  document.getElementById('sliderV2').value = 2.0;
+        document.getElementById('inputP1').value = 2.18; document.getElementById('sliderP1').value = 2.2;
+        document.getElementById('inputP2').value = 2.37; document.getElementById('sliderP2').value = 2.4;
         setInsertionDepth(47.0);
       });
 
       document.getElementById('presetHighHot').addEventListener('click', () => {
         document.getElementById('inputT1').value = 60.0; document.getElementById('sliderT1').value = 60.0;
         document.getElementById('inputT2').value = 25.0; document.getElementById('sliderT2').value = 25.0;
-        document.getElementById('inputV1').value = 5.0;  document.getElementById('sliderV1').value = 5.0;
-        document.getElementById('inputV2').value = 1.0;  document.getElementById('sliderV2').value = 1.0;
+        document.getElementById('inputP1').value = 13.8; document.getElementById('sliderP1').value = 13.8;
+        document.getElementById('inputP2').value = 0.59; document.getElementById('sliderP2').value = 0.6;
         syncAndCompute();
       });
 
       document.getElementById('presetHighCold').addEventListener('click', () => {
         document.getElementById('inputT1').value = 50.0; document.getElementById('sliderT1').value = 50.0;
         document.getElementById('inputT2').value = 20.0; document.getElementById('sliderT2').value = 20.0;
-        document.getElementById('inputV1').value = 1.0;  document.getElementById('sliderV1').value = 1.0;
-        document.getElementById('inputV2').value = 4.0;  document.getElementById('sliderV2').value = 4.0;
+        document.getElementById('inputP1').value = 0.55; document.getElementById('sliderP1').value = 0.6;
+        document.getElementById('inputP2').value = 9.50; document.getElementById('sliderP2').value = 9.5;
         syncAndCompute();
       });
 
       document.getElementById('resetDefaultsBtn').addEventListener('click', () => {
         document.getElementById('inputT1').value = 45.0; document.getElementById('sliderT1').value = 45.0;
         document.getElementById('inputT2').value = 25.0; document.getElementById('sliderT2').value = 25.0;
-        document.getElementById('inputV1').value = 2.0;  document.getElementById('sliderV1').value = 2.0;
-        document.getElementById('inputV2').value = 1.0;  document.getElementById('sliderV2').value = 1.0;
+        document.getElementById('inputP1').value = 2.22; document.getElementById('sliderP1').value = 2.2;
+        document.getElementById('inputP2').value = 0.59; document.getElementById('sliderP2').value = 0.6;
         const errD = document.getElementById('inputErrD');
         if (errD) errD.value = 0.50;
+        const errP = document.getElementById('inputErrP');
+        if (errP) errP.value = 5.0;
         document.getElementById('inputL').value = 100.0;
         document.getElementById('inputD').value = 19.52;
         document.getElementById('inputTwall').value = 6.0;
         document.getElementById('inputK').value = 170.0;
         document.getElementById('inputErrT').value = 2.0;
-        document.getElementById('inputErrV').value = 5.0;
         document.getElementById('inputErrCaliper').value = 0.02;
         setInsertionDepth(40.0);
       });

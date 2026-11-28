@@ -15,12 +15,12 @@ Developed for the **Heat & Mass Transfer (HMT)** laboratory project at the **Ind
 Given:
 - A cylindrical **Aluminum 6082** pin fin of total length $L = 100\text{ mm}$ and outer diameter $D = 19.52\text{ mm}$.
 - An insulating separation layer of thickness $t_{\text{wall}} = 6.0\text{ mm}$ isolating the two chambers ($L_{\text{eff}} = 94.0\text{ mm}$).
-- **Hot Chamber**: Steady-state air temperature $T_1$ and cross-flow velocity $v_1$.
-- **Cold Chamber**: Steady-state air temperature $T_2$ and cross-flow velocity $v_2$.
+- **Hot Chamber**: Steady-state air temperature $T_1$ and micromanometer dynamic pressure $\Delta P_1 \implies$ calculated cross-flow velocity $v_1 = \sqrt{2\Delta P_1/\rho_1}$.
+- **Cold Chamber**: Steady-state air temperature $T_2$ and micromanometer dynamic pressure $\Delta P_2 \implies$ calculated cross-flow velocity $v_2 = \sqrt{2\Delta P_2/\rho_2}$.
 - **Insertion Depth ($d$)**: User-selected rod exposure inside the hot chamber ($d_{\text{cold}} = L_{\text{eff}} - d$).
 - **Experimental Uncertainties**:
   - Thermocouple temperature measurement error: $\pm 2.0^\circ\text{C}$ ($\delta T_1 = \pm 2^\circ\text{C}$, $\delta T_2 = \pm 2^\circ\text{C}$)
-  - Micromanometer air velocity measurement error: $\pm 5.0\%$ ($\frac{\delta v}{v} = 0.05$)
+  - Digital micromanometer dynamic pressure error: $\pm 5.0\%$ ($\frac{\delta \Delta P}{\Delta P} = 0.05$)
   - Rod positioning/clamping error: $\pm 0.50\text{ mm}$ ($\delta d = \pm 0.50\text{ mm}$)
   - Vernier caliper least count for dimensions: $\pm 0.02\text{ mm}$ ($\delta L = \delta D = \delta t_{\text{wall}} = \pm 0.02\text{ mm}$)
 
@@ -111,25 +111,25 @@ The standard uncertainty $\sigma_q$ on the rod heat transfer rate is propagated 
 
 $$\sigma_q = \sqrt{ \sum_{i} \left( \frac{\partial q}{\partial x_i} \delta x_i \right)^2 }$$
 
-where $x_i \in \{T_1, T_2, v_1, v_2, d, L, D, t_{\text{wall}}, k\}$.
+where $x_i \in \{T_1, T_2, \Delta P_1, \Delta P_2, d, L, D, t_{\text{wall}}, k\}$.
 
-#### Typical Baseline Uncertainty Budget ($T_1=45^\circ\text{C}, T_2=25^\circ\text{C}, v_1=2\text{ m/s}, v_2=1\text{ m/s}, d=40\text{ mm}$):
+#### Typical Baseline Uncertainty Budget ($T_1=45^\circ\text{C}, T_2=25^\circ\text{C}, \Delta P_1=2.22\text{ Pa}\,[v_1=2.0\text{ m/s}], \Delta P_2=0.59\text{ Pa}\,[v_2=1.0\text{ m/s}], d=40\text{ mm}$):
 | Variable ($x_i$) | Nominal Value | Instrument Error ($\delta x_i$) | Error Contribution ($|c_i|$) | Variance Share (%) |
 |---|---|---|---|---|
-| **Hot Temp ($T_1$)** | $45.0^\circ\text{C}$ | $\pm 2.0^\circ\text{C}$ (Thermocouple) | $\pm 0.0790\text{ W}$ | **49.1%** |
-| **Cold Temp ($T_2$)** | $25.0^\circ\text{C}$ | $\pm 2.0^\circ\text{C}$ (Thermocouple) | $\pm 0.0793\text{ W}$ | **49.4%** |
-| **Cold Velocity ($v_2$)** | $1.0\text{ m/s}$ | $\pm 0.05\text{ m/s}$ ($\pm 5\%$) | $\pm 0.0100\text{ W}$ | **0.8%** |
-| **Hot Velocity ($v_1$)** | $2.0\text{ m/s}$ | $\pm 0.10\text{ m/s}$ ($\pm 5\%$) | $\pm 0.0097\text{ W}$ | **0.7%** |
+| **Hot Temp ($T_1$)** | $45.0^\circ\text{C}$ | $\pm 2.0^\circ\text{C}$ (Thermocouple) | $\pm 0.0796\text{ W}$ | **50.4%** |
+| **Cold Temp ($T_2$)** | $25.0^\circ\text{C}$ | $\pm 2.0^\circ\text{C}$ (Thermocouple) | $\pm 0.0786\text{ W}$ | **49.2%** |
+| **Cold Pressure ($\Delta P_2$)** | $0.59\text{ Pa}$ | $\pm 0.03\text{ Pa}$ ($\pm 5\%$) | $\pm 0.0050\text{ W}$ | **0.2%** |
+| **Hot Pressure ($\Delta P_1$)** | $2.22\text{ Pa}$ | $\pm 0.11\text{ Pa}$ ($\pm 5\%$) | $\pm 0.0048\text{ W}$ | **0.2%** |
 | **Insertion Depth ($d$)**| $40.0\text{ mm}$ | $\pm 0.50\text{ mm}$ (Positioning) | $\pm 0.0010\text{ W}$ | **< 0.1%** |
 | **Rod Diameter ($D$)** | $19.52\text{ mm}$ | $\pm 0.02\text{ mm}$ (Vernier LC) | $\pm 0.0005\text{ W}$ | **< 0.01%** |
 | **Rod Length ($L$)** | $100.0\text{ mm}$ | $\pm 0.02\text{ mm}$ (Vernier LC) | $\pm 0.0001\text{ W}$ | **< 0.01%** |
 | **Wall Thickness ($t_w$)**| $6.0\text{ mm}$ | $\pm 0.02\text{ mm}$ (Vernier LC) | $\pm 0.0002\text{ W}$ | **< 0.01%** |
 
 #### Key Experimental Findings:
-1. **Measured Heat Transfer Rate**: At $d = 40.0\text{ mm}$, $q = 0.792 \pm 0.113\text{ W}$ ($\pm 14.2\%$).
-2. **Recommended $1\sigma$ Feasible Range**: $[0.679\text{ W} — 0.905\text{ W}]$.
-3. **Comparison to Theoretical Peak**: Operates at $99.6\%$ of theoretical optimum ($q_{\text{max}} = 0.795\text{ W}$ at $d_{\text{opt}} = 42.88\text{ mm}$).
-4. **Dominant Uncertainty Source**: Thermocouple uncertainties ($\pm 2^\circ\text{C}$) drive **~98.5%** of the total variance in $q$ because the driving thermal potential $\Delta T = T_1 - T_2 = 20^\circ\text{C}$ carries a compounding $\pm 14\%$ uncertainty.
+1. **Measured Heat Transfer Rate**: At $d = 40.0\text{ mm}$, $q = 0.791 \pm 0.112\text{ W}$ ($\pm 14.2\%$).
+2. **Recommended $1\sigma$ Feasible Range**: $[0.679\text{ W} — 0.903\text{ W}]$.
+3. **Comparison to Theoretical Peak**: Operates at $99.6\%$ of theoretical optimum ($q_{\text{max}} = 0.794\text{ W}$ at $d_{\text{opt}} = 42.87\text{ mm}$).
+4. **Dominant Uncertainty Source**: Thermocouple uncertainties ($\pm 2^\circ\text{C}$) drive **~99.6%** of the total variance in $q$ because the driving thermal potential $\Delta T = T_1 - T_2 = 20^\circ\text{C}$ carries a compounding $\pm 14\%$ uncertainty.
 5. **Robustness to Insertion Positioning**: Even with $\pm 0.5\text{ mm}$ rod clamping error, the positioning contribution to $\delta q$ is minuscule ($< 0.1\%$ variance) due to the flat curvature of $q(d)$ around the optimum.
 
 ---
