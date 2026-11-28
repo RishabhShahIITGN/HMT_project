@@ -595,17 +595,17 @@
                 </linearGradient>
 
                 <!-- Flow arrow markers -->
-                <marker id="arrowCold" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+                <marker id="arrowCold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#38bdf8" />
                 </marker>
-                <marker id="arrowHotLeft" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-                  <path d="M 10 1 L 0 5 L 10 9 z" fill="#f43f5e" />
+                <marker id="arrowHotLeft" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#f43f5e" />
                 </marker>
-                <marker id="dimArrowCold" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+                <marker id="dimArrowCold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#38bdf8" />
                 </marker>
-                <marker id="dimArrowHot" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185" />
+                <marker id="dimArrowHot" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#fb7185" />
                 </marker>
               </defs>
 
@@ -621,12 +621,17 @@
 
               <!-- Upper Cold Airflow Arrows: Left-to-Right (➔) -->
               <g stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrowCold)" opacity="0.9">
-                <line x1="55" y1="110" x2="225" y2="110" />
-                <line x1="55" y1="145" x2="225" y2="145" />
-                <line x1="55" y1="180" x2="225" y2="180" />
+                <line x1="55" y1="120" x2="235" y2="120" />
+                <line x1="55" y1="150" x2="235" y2="150" />
+                <line x1="55" y1="180" x2="235" y2="180" />
               </g>
-              <rect x="55" y="80" width="245" height="26" rx="4" fill="#082f49" fill-opacity="0.9" stroke="#38bdf8" stroke-width="1" />
+              <rect x="55" y="80" width="250" height="26" rx="4" fill="#082f49" fill-opacity="0.9" stroke="#38bdf8" stroke-width="1" />
               <text x="65" y="97" fill="#bae6fd" font-size="11" font-family="monospace" font-weight="bold">ΔP₂ = <tspan id="svgP2">0.59</tspan> Pa ➔ v₂ = <tspan id="svgV2">1.00</tspan> m/s [Flow ➔]</text>
+              <!-- Cold Exhaust Streamline at Right -->
+              <g stroke="#38bdf8" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrowCold)" opacity="0.75">
+                <line x1="560" y1="195" x2="860" y2="195" />
+              </g>
+              <text x="860" y="210" text-anchor="end" fill="#7dd3fc" font-size="10" font-family="monospace" font-weight="bold">Cold Air Exhaust ➔</text>
 
               <!-- Middle: Separation Partition Layer (t_wall = 6.0 mm) -->
               <!-- y=225 to y=253 (height 28px) -->
@@ -644,12 +649,17 @@
 
               <!-- Lower Hot Airflow Arrows: Right-to-Left (⬅ ANTIPARALLEL) -->
               <g stroke="#f43f5e" stroke-width="2.5" marker-end="url(#arrowHotLeft)" opacity="0.9">
-                <line x1="225" y1="335" x2="55" y2="335" />
-                <line x1="225" y1="370" x2="55" y2="370" />
-                <line x1="225" y1="405" x2="55" y2="405" />
+                <line x1="235" y1="330" x2="60" y2="330" />
+                <line x1="235" y1="360" x2="60" y2="360" />
+                <line x1="235" y1="390" x2="60" y2="390" />
               </g>
-              <rect x="55" y="295" width="280" height="26" rx="4" fill="#4c0519" fill-opacity="0.9" stroke="#f43f5e" stroke-width="1" />
-              <text x="65" y="312" fill="#fda4af" font-size="11" font-family="monospace" font-weight="bold">⬅ v₁ = <tspan id="svgV1">2.00</tspan> m/s (ΔP₁ = <tspan id="svgP1">2.22</tspan> Pa) [Flow ⬅]</text>
+              <rect x="55" y="285" width="285" height="26" rx="4" fill="#4c0519" fill-opacity="0.9" stroke="#f43f5e" stroke-width="1" />
+              <text x="65" y="302" fill="#fda4af" font-size="11" font-family="monospace" font-weight="bold">⬅ v₁ = <tspan id="svgV1">2.00</tspan> m/s (ΔP₁ = <tspan id="svgP1">2.22</tspan> Pa) [Flow ⬅]</text>
+              <!-- Hot Inlet Streamline from Blower at Right -->
+              <g stroke="#f43f5e" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrowHotLeft)" opacity="0.75">
+                <line x1="860" y1="400" x2="600" y2="400" />
+              </g>
+              <text x="860" y="388" text-anchor="end" fill="#fda4af" font-size="10" font-family="monospace" font-weight="bold">⬅ Heated Blower Intake</text>
 
               <!-- Aluminum Pin Fin Rod (Dynamically Positioned) -->
               <!-- Rod Center X = 430, Width = 48 (Radius X = 24) -->
@@ -666,7 +676,7 @@
                 <ellipse id="svgRodHotTip" cx="430" cy="402" rx="24" ry="7" fill="#fb7185" stroke="#ffffff" stroke-width="1.5" />
 
                 <!-- Centerline axis -->
-                <line x1="430" y1="65" x2="430" y2="435" stroke="#94a3b8" stroke-dasharray="6 3" stroke-width="1.2" opacity="0.75" />
+                <line id="svgRodAxis" x1="430" y1="65" x2="430" y2="435" stroke="#94a3b8" stroke-dasharray="6 3" stroke-width="1.2" opacity="0.75" />
               </g>
 
               <!-- Tip Temperature Badges -->
@@ -694,9 +704,9 @@
                 <polygon id="dimArrowTotalBot" points="320,402 316,392 324,392" fill="#cbd5e1" />
 
                 <!-- Callout Badge for Total Rod Specs -->
-                <rect x="235" y="235" width="75" height="42" rx="6" fill="#0f172a" stroke="#475569" stroke-width="1.2" />
-                <text x="272" y="252" text-anchor="middle" fill="#f8fafc" font-size="12" font-family="monospace" font-weight="bold">L=100mm</text>
-                <text x="272" y="269" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="monospace">D=19.52mm</text>
+                <rect id="dimTotalBadgeBg" x="235" y="235" width="75" height="42" rx="6" fill="#0f172a" stroke="#475569" stroke-width="1.2" />
+                <text id="dimTotalBadgeTxtL" x="272" y="252" text-anchor="middle" fill="#f8fafc" font-size="12" font-family="monospace" font-weight="bold">L=100mm</text>
+                <text id="dimTotalBadgeTxtD" x="272" y="269" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="monospace">D=19.52mm</text>
               </g>
 
               <!-- Right Side: Insertion Depths d_cold & d Dimension Callouts -->
@@ -711,7 +721,7 @@
                 <!-- Dimension Card for Upper Cold Exposure -->
                 <rect id="dimCardColdBg" x="560" y="130" width="295" height="46" rx="8" fill="#082f49" fill-opacity="0.9" stroke="#0284c7" stroke-width="1.5" />
                 <text id="dimTextColdTitle" x="575" y="158" fill="#7dd3fc" font-size="13" font-family="monospace" font-weight="bold">
-                  d_cold = <tspan id="svgDimDcold">54.0</tspan> mm (Upper Duct)
+                  d_cold = <tspan id="svgDimDcold">54.0</tspan> ± <tspan id="svgDimSigmaCold">0.50</tspan> mm (Upper)
                 </text>
               </g>
 
@@ -1798,12 +1808,13 @@
       document.getElementById('svgDimSigma').textContent = err_d_mm.toFixed(2);
       document.getElementById('svgDimRange').textContent = `${(d_hot_mm - err_d_mm).toFixed(1)}–${(d_hot_mm + err_d_mm).toFixed(1)}`;
       document.getElementById('svgDimDcold').textContent = d_cold_mm.toFixed(1);
-      document.getElementById('svgDimSigmaCold').textContent = err_d_mm.toFixed(2);
+      const elSigmaCold = document.getElementById('svgDimSigmaCold');
+      if (elSigmaCold) elSigmaCold.textContent = err_d_mm.toFixed(2);
       document.getElementById('svgTipHotText').textContent = `${res.T_tip_hot.toFixed(1)}°C`;
       document.getElementById('svgTipColdText').textContent = `${res.T_tip_cold.toFixed(1)}°C`;
 
       // Dynamic vertical position of the SVG rod (Cold Chamber UP, Hot Chamber DOWN)
-      const scale = 300.0 / L_mm;
+      const scale = 2.4; // 2.4 px/mm ensures full 100 mm rod visual fits comfortably across extreme depths
       const cold_len_px = d_cold_mm * scale; // Protrudes upwards into Upper Cold Chamber
       const hot_len_px = d_hot_mm * scale;   // Protrudes downwards into Lower Hot Chamber
       const wall_top_y = 225.0;
@@ -1816,10 +1827,12 @@
       const rodColdTip = document.getElementById('svgRodColdTip');
       const rodHotTip = document.getElementById('svgRodHotTip');
 
-      rodBody.setAttribute('y', rod_top_y);
-      rodBody.setAttribute('height', rod_height);
-      rodColdTip.setAttribute('cy', rod_top_y);
-      rodHotTip.setAttribute('cy', rod_bot_y);
+      if (rodBody) {
+        rodBody.setAttribute('y', rod_top_y);
+        rodBody.setAttribute('height', Math.max(10, rod_height));
+      }
+      if (rodColdTip) rodColdTip.setAttribute('cy', rod_top_y);
+      if (rodHotTip) rodHotTip.setAttribute('cy', rod_bot_y);
 
       // Uncertainty tolerance bracket on lower hot insertion tip
       const unc_band_h = Math.max(6, (err_d_mm * 2.0) * scale);
@@ -1829,23 +1842,41 @@
         uncBand.setAttribute('height', unc_band_h);
       }
 
-      // Tip temperature badges
-      // Upper Cold Tip Badge
+      // Tip temperature badges (clamped so they never clip duct boundaries)
       const tipColdBg = document.getElementById('svgTipColdBadgeBg');
       const tipColdTxt = document.getElementById('svgTipColdText');
       if (tipColdBg && tipColdTxt) {
-        tipColdBg.setAttribute('y', rod_top_y - 32);
-        tipColdTxt.setAttribute('y', rod_top_y - 16);
+        const coldBadgeY = Math.max(26, rod_top_y - 28);
+        tipColdBg.setAttribute('y', coldBadgeY);
+        tipColdTxt.setAttribute('y', coldBadgeY + 16);
       }
-      // Lower Hot Tip Badge
+
       const tipHotBg = document.getElementById('svgTipHotBadgeBg');
       const tipHotTxt = document.getElementById('svgTipHotText');
       if (tipHotBg && tipHotTxt) {
-        tipHotBg.setAttribute('y', rod_bot_y + 12);
-        tipHotTxt.setAttribute('y', rod_bot_y + 28);
+        const hotBadgeY = Math.min(436, rod_bot_y + 8);
+        tipHotBg.setAttribute('y', hotBadgeY);
+        tipHotTxt.setAttribute('y', hotBadgeY + 16);
       }
 
-      // Left total rod dimension lines
+      // Centerline axis tracking the rod
+      const rodAxis = document.getElementById('svgRodAxis');
+      if (rodAxis) {
+        rodAxis.setAttribute('y1', Math.max(25, rod_top_y - 12));
+        rodAxis.setAttribute('y2', Math.min(462, rod_bot_y + 12));
+      }
+
+      // Dynamic Rod Thermal Gradient Stops matching ceramic partition wall position
+      const gradStopBaseCold = document.getElementById('gradStopBaseCold');
+      const gradStopBaseHot = document.getElementById('gradStopBaseHot');
+      if (gradStopBaseCold && gradStopBaseHot && rod_height > 0) {
+        const pctCold = Math.max(5, Math.min(90, ((wall_top_y - rod_top_y) / rod_height) * 100));
+        const pctHot = Math.max(pctCold + 2, Math.min(95, ((wall_bot_y - rod_top_y) / rod_height) * 100));
+        gradStopBaseCold.setAttribute('offset', `${pctCold.toFixed(1)}%`);
+        gradStopBaseHot.setAttribute('offset', `${pctHot.toFixed(1)}%`);
+      }
+
+      // Left total rod dimension lines and centered badge
       const extRodTop = document.getElementById('dimExtRodTop');
       const extRodBot = document.getElementById('dimExtRodBot');
       const lineRodTot = document.getElementById('dimLineRodTotal');
@@ -1860,6 +1891,18 @@
         lineRodTot.setAttribute('y2', rod_bot_y);
         if (arrTotTop) arrTotTop.setAttribute('points', `320,${rod_top_y} 316,${rod_top_y+10} 324,${rod_top_y+10}`);
         if (arrTotBot) arrTotBot.setAttribute('points', `320,${rod_bot_y} 316,${rod_bot_y-10} 324,${rod_bot_y-10}`);
+      }
+
+      const totalBadgeBg = document.getElementById('dimTotalBadgeBg');
+      const totalBadgeTxtL = document.getElementById('dimTotalBadgeTxtL');
+      const totalBadgeTxtD = document.getElementById('dimTotalBadgeTxtD');
+      const mid_rod_y = (rod_top_y + rod_bot_y) / 2.0;
+      if (totalBadgeBg && totalBadgeTxtL && totalBadgeTxtD) {
+        totalBadgeBg.setAttribute('y', mid_rod_y - 21);
+        totalBadgeTxtL.setAttribute('y', mid_rod_y - 4);
+        totalBadgeTxtD.setAttribute('y', mid_rod_y + 13);
+        totalBadgeTxtL.textContent = `L=${L_mm.toFixed(0)}mm`;
+        totalBadgeTxtD.textContent = `D=${D_mm.toFixed(2)}mm`;
       }
 
       // Right Side Upper: Cold Side Dimension Callout (d_cold)
