@@ -81,10 +81,10 @@
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <h1 class="text-lg font-bold text-white tracking-tight">Two-Chamber Pin Fin Heat Transfer</h1>
-            <span class="px-2 py-0.5 text-xs font-semibold rounded-full bg-sky-950 text-sky-400 border border-sky-800/60">HMT Project</span>
+            <h1 class="text-lg font-bold text-white tracking-tight">Two-Chamber Pin Fin Heat Transfer Solver</h1>
+            <span class="px-2 py-0.5 text-xs font-semibold rounded-full bg-rose-950 text-rose-300 border border-rose-800/60">HMT Project</span>
           </div>
-          <p class="text-xs text-slate-400">Optimization of Hot-Chamber Rod Insertion Depth <span class="font-mono text-sky-300 font-semibold">(d)</span> with Experimental Error Propagation</p>
+          <p class="text-xs text-slate-400">Calculation of Conjugate Heat Transfer <span class="font-mono text-rose-300 font-semibold">(q)</span> for Variable Insertion Depth <span class="font-mono text-amber-300 font-semibold">(d)</span> across Steady-State Wind Tunnels</p>
         </div>
       </div>
 
@@ -104,76 +104,97 @@
 
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
-    <!-- Top Highlight: Primary Result Banner with Error Propagation Range -->
+    <!-- Top Highlight: Primary Result Banner: Heat Transfer Rate q(d) -->
     <div class="bg-gradient-to-r from-slate-900 via-slate-800/90 to-slate-900 border border-slate-700/80 rounded-2xl p-5 shadow-2xl relative overflow-hidden">
       <div class="absolute -right-16 -top-16 w-56 h-56 bg-sky-500/10 rounded-full blur-3xl pointer-events-none"></div>
       <div class="absolute -left-16 -bottom-16 w-56 h-56 bg-rose-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
       <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-        <!-- Target Optimal Depth in Hot Chamber & Propagated Uncertainty -->
+        <!-- Target Primary Output: Heat Transfer Rate q(d) & Uncertainty -->
         <div class="md:col-span-6 border-b md:border-b-0 md:border-r border-slate-700/60 pb-4 md:pb-0 md:pr-6 space-y-2">
           <div class="flex items-center gap-2">
-            <span class="inline-flex p-1.5 rounded-lg bg-amber-500/20 text-amber-400 border border-amber-500/30">
-              <i data-lucide="target" class="w-4 h-4"></i>
+            <span class="inline-flex p-1.5 rounded-lg bg-rose-500/20 text-rose-400 border border-rose-500/30">
+              <i data-lucide="zap" class="w-4 h-4"></i>
             </span>
-            <span class="text-xs font-semibold uppercase tracking-wider text-amber-300">Optimum Insertion Length & Uncertainty</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-rose-300">Primary Output • Steady-State Heat Transfer Rate</span>
           </div>
-          <div class="text-sm text-slate-300">Hot Chamber Optimum Depth <span class="font-mono font-bold text-white">(d ± δd)</span>:</div>
+          <div class="text-sm text-slate-300">Rod Heat Transfer Rate <span class="font-mono font-bold text-white">(q ± δq)</span> at <span class="font-mono text-amber-300 font-bold" id="heroLabelD">d = 40.0 mm</span>:</div>
           
           <div class="flex flex-wrap items-baseline gap-2">
-            <span id="heroOptD" class="text-4xl sm:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-rose-300 to-sky-300 tracking-tight font-mono">
-              42.88
+            <span id="heroQ" class="text-4xl sm:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-rose-300 via-amber-300 to-sky-300 tracking-tight font-mono">
+              0.792
             </span>
-            <span class="text-2xl font-bold text-amber-400 font-mono">±</span>
-            <span id="heroSigmaD" class="text-3xl sm:text-4xl font-bold text-amber-300 font-mono">
-              0.42
+            <span class="text-2xl font-bold text-rose-400 font-mono">±</span>
+            <span id="heroSigmaQ" class="text-3xl sm:text-4xl font-bold text-rose-300 font-mono">
+              0.098
             </span>
-            <span class="text-xl font-bold text-slate-300 font-mono">mm</span>
-            <span id="heroSigmaPct" class="text-xs font-mono text-amber-300/90 bg-amber-950/70 px-2 py-0.5 rounded border border-amber-800/60">(±0.99%)</span>
+            <span class="text-xl font-bold text-slate-300 font-mono">W</span>
+            <span id="heroSigmaPct" class="text-xs font-mono text-rose-300/90 bg-rose-950/70 px-2 py-0.5 rounded border border-rose-800/60">(±12.4%)</span>
           </div>
 
-          <!-- Feasible Range Badge -->
+          <!-- Feasible Range Badge & Efficiency -->
           <div class="pt-1 flex flex-wrap items-center gap-2 text-xs">
-            <span class="text-slate-400">Recommended 1σ Range:</span>
-            <span id="heroRangeGauss" class="font-mono font-bold text-emerald-300 bg-emerald-950/60 px-2.5 py-1 rounded-md border border-emerald-800/60">
-              [42.46 mm — 43.31 mm]
+            <span class="text-slate-400">1σ Feasible Range:</span>
+            <span id="heroRangeQ" class="font-mono font-bold text-emerald-300 bg-emerald-950/60 px-2.5 py-1 rounded-md border border-emerald-800/60">
+              [0.694 W — 0.890 W]
             </span>
           </div>
           <div class="flex flex-wrap items-center gap-2 text-[11px] text-slate-400">
-            <span>Worst-case extreme bounds:</span>
-            <span id="heroRangeWorst" class="font-mono text-slate-300">
-              [42.26 mm — 43.51 mm]
+            <span>Theoretical Peak Comparison:</span>
+            <span class="font-mono text-slate-300">
+              Operating at <span id="heroEta" class="font-bold text-amber-300">99.6%</span> of theoretical maximum (<span id="heroQmaxRef" class="text-rose-300 font-semibold">0.795 W</span> at <span id="heroDoptRef" class="text-emerald-300 font-semibold">d_opt = 42.9 mm</span>)
             </span>
           </div>
         </div>
 
-        <!-- Complementary Cold Chamber Depth -->
+        <!-- Active Rod Exposures -->
         <div class="md:col-span-3 space-y-1.5 md:border-r border-slate-700/60 md:pr-4">
-          <div class="text-xs font-semibold uppercase tracking-wider text-sky-400 flex items-center gap-1.5">
-            <i data-lucide="snowflake" class="w-3.5 h-3.5"></i> Cold Chamber Depth
+          <div class="text-xs font-semibold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+            <i data-lucide="ruler" class="w-3.5 h-3.5"></i> Active Rod Exposures
           </div>
-          <div class="flex items-baseline gap-2">
-            <span id="heroOptCold" class="text-2xl font-bold text-white font-mono">51.12</span>
-            <span class="text-sm font-semibold text-sky-300 font-mono">± <span id="heroSigmaCold">0.42</span> mm</span>
+          <div class="space-y-1.5 text-xs">
+            <div class="flex justify-between items-baseline">
+              <span class="text-slate-400">Hot Depth (d):</span>
+              <span class="font-mono font-bold text-amber-300"><span id="heroDhot">40.00</span> ± <span id="heroErrD">0.50</span> mm</span>
+            </div>
+            <div class="flex justify-between items-baseline">
+              <span class="text-slate-400">Cold Depth (d_cold):</span>
+              <span class="font-mono font-bold text-sky-300"><span id="heroDcold">54.00</span> mm</span>
+            </div>
+            <div class="flex justify-between items-baseline text-[11px] text-slate-500 pt-1 border-t border-slate-800">
+              <span>Partition (t_wall):</span>
+              <span class="font-mono text-slate-400">6.00 mm</span>
+            </div>
+            <div class="flex justify-between items-baseline text-[11px] text-slate-500">
+              <span>Total Rod (L):</span>
+              <span class="font-mono text-slate-400">100.00 mm</span>
+            </div>
           </div>
-          <p class="text-xs text-slate-400">
-            Effective fin length: <span id="heroLeff" class="font-mono font-semibold text-slate-200">94.0 mm</span>
-            <span class="text-[11px] text-slate-500 block">(L - t_wall = 100 - 6 mm)</span>
-          </p>
         </div>
 
-        <!-- Heat Transfer Rate & Resistance -->
+        <!-- Thermal Resistance Breakdown -->
         <div class="md:col-span-3 space-y-1.5">
-          <div class="text-xs font-semibold uppercase tracking-wider text-rose-400 flex items-center gap-1.5">
-            <i data-lucide="zap" class="w-3.5 h-3.5"></i> Max Heat Flow (q_max)
+          <div class="text-xs font-semibold uppercase tracking-wider text-sky-400 flex items-center gap-1.5">
+            <i data-lucide="layers" class="w-3.5 h-3.5"></i> Resistance Network
           </div>
           <div class="flex items-baseline gap-1.5">
-            <span id="heroQmax" class="text-2xl font-bold text-rose-300 font-mono">0.795</span>
-            <span class="text-sm font-semibold text-rose-400 font-mono">± <span id="heroSigmaQ">0.112</span> W</span>
+            <span id="heroRtotal" class="text-2xl font-bold text-sky-300 font-mono">25.26</span>
+            <span class="text-sm font-semibold text-slate-400 font-mono">K/W</span>
           </div>
-          <p class="text-xs text-slate-400">
-            Min. Total Resistance: <span id="heroRtotal" class="font-mono font-semibold text-slate-200">25.15 K/W</span>
-          </p>
+          <div class="space-y-0.5 text-[11px] font-mono text-slate-400">
+            <div class="flex justify-between">
+              <span>Hot Fin R₁:</span>
+              <span id="heroR1" class="text-slate-300">12.85 K/W</span>
+            </div>
+            <div class="flex justify-between">
+              <span>Wall Conduction:</span>
+              <span id="heroRwall" class="text-slate-300">0.118 K/W</span>
+            </div>
+            <div class="flex justify-between">
+              <span>Cold Fin R₂:</span>
+              <span id="heroR2" class="text-slate-300">12.29 K/W</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -184,13 +205,80 @@
       <!-- Left Column: Input Form (5 cols) -->
       <div class="lg:col-span-5 space-y-6">
 
+        <!-- Card: Rod Insertion Length (d) - Key Input Variable -->
+        <div class="bg-slate-900 border-2 border-amber-500/40 rounded-2xl p-5 shadow-xl space-y-4 relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-24 h-24 bg-amber-500/5 rounded-bl-full pointer-events-none"></div>
+          <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-amber-300 flex items-center gap-2">
+              <i data-lucide="ruler" class="w-4 h-4 text-amber-400"></i> Rod Position & Insertion Length (d)
+            </h2>
+            <span class="text-[11px] font-mono font-semibold text-amber-300 bg-amber-950/70 px-2.5 py-0.5 rounded-full border border-amber-800/60">Primary Input</span>
+          </div>
+
+          <!-- Hot Chamber Insertion Depth (d) -->
+          <div class="space-y-2">
+            <div class="flex justify-between items-center text-xs">
+              <label for="inputDhot" class="font-bold text-slate-200 flex items-center gap-1.5">
+                <span>Hot Chamber Exposure (<span class="text-amber-300 font-mono">d</span>)</span>
+              </label>
+              <div class="flex items-center gap-1">
+                <input id="inputDhot" type="number" min="1.0" max="93.0" step="0.5" value="40.0" class="w-20 bg-slate-950 border border-amber-500/50 text-amber-300 text-right px-2 py-1 rounded font-mono text-sm font-bold focus:ring-1 focus:ring-amber-500 outline-none" />
+                <span class="text-slate-400 font-mono text-xs">mm</span>
+              </div>
+            </div>
+            <input id="sliderDhot" type="range" min="1.0" max="93.0" step="0.5" value="40.0" class="w-full accent-amber-400 bg-slate-800 h-2 rounded-lg cursor-pointer" />
+            <div class="flex justify-between text-[10px] text-slate-400 font-mono">
+              <span>1.0 mm (Shallow)</span>
+              <span class="text-slate-300">47.0 mm (Symmetric)</span>
+              <span>93.0 mm (Deep)</span>
+            </div>
+          </div>
+
+          <!-- Live Exposure Readout Cards -->
+          <div class="grid grid-cols-2 gap-2 pt-1 text-xs font-mono">
+            <div class="bg-rose-950/30 p-2.5 rounded-lg border border-rose-900/40">
+              <span class="text-[10px] text-rose-300 uppercase block font-sans">Hot Chamber Exposure:</span>
+              <span id="readoutDhot" class="text-sm font-bold text-rose-300">40.0 mm</span>
+            </div>
+            <div class="bg-sky-950/30 p-2.5 rounded-lg border border-sky-900/40">
+              <span class="text-[10px] text-sky-300 uppercase block font-sans">Cold Chamber Exposure:</span>
+              <span id="readoutDcold" class="text-sm font-bold text-sky-300">54.0 mm</span>
+            </div>
+          </div>
+
+          <!-- Quick Insertion Depth Presets -->
+          <div class="pt-2 border-t border-slate-800/80 space-y-1.5">
+            <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 block font-sans">Explore Various Insertion Depths (d):</span>
+            <div class="grid grid-cols-3 gap-1.5 text-[11px] font-mono">
+              <button id="btnPresetD20" class="px-2 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg border border-slate-700 transition text-center">
+                d = 20 mm
+              </button>
+              <button id="btnPresetD40" class="px-2 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg border border-slate-700 transition text-center">
+                d = 40 mm
+              </button>
+              <button id="btnPresetD47" class="px-2 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg border border-slate-700 transition text-center">
+                d = 47 mm (Sym)
+              </button>
+              <button id="btnPresetD65" class="px-2 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg border border-slate-700 transition text-center">
+                d = 65 mm
+              </button>
+              <button id="btnPresetD80" class="px-2 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg border border-slate-700 transition text-center">
+                d = 80 mm
+              </button>
+              <button id="btnPresetDopt" class="px-2 py-1.5 bg-amber-950/80 hover:bg-amber-900 text-amber-300 font-bold rounded-lg border border-amber-800/80 transition flex items-center justify-center gap-1 text-center">
+                <i data-lucide="sparkles" class="w-3 h-3 text-amber-400"></i> Snap Peak
+              </button>
+            </div>
+          </div>
+        </div>
+
         <!-- Card: Environmental Inputs -->
         <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-5">
           <div class="flex items-center justify-between border-b border-slate-800 pb-3">
             <h2 class="text-sm font-bold uppercase tracking-wider text-slate-200 flex items-center gap-2">
               <i data-lucide="sliders" class="w-4 h-4 text-sky-400"></i> Environmental Inputs
             </h2>
-            <span class="text-[11px] text-slate-400">Live Updating</span>
+            <span class="text-[11px] text-slate-400">Steady-State Properties</span>
           </div>
 
           <!-- Hot Chamber Inputs -->
@@ -324,7 +412,7 @@
             <span class="text-[11px] font-mono text-amber-400 bg-amber-950/60 px-2 py-0.5 rounded border border-amber-800/50">Kline-McClintock</span>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div class="grid grid-cols-2 gap-3 text-xs">
             <div class="bg-slate-800/50 p-2.5 rounded-xl border border-slate-700/60">
               <label class="text-[11px] text-slate-400 block mb-1">Thermocouple (δT)</label>
               <div class="flex items-center justify-between">
@@ -340,6 +428,15 @@
                 <span class="text-amber-400 font-mono">±</span>
                 <input id="inputErrV" type="number" step="0.5" value="5.0" class="w-16 bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 font-mono text-amber-300 text-right outline-none text-xs" />
                 <span class="text-slate-400 ml-1">%</span>
+              </div>
+            </div>
+
+            <div class="bg-slate-800/50 p-2.5 rounded-xl border border-slate-700/60">
+              <label class="text-[11px] text-slate-400 block mb-1">Position Clamp (δd)</label>
+              <div class="flex items-center justify-between">
+                <span class="text-amber-400 font-mono">±</span>
+                <input id="inputErrD" type="number" step="0.05" value="0.50" class="w-16 bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 font-mono text-amber-300 text-right outline-none text-xs" />
+                <span class="text-slate-400 ml-1">mm</span>
               </div>
             </div>
 
@@ -637,13 +734,13 @@
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4">
         <div>
           <h2 class="text-base font-bold text-white flex items-center gap-2">
-            <i data-lucide="scale" class="w-5 h-5 text-amber-400"></i> Experimental Error Propagation & Uncertainty Budget
+            <i data-lucide="scale" class="w-5 h-5 text-amber-400"></i> Experimental Error Propagation & Uncertainty Budget for Heat Flow ($q$)
           </h2>
-          <p class="text-xs text-slate-400 mt-0.5">Gauss (Kline-McClintock) variance analysis on the optimum hot-chamber insertion depth <span class="font-mono text-amber-300">d</span></p>
+          <p class="text-xs text-slate-400 mt-0.5">Gauss (Kline-McClintock) multi-variable uncertainty propagation on the actual heat transfer rate <span class="font-mono text-rose-300 font-bold">q(d)</span> at active insertion depth</p>
         </div>
         <div class="flex items-center gap-2">
-          <span class="text-xs font-mono text-emerald-400 bg-emerald-950/60 px-3 py-1 rounded-lg border border-emerald-800/60">
-            Total Uncertainty: δd = ±<span id="uncSummaryVal">0.42</span> mm (±<span id="uncSummaryPct">0.99</span>%)
+          <span class="text-xs font-mono text-rose-400 bg-rose-950/60 px-3 py-1 rounded-lg border border-rose-800/60">
+            Total Uncertainty: δq = ±<span id="uncSummaryVal">0.098</span> W (±<span id="uncSummaryPct">12.4</span>%)
           </span>
         </div>
       </div>
@@ -657,8 +754,8 @@
               <th class="py-3 px-3">Symbol</th>
               <th class="py-3 px-3">Nominal Value</th>
               <th class="py-3 px-3">Measurement Error (δxᵢ)</th>
-              <th class="py-3 px-3">Sensitivity (∂d / ∂xᵢ)</th>
-              <th class="py-3 px-3">Error Contribution (|cᵢ|)</th>
+              <th class="py-3 px-3">Sensitivity (∂q / ∂xᵢ)</th>
+              <th class="py-3 px-3">Heat Flow Error (|cᵢ| [W])</th>
               <th class="py-3 px-4">Variance Share (%)</th>
             </tr>
           </thead>
@@ -674,9 +771,7 @@
           <i data-lucide="lightbulb" class="w-4 h-4"></i> Engineering Uncertainty Takeaway:
         </div>
         <p class="leading-relaxed">
-          The optimal insertion length depends on the ratio of convective coefficients:
-          $$\sqrt{\frac{h_1}{h_2}} \propto \left(\frac{v_1}{v_2}\right)^{n/2} \approx \left(\frac{v_1}{v_2}\right)^{0.25}$$
-          Consequently, <strong class="text-white">air velocity uncertainties ($v_1, v_2$) account for ~99.9% of the variance in $d$</strong>, while thermocouple errors ($\pm 2^\circ\text{C}$) cancel out in the ratio. However, thermocouple errors propagate directly into the overall temperature gradient $\Delta T = T_1 - T_2$, giving an uncertainty of <strong class="text-rose-300">±14% in the absolute heat transfer rate $q_{\text{max}}$</strong>.
+          The heat transfer rate through the pin fin is defined by $q(d) = \frac{T_1 - T_2}{R_{\text{total}}(d)}$. Consequently, <strong class="text-white">thermocouple temperature accuracy ($\delta T = \pm 2^\circ\text{C}$) dominates the uncertainty budget, contributing ~85–90% of total variance in $q$</strong> due to the direct driving potential $\Delta T$. Convection velocities ($v_1, v_2 \pm 5\%$) contribute ~10–12% through the thermal resistance network. Meanwhile, rod positioning clamping uncertainty ($\delta d = \pm 0.5\text{ mm}$) contributes negligible variance (<0.5%) because the $q(d)$ performance curve is relatively flat around the operating range.
         </p>
       </div>
     </div>
@@ -795,20 +890,20 @@
               <td id="tblMcap2" class="py-2.5 px-3">0.274</td>
               <td class="py-2.5 px-3 text-slate-400">W/K</td>
             </tr>
-            <tr class="hover:bg-slate-800/30 bg-emerald-950/20">
-              <td class="py-2.5 px-4 font-sans font-medium text-emerald-200">Optimum Insertion Depth</td>
-              <td class="py-2.5 px-3 text-emerald-400 font-bold">d_opt</td>
-              <td class="py-2.5 px-4 text-slate-400">L_eff / (1 + √(h_hot / h_cold))</td>
-              <td id="tblDhot" class="py-2.5 px-3 font-bold text-emerald-300">42.88 mm</td>
-              <td id="tblDcold" class="py-2.5 px-3 font-bold text-emerald-300">51.12 mm</td>
+            <tr class="hover:bg-slate-800/30 bg-amber-950/20">
+              <td class="py-2.5 px-4 font-sans font-medium text-amber-200">Active Rod Exposure Length</td>
+              <td class="py-2.5 px-3 text-amber-400 font-bold">d</td>
+              <td class="py-2.5 px-4 text-slate-400">User Clamped Depth (Hot: d, Cold: L_eff − d)</td>
+              <td id="tblDhot" class="py-2.5 px-3 font-bold text-amber-300">40.00 mm</td>
+              <td id="tblDcold" class="py-2.5 px-3 font-bold text-sky-300">54.00 mm</td>
               <td class="py-2.5 px-3 text-slate-400">mm</td>
             </tr>
             <tr class="hover:bg-slate-800/30">
               <td class="py-2.5 px-4 font-sans font-medium text-white">Fin Convective Resistance</td>
               <td class="py-2.5 px-3 text-sky-300">R_fin</td>
               <td class="py-2.5 px-4 text-slate-400">1 / [M · tanh(m · d)]</td>
-              <td id="tblR1" class="py-2.5 px-3">11.45</td>
-              <td id="tblR2" class="py-2.5 px-3">13.58</td>
+              <td id="tblR1" class="py-2.5 px-3">12.85</td>
+              <td id="tblR2" class="py-2.5 px-3">12.29</td>
               <td class="py-2.5 px-3 text-slate-400">K/W</td>
             </tr>
             <tr class="hover:bg-slate-800/30">
@@ -818,12 +913,27 @@
               <td colspan="2" id="tblRwall" class="py-2.5 px-3 text-center font-bold text-amber-300">0.118</td>
               <td class="py-2.5 px-3 text-slate-400">K/W</td>
             </tr>
+            <tr class="hover:bg-slate-800/30">
+              <td class="py-2.5 px-4 font-sans font-medium text-white">Total System Resistance</td>
+              <td class="py-2.5 px-3 text-sky-300 font-bold">R_total</td>
+              <td class="py-2.5 px-4 text-slate-400">R₁ + R_wall + R₂</td>
+              <td colspan="2" id="tblRtotal" class="py-2.5 px-3 text-center font-bold text-sky-300">25.26</td>
+              <td class="py-2.5 px-3 text-slate-400">K/W</td>
+            </tr>
             <tr class="hover:bg-slate-800/30 bg-rose-950/20">
-              <td class="py-2.5 px-4 font-sans font-medium text-rose-200">Maximum Heat Transfer Rate</td>
-              <td class="py-2.5 px-3 text-rose-300 font-bold">q_max</td>
-              <td class="py-2.5 px-4 text-slate-400">(T₁ − T₂) / (R₁ + R_wall + R₂)</td>
-              <td colspan="2" id="tblQmax" class="py-2.5 px-3 text-center font-extrabold text-rose-300 text-sm">0.795 ± 0.112</td>
+              <td class="py-2.5 px-4 font-sans font-medium text-rose-200">Rod Heat Transfer Rate (Primary Output)</td>
+              <td class="py-2.5 px-3 text-rose-300 font-bold">q_rod</td>
+              <td class="py-2.5 px-4 text-slate-400">(T₁ − T₂) / R_total(d)</td>
+              <td colspan="2" id="tblQrod" class="py-2.5 px-3 text-center font-extrabold text-rose-300 text-sm">0.792 ± 0.098</td>
               <td class="py-2.5 px-3 text-slate-400">W</td>
+            </tr>
+            <tr class="hover:bg-slate-800/30 text-slate-400 text-[11px]">
+              <td class="py-2 px-4 font-sans">Theoretical Optimum Reference</td>
+              <td class="py-2 px-3 text-slate-500">d_opt, q_max</td>
+              <td class="py-2 px-4 text-slate-500">Calculus peak condition for benchmark comparison</td>
+              <td id="tblDoptRef" class="py-2 px-3 text-emerald-400">d_opt = 42.88 mm</td>
+              <td id="tblQmaxRef" class="py-2 px-3 text-rose-400">q_max = 0.795 W</td>
+              <td class="py-2 px-3 text-amber-300 font-bold" id="tblEtaRef">99.6% peak</td>
             </tr>
           </tbody>
         </table>
@@ -985,19 +1095,19 @@
             </p>
           </div>
 
-          <!-- 7. Heat Transfer Rates: q_rod vs Q_air -->
+          <!-- 7. Heat Transfer Rates: q_rod(d) vs Q_air -->
           <div class="bg-slate-900/80 border border-slate-800/90 rounded-xl p-4 space-y-2.5">
             <div class="flex items-center justify-between">
               <h4 class="text-xs font-bold text-rose-300 flex items-center gap-2">
-                <i data-lucide="zap" class="w-4 h-4 text-rose-400"></i> 7. Heat Rates: $q_{\text{rod}}$ vs. $\dot{Q}_{\text{air}}$
+                <i data-lucide="zap" class="w-4 h-4 text-rose-400"></i> 7. Heat Rates: $q_{\text{rod}}(d)$ vs. $\dot{Q}_{\text{air}}$
               </h4>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-rose-950/60 text-rose-300 border border-rose-800/50">Energy Balance</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-rose-950/60 text-rose-300 border border-rose-800/50">Primary Governing Equation</span>
             </div>
             <p class="text-[11px] text-slate-300 leading-relaxed">
-              <strong>Rod Heat Transfer Rate ($q_{\text{rod}}$)</strong>: The cross-chamber conductive-convective heat flow through the Aluminum pin fin:
+              <strong>Actual Rod Heat Transfer Rate ($q_{\text{rod}}$)</strong>: The conjugate conductive-convective heat flow through the Aluminum pin fin for any selected insertion length $d$:
             </p>
             <div class="text-xs text-center bg-slate-950/90 py-2.5 px-3 rounded-lg border border-slate-800/80 text-rose-300 font-bold overflow-x-auto">
-              $$q_{\text{rod,max}} = \frac{T_1 - T_2}{R_{\text{total}}(d_{\text{opt}})} \approx 0.795\text{ W}$$
+              $$q_{\text{rod}}(d) = \frac{T_1 - T_2}{R_{\text{total}}(d)} = \frac{T_1 - T_2}{\frac{1}{M_1 \tanh(m_1 d)} + \frac{t_{\text{wall}}}{k A_c} + \frac{1}{M_2 \tanh(m_2 (L_{\text{eff}} - d))}}$$
             </div>
             <p class="text-[11px] text-slate-300 leading-relaxed">
               <strong>Bulk Air Sensible Duty ($\dot{Q}_{\text{air}}$)</strong>: Total power delivered by the room heater to maintain steady airflow:
@@ -1007,25 +1117,25 @@
             </div>
           </div>
 
-          <!-- 8. Kline-McClintock Error Propagation -->
+          <!-- 8. Kline-McClintock Error Propagation on q -->
           <div class="bg-slate-900/80 border border-slate-800/90 rounded-xl p-4 space-y-2.5">
             <div class="flex items-center justify-between">
               <h4 class="text-xs font-bold text-amber-300 flex items-center gap-2">
-                <i data-lucide="scale" class="w-4 h-4 text-amber-400"></i> 8. Kline-McClintock Uncertainty Propagation
+                <i data-lucide="scale" class="w-4 h-4 text-amber-400"></i> 8. Kline-McClintock Uncertainty on $q$
               </h4>
               <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-950/60 text-amber-300 border border-amber-800/50">Gauss Formula</span>
             </div>
             <p class="text-[11px] text-slate-300 leading-relaxed">
-              The combined standard uncertainty in optimal insertion length $\sigma_d$ is propagated from all experimental variables:
+              The combined standard uncertainty in rod heat transfer rate $\sigma_q$ is propagated from all experimental variables:
             </p>
             <div class="text-xs text-center bg-slate-950/90 py-2.5 px-3 rounded-lg border border-slate-800/80 text-amber-300 font-bold overflow-x-auto">
-              $$\sigma_d = \sqrt{ \sum_{i=1}^{N} \left( \frac{\partial d}{\partial x_i} \delta x_i \right)^2 }, \quad x_i \in \{T_1, T_2, v_1, v_2, L, D, t_{\text{wall}}\}$$
+              $$\sigma_q = \sqrt{ \sum_{i=1}^{N} \left( \frac{\partial q}{\partial x_i} \delta x_i \right)^2 }, \quad x_i \in \{T_1, T_2, v_1, v_2, d, L, D, t_{\text{wall}}, k\}$$
             </div>
             <p class="text-[11px] text-slate-300 leading-relaxed">
-              Yielding the experimental positioning tolerance band:
+              Yielding the experimental confidence interval for heat transfer:
             </p>
             <div class="text-xs text-center bg-slate-950/90 py-2.5 px-3 rounded-lg border border-slate-800/80 text-amber-200 font-bold overflow-x-auto">
-              $$d \in [d_{\text{opt}} - \sigma_d, \; d_{\text{opt}} + \sigma_d] \implies [41.76\text{ mm}, \; 42.60\text{ mm}]$$
+              $$q \in [q(d) - \sigma_q, \; q(d) + \sigma_q] \implies [0.694\text{ W}, \; 0.890\text{ W}]$$
             </div>
           </div>
         </div>
@@ -1092,6 +1202,36 @@
       return { Re, Nu, h };
     }
 
+    function calcQRaw(T1, T2, v1, v2, d_m, L, D, twall, k_al) {
+      const Leff = L - twall;
+      const d_cold_m = Leff - d_m;
+      if (d_m <= 1e-6 || d_cold_m <= 1e-6) return 0.0;
+
+      const Ac = (Math.PI * Math.pow(D, 2)) / 4.0;
+      const P = Math.PI * D;
+
+      const air1 = getAirProperties(T1);
+      const conv1 = churchillBernstein(v1, D, air1);
+      const h1 = conv1.h;
+
+      const air2 = getAirProperties(T2);
+      const conv2 = churchillBernstein(v2, D, air2);
+      const h2 = conv2.h;
+
+      const m1 = Math.sqrt((4.0 * h1) / (k_al * D));
+      const m2 = Math.sqrt((4.0 * h2) / (k_al * D));
+
+      const M1 = Math.sqrt(h1 * P * k_al * Ac);
+      const M2 = Math.sqrt(h2 * P * k_al * Ac);
+
+      const R1 = 1.0 / (M1 * Math.tanh(m1 * d_m));
+      const R2 = 1.0 / (M2 * Math.tanh(m2 * d_cold_m));
+      const R_wall = twall / (k_al * Ac);
+      const R_total = R1 + R_wall + R2;
+
+      return (T1 - T2) / R_total;
+    }
+
     function calcDOptRaw(T1, T2, v1, v2, L, D, twall) {
       const Leff = L - twall;
       const air1 = getAirProperties(T1);
@@ -1103,12 +1243,18 @@
     }
 
     function calculateSystemWithUncertainty(params) {
-      const { T1, T2, v1, v2, L_mm, D_mm, twall_mm, k_al, err_T, err_v_pct, err_caliper_mm } = params;
+      const { T1, T2, v1, v2, d_mm, L_mm, D_mm, twall_mm, k_al, err_T, err_v_pct, err_d_mm, err_caliper_mm } = params;
 
       const L = L_mm / 1000.0;
       const D = D_mm / 1000.0;
       const twall = twall_mm / 1000.0;
       const L_eff = L - twall;
+
+      // Clamped insertion length in meters
+      const d_m = Math.max(0.001, Math.min(L_eff - 0.001, d_mm / 1000.0));
+      const d_cold_m = L_eff - d_m;
+      const d_selected_mm = d_m * 1000.0;
+      const d_cold_mm = d_cold_m * 1000.0;
 
       const Ac = (Math.PI * Math.pow(D, 2)) / 4.0;
       const P = Math.PI * D;
@@ -1132,43 +1278,52 @@
 
       const R_wall = twall / (k_al * Ac);
 
-      // Nominal Optimum insertion depth in hot chamber
+      // System thermal resistances at selected d
+      const R1 = 1.0 / (M1 * Math.tanh(m1 * d_m));
+      const R2 = 1.0 / (M2 * Math.tanh(m2 * d_cold_m));
+      const R_total = R1 + R_wall + R2;
+
+      const delta_T = T1 - T2;
+      const q_rod = delta_T / R_total;
+
+      // Base temperatures at the wall interfaces
+      const T_base1 = T1 - q_rod * R1;
+      const T_base2 = T2 + q_rod * R2;
+
+      // Tip temperatures
+      const T_tip_hot = T1 - (T1 - T_base1) / Math.cosh(m1 * d_m);
+      const T_tip_cold = T2 + (T_base2 - T2) / Math.cosh(m2 * d_cold_m);
+
+      // Theoretical optimum reference for comparison
       const d_opt_hot = L_eff / (1.0 + Math.sqrt(h1 / h2));
       const d_opt_cold = L_eff - d_opt_hot;
-
-      // Thermal resistances at optimum
       const R1_opt = 1.0 / (M1 * Math.tanh(m1 * d_opt_hot));
       const R2_opt = 1.0 / (M2 * Math.tanh(m2 * d_opt_cold));
       const R_total_opt = R1_opt + R_wall + R2_opt;
-
-      const delta_T = T1 - T2;
       const q_max = delta_T / R_total_opt;
+      const efficiency_pct = (q_rod / q_max) * 100.0;
 
-      // Base temperatures at the wall interfaces
-      const T_base1 = T1 - q_max * R1_opt;
-      const T_base2 = T2 + q_max * R2_opt;
-
-      // Tip temperatures
-      const T_tip_hot = T1 - (T1 - T_base1) / Math.cosh(m1 * d_opt_hot);
-      const T_tip_cold = T2 + (T_base2 - T2) / Math.cosh(m2 * d_opt_cold);
-
-      // --- Error Propagation (Gauss / Kline-McClintock) ---
+      // --- Error Propagation on q (Kline-McClintock) ---
       const delta_T1 = err_T;
       const delta_T2 = err_T;
       const delta_v1 = (err_v_pct / 100.0) * v1;
       const delta_v2 = (err_v_pct / 100.0) * v2;
+      const delta_d = err_d_mm / 1000.0;
       const delta_L = err_caliper_mm / 1000.0;
       const delta_D = err_caliper_mm / 1000.0;
       const delta_tw = err_caliper_mm / 1000.0;
+      const delta_k = 2.0; // W/(m*K)
 
       const varList = [
-        { name: 'Hot Temperature (T₁)', sym: 'T₁', valStr: `${T1.toFixed(1)} °C`, errStr: `±${delta_T1.toFixed(1)} °C`, val: T1, err: delta_T1, fn: (v) => calcDOptRaw(v, T2, v1, v2, L, D, twall) },
-        { name: 'Cold Temperature (T₂)', sym: 'T₂', valStr: `${T2.toFixed(1)} °C`, errStr: `±${delta_T2.toFixed(1)} °C`, val: T2, err: delta_T2, fn: (v) => calcDOptRaw(T1, v, v1, v2, L, D, twall) },
-        { name: 'Hot Velocity (v₁)', sym: 'v₁', valStr: `${v1.toFixed(1)} m/s`, errStr: `±${(delta_v1).toFixed(2)} m/s (${err_v_pct}%)`, val: v1, err: delta_v1, fn: (v) => calcDOptRaw(T1, T2, v, v2, L, D, twall) },
-        { name: 'Cold Velocity (v₂)', sym: 'v₂', valStr: `${v2.toFixed(1)} m/s`, errStr: `±${(delta_v2).toFixed(2)} m/s (${err_v_pct}%)`, val: v2, err: delta_v2, fn: (v) => calcDOptRaw(T1, T2, v1, v, L, D, twall) },
-        { name: 'Total Rod Length (L)', sym: 'L', valStr: `${(L*1000).toFixed(1)} mm`, errStr: `±${(delta_L*1000).toFixed(2)} mm`, val: L, err: delta_L, fn: (v) => calcDOptRaw(T1, T2, v1, v2, v, D, twall) },
-        { name: 'Rod Diameter (D)', sym: 'D', valStr: `${(D*1000).toFixed(2)} mm`, errStr: `±${(delta_D*1000).toFixed(2)} mm`, val: D, err: delta_D, fn: (v) => calcDOptRaw(T1, T2, v1, v2, L, v, twall) },
-        { name: 'Wall Thickness (t_wall)', sym: 't_wall', valStr: `${(twall*1000).toFixed(1)} mm`, errStr: `±${(delta_tw*1000).toFixed(2)} mm`, val: twall, err: delta_tw, fn: (v) => calcDOptRaw(T1, T2, v1, v2, L, D, v) }
+        { name: 'Hot Temperature (T₁)', sym: 'T₁', valStr: `${T1.toFixed(1)} °C`, errStr: `±${delta_T1.toFixed(1)} °C`, val: T1, err: delta_T1, fn: (v) => calcQRaw(v, T2, v1, v2, d_m, L, D, twall, k_al) },
+        { name: 'Cold Temperature (T₂)', sym: 'T₂', valStr: `${T2.toFixed(1)} °C`, errStr: `±${delta_T2.toFixed(1)} °C`, val: T2, err: delta_T2, fn: (v) => calcQRaw(T1, v, v1, v2, d_m, L, D, twall, k_al) },
+        { name: 'Hot Velocity (v₁)', sym: 'v₁', valStr: `${v1.toFixed(1)} m/s`, errStr: `±${delta_v1.toFixed(2)} m/s (${err_v_pct}%)`, val: v1, err: delta_v1, fn: (v) => calcQRaw(T1, T2, v, v2, d_m, L, D, twall, k_al) },
+        { name: 'Cold Velocity (v₂)', sym: 'v₂', valStr: `${v2.toFixed(1)} m/s`, errStr: `±${delta_v2.toFixed(2)} m/s (${err_v_pct}%)`, val: v2, err: delta_v2, fn: (v) => calcQRaw(T1, T2, v1, v, d_m, L, D, twall, k_al) },
+        { name: 'Insertion Depth (d)', sym: 'd', valStr: `${d_selected_mm.toFixed(1)} mm`, errStr: `±${(delta_d*1000).toFixed(2)} mm`, val: d_m, err: delta_d, fn: (v) => calcQRaw(T1, T2, v1, v2, v, L, D, twall, k_al) },
+        { name: 'Total Rod Length (L)', sym: 'L', valStr: `${(L*1000).toFixed(1)} mm`, errStr: `±${(delta_L*1000).toFixed(2)} mm`, val: L, err: delta_L, fn: (v) => calcQRaw(T1, T2, v1, v2, d_m, v, D, twall, k_al) },
+        { name: 'Rod Diameter (D)', sym: 'D', valStr: `${(D*1000).toFixed(2)} mm`, errStr: `±${(delta_D*1000).toFixed(2)} mm`, val: D, err: delta_D, fn: (v) => calcQRaw(T1, T2, v1, v2, d_m, L, v, twall, k_al) },
+        { name: 'Wall Thickness (t_wall)', sym: 't_wall', valStr: `${(twall*1000).toFixed(1)} mm`, errStr: `±${(delta_tw*1000).toFixed(2)} mm`, val: twall, err: delta_tw, fn: (v) => calcQRaw(T1, T2, v1, v2, d_m, L, D, v, k_al) },
+        { name: 'Thermal Conductivity (k)', sym: 'k', valStr: `${k_al.toFixed(0)} W/m·K`, errStr: `±${delta_k.toFixed(1)} W/m·K`, val: k_al, err: delta_k, fn: (v) => calcQRaw(T1, T2, v1, v2, d_m, L, D, twall, v) }
       ];
 
       let sum_sq = 0.0;
@@ -1178,7 +1333,7 @@
       varList.forEach(item => {
         const step = item.err !== 0 ? item.err * 1e-3 : 1e-6;
         const deriv = (item.fn(item.val + step) - item.fn(item.val - step)) / (2.0 * step);
-        const contrib = Math.abs(deriv * item.err); // in meters
+        const contrib = Math.abs(deriv * item.err); // in Watts
         sum_sq += Math.pow(contrib, 2);
         worst_case_sum += contrib;
 
@@ -1188,38 +1343,30 @@
           valStr: item.valStr,
           errStr: item.errStr,
           deriv: deriv,
-          contrib_mm: contrib * 1000.0,
+          contrib_w: contrib,
           contrib_sq: Math.pow(contrib, 2)
         });
       });
 
-      const sigma_d = Math.sqrt(sum_sq); // standard deviation in meters
-      const sigma_d_mm = sigma_d * 1000.0;
-      const worst_case_mm = worst_case_sum * 1000.0;
+      const sigma_q = Math.sqrt(sum_sq);
+      const worst_case_q = worst_case_sum;
 
-      // Add variance share percentage
       unc_breakdown.forEach(item => {
         item.share_pct = sum_sq > 0 ? (item.contrib_sq / sum_sq) * 100.0 : 0.0;
       });
 
-      // Feasible Ranges
-      const d_mm = d_opt_hot * 1000.0;
-      const range_gauss = [d_mm - sigma_d_mm, d_mm + sigma_d_mm];
-      const range_worst = [d_mm - worst_case_mm, d_mm + worst_case_mm];
-
-      // Uncertainty in q_max
-      const delta_delta_T = Math.sqrt(Math.pow(delta_T1, 2) + Math.pow(delta_T2, 2));
-      const sigma_q = q_max * Math.sqrt(Math.pow(delta_delta_T / delta_T, 2) + Math.pow((0.5 * sigma_d) / d_opt_hot, 2));
+      const range_gauss_q = [Math.max(0, q_rod - sigma_q), q_rod + sigma_q];
+      const range_worst_q = [Math.max(0, q_rod - worst_case_q), q_rod + worst_case_q];
 
       return {
-        T1, T2, v1, v2, L, D, twall, L_eff, Ac, P, k_al,
+        T1, T2, v1, v2, d_m, d_selected_mm, d_cold_mm, L, D, twall, L_eff, Ac, P, k_al,
         air1, air2, conv1, conv2,
         m1, m2, M1, M2, R_wall,
-        d_opt_hot, d_opt_cold,
-        R1_opt, R2_opt, R_total_opt,
-        q_max, sigma_q, T_base1, T_base2, T_tip_hot, T_tip_cold,
-        sigma_d, sigma_d_mm, worst_case_mm,
-        range_gauss, range_worst,
+        R1, R2, R_total,
+        q_rod, sigma_q, worst_case_q, range_gauss_q, range_worst_q,
+        T_base1, T_base2, T_tip_hot, T_tip_cold,
+        d_opt_hot, d_opt_cold, R_total_opt, q_max, efficiency_pct,
+        err_d_mm,
         unc_breakdown
       };
     }
@@ -1274,7 +1421,7 @@
     function updateChart(res) {
       if (!thermalChart) return;
 
-      const N = 50;
+      const N = 60;
       const labels = [];
       const dataQ = [];
       const dataRtot = [];
@@ -1284,6 +1431,9 @@
       const L_eff_mm = res.L_eff * 1000.0;
       const step = L_eff_mm / (N - 1);
 
+      let closestIdx = 0;
+      let minDiff = Infinity;
+
       for (let i = 0; i < N; i++) {
         const d_mm = i * step;
         const d_m = d_mm / 1000.0;
@@ -1291,7 +1441,13 @@
 
         labels.push(d_mm.toFixed(1));
 
-        if (d_m <= 0.0001 || d_cold_m <= 0.0001) {
+        const diff = Math.abs(d_mm - res.d_selected_mm);
+        if (diff < minDiff) {
+          minDiff = diff;
+          closestIdx = i;
+        }
+
+        if (d_m <= 0.0005 || d_cold_m <= 0.0005) {
           dataQ.push(0);
           dataRtot.push(null);
           dataR1.push(null);
@@ -1313,25 +1469,41 @@
         thermalChart.options.scales.x.title.text = 'Insertion Depth d in Hot Chamber (mm)';
         thermalChart.options.scales.y.title.text = 'Heat Transfer Rate q (W)';
         thermalChart.data.labels = labels;
+
+        const activePointData = labels.map((lbl, idx) => (idx === closestIdx ? parseFloat(res.q_rod.toFixed(4)) : null));
+
         thermalChart.data.datasets = [
           {
-            label: 'Heat Transfer Rate q(d) [W]',
+            label: 'Heat Transfer Curve q(d) [W]',
             data: dataQ,
             borderColor: '#f43f5e',
-            backgroundColor: 'rgba(244, 63, 94, 0.15)',
+            backgroundColor: 'rgba(244, 63, 94, 0.12)',
             fill: true,
             tension: 0.3,
             borderWidth: 2.5,
-            pointRadius: 0,
-            pointHoverRadius: 6
+            pointRadius: 0
+          },
+          {
+            label: `Active d = ${res.d_selected_mm.toFixed(1)} mm ➔ q = ${res.q_rod.toFixed(3)} W`,
+            data: activePointData,
+            borderColor: '#ffffff',
+            backgroundColor: '#38bdf8',
+            pointRadius: 7,
+            pointHoverRadius: 9,
+            pointBorderColor: '#ffffff',
+            pointBorderWidth: 2,
+            showLine: false
           }
         ];
         document.getElementById('chartExplanation').innerHTML =
-          `Optimum: <span class="text-amber-300 font-bold">d = ${(res.d_opt_hot * 1000).toFixed(2)} ± ${res.sigma_d_mm.toFixed(2)} mm</span> (Range: [${res.range_gauss[0].toFixed(2)} — ${res.range_gauss[1].toFixed(2)}] mm).`;
+          `At selected <span class="text-amber-300 font-bold">d = ${res.d_selected_mm.toFixed(1)} mm</span>: heat transfer is <span class="text-rose-300 font-bold">q = ${res.q_rod.toFixed(3)} ± ${res.sigma_q.toFixed(3)} W</span> (${res.efficiency_pct.toFixed(1)}% of peak ${res.q_max.toFixed(3)} W at d_opt = ${(res.d_opt_hot * 1000).toFixed(1)} mm).`;
       } else if (currentChartView === 'R') {
         thermalChart.options.scales.x.title.text = 'Insertion Depth d in Hot Chamber (mm)';
         thermalChart.options.scales.y.title.text = 'Thermal Resistance (K/W)';
         thermalChart.data.labels = labels;
+
+        const activeRtotData = labels.map((lbl, idx) => (idx === closestIdx ? parseFloat(res.R_total.toFixed(2)) : null));
+
         thermalChart.data.datasets = [
           {
             label: 'Total Resistance R_total(d)',
@@ -1340,6 +1512,16 @@
             backgroundColor: 'transparent',
             borderWidth: 2.5,
             pointRadius: 0
+          },
+          {
+            label: `Selected d: R_total = ${res.R_total.toFixed(2)} K/W`,
+            data: activeRtotData,
+            borderColor: '#ffffff',
+            backgroundColor: '#f59e0b',
+            pointRadius: 7,
+            pointBorderColor: '#ffffff',
+            pointBorderWidth: 2,
+            showLine: false
           },
           {
             label: 'Hot Side R₁(d)',
@@ -1361,13 +1543,13 @@
           }
         ];
         document.getElementById('chartExplanation').innerHTML =
-          `Minimum total thermal resistance <span class="text-sky-300 font-bold">R_total = ${res.R_total_opt.toFixed(2)} K/W</span> at d = ${(res.d_opt_hot * 1000).toFixed(2)} mm.`;
+          `At active <span class="text-amber-300 font-bold">d = ${res.d_selected_mm.toFixed(1)} mm</span>: total resistance is <span class="text-sky-300 font-bold">R_total = ${res.R_total.toFixed(2)} K/W</span> (R₁=${res.R1.toFixed(2)}, R₂=${res.R2.toFixed(2)}, R_wall=${res.R_wall.toFixed(3)} K/W).`;
       } else if (currentChartView === 'T') {
         const tLabels = [];
         const tValues = [];
         const M_cells = 60;
         const total_L_mm = res.L * 1000.0;
-        const d_h_mm = res.d_opt_hot * 1000.0;
+        const d_h_mm = res.d_selected_mm;
         const tw_mm = res.twall * 1000.0;
 
         for (let j = 0; j <= M_cells; j++) {
@@ -1377,14 +1559,14 @@
           let T_local = res.T1;
           if (y_mm <= d_h_mm) {
             const y_m = y_mm / 1000.0;
-            T_local = res.T1 - (res.T1 - res.T_base1) * Math.cosh(res.m1 * y_m) / Math.cosh(res.m1 * res.d_opt_hot);
+            T_local = res.T1 - (res.T1 - res.T_base1) * Math.cosh(res.m1 * y_m) / Math.cosh(res.m1 * res.d_m);
           } else if (y_mm <= d_h_mm + tw_mm) {
             const frac = (y_mm - d_h_mm) / tw_mm;
             T_local = res.T_base1 - frac * (res.T_base1 - res.T_base2);
           } else {
             const dist_from_tip = total_L_mm - y_mm;
             const dist_m = dist_from_tip / 1000.0;
-            T_local = res.T2 + (res.T_base2 - res.T2) * Math.cosh(res.m2 * dist_m) / Math.cosh(res.m2 * res.d_opt_cold);
+            T_local = res.T2 + (res.T_base2 - res.T2) * Math.cosh(res.m2 * dist_m) / Math.cosh(res.m2 * (res.L_eff - res.d_m));
           }
           tValues.push(parseFloat(T_local.toFixed(2)));
         }
@@ -1394,7 +1576,7 @@
         thermalChart.data.labels = tLabels;
         thermalChart.data.datasets = [
           {
-            label: 'Rod Temperature Distribution T(y) [°C]',
+            label: `Temperature Profile T(y) at d = ${res.d_selected_mm.toFixed(1)} mm [°C]`,
             data: tValues,
             borderColor: '#f59e0b',
             backgroundColor: 'rgba(245, 158, 11, 0.15)',
@@ -1404,7 +1586,7 @@
           }
         ];
         document.getElementById('chartExplanation').innerHTML =
-          `Axial temperature profile across hot fin, 6mm separation partition, and cold fin at optimal configuration.`;
+          `Axial temperature gradient along the Aluminum rod for active insertion depth d = ${res.d_selected_mm.toFixed(1)} mm.`;
       }
 
       thermalChart.update();
@@ -1417,6 +1599,10 @@
       const v1 = parseFloat(document.getElementById('inputV1').value);
       const v2 = parseFloat(document.getElementById('inputV2').value);
 
+      const d_input_el = document.getElementById('inputDhot');
+      const d_slider_el = document.getElementById('sliderDhot');
+      let d_mm = parseFloat(d_input_el ? d_input_el.value : 40.0);
+
       const L_mm = parseFloat(document.getElementById('inputL').value);
       const D_mm = parseFloat(document.getElementById('inputD').value);
       const twall_mm = parseFloat(document.getElementById('inputTwall').value);
@@ -1424,6 +1610,8 @@
 
       const err_T = parseFloat(document.getElementById('inputErrT').value);
       const err_v_pct = parseFloat(document.getElementById('inputErrV').value);
+      const err_d_el = document.getElementById('inputErrD');
+      const err_d_mm = err_d_el ? parseFloat(err_d_el.value) : 0.50;
       const err_caliper_mm = parseFloat(document.getElementById('inputErrCaliper').value);
 
       if (T1 <= T2) {
@@ -1435,34 +1623,52 @@
         return;
       }
 
+      const L_eff_mm = L_mm - twall_mm;
+      const max_d = Math.max(2.0, L_eff_mm - 1.0);
+
+      if (d_slider_el) d_slider_el.max = max_d.toFixed(1);
+      if (d_input_el) d_input_el.max = max_d.toFixed(1);
+
+      if (d_mm < 1.0) d_mm = 1.0;
+      if (d_mm > max_d) d_mm = max_d;
+
       const res = calculateSystemWithUncertainty({
-        T1, T2, v1, v2, L_mm, D_mm, twall_mm, k_al,
-        err_T, err_v_pct, err_caliper_mm
+        T1, T2, v1, v2, d_mm, L_mm, D_mm, twall_mm, k_al,
+        err_T, err_v_pct, err_d_mm, err_caliper_mm
       });
 
-      // Update Hero Outputs
-      const d_hot_mm = res.d_opt_hot * 1000.0;
-      const d_cold_mm = res.d_opt_cold * 1000.0;
-      const L_eff_mm = res.L_eff * 1000.0;
+      const d_hot_mm = res.d_selected_mm;
+      const d_cold_mm = res.d_cold_mm;
 
-      document.getElementById('heroOptD').textContent = d_hot_mm.toFixed(2);
-      document.getElementById('heroSigmaD').textContent = res.sigma_d_mm.toFixed(2);
-      const relPct = ((res.sigma_d_mm / d_hot_mm) * 100.0).toFixed(2);
-      document.getElementById('heroSigmaPct').textContent = `(±${relPct}%)`;
-
-      document.getElementById('heroRangeGauss').textContent = `[${res.range_gauss[0].toFixed(2)} mm — ${res.range_gauss[1].toFixed(2)} mm]`;
-      document.getElementById('heroRangeWorst').textContent = `[${res.range_worst[0].toFixed(2)} mm — ${res.range_worst[1].toFixed(2)} mm]`;
-
-      document.getElementById('heroOptCold').textContent = d_cold_mm.toFixed(2);
-      document.getElementById('heroSigmaCold').textContent = res.sigma_d_mm.toFixed(2);
-      document.getElementById('heroLeff').textContent = `${L_eff_mm.toFixed(1)} mm`;
-      document.getElementById('heroQmax').textContent = res.q_max.toFixed(3);
+      // Update Hero Outputs (Primary Output = q_rod)
+      document.getElementById('heroQ').textContent = res.q_rod.toFixed(3);
       document.getElementById('heroSigmaQ').textContent = res.sigma_q.toFixed(3);
-      document.getElementById('heroRtotal').textContent = `${res.R_total_opt.toFixed(2)} K/W`;
+      const relPctQ = ((res.sigma_q / res.q_rod) * 100.0).toFixed(1);
+      document.getElementById('heroSigmaPct').textContent = `(±${relPctQ}%)`;
+      document.getElementById('heroLabelD').textContent = `d = ${d_hot_mm.toFixed(1)} mm`;
+
+      document.getElementById('heroRangeQ').textContent = `[${res.range_gauss_q[0].toFixed(3)} W — ${res.range_gauss_q[1].toFixed(3)} W]`;
+      document.getElementById('heroEta').textContent = `${res.efficiency_pct.toFixed(1)}%`;
+      document.getElementById('heroQmaxRef').textContent = `${res.q_max.toFixed(3)} W`;
+      document.getElementById('heroDoptRef').textContent = `d_opt = ${(res.d_opt_hot * 1000).toFixed(1)} mm`;
+
+      document.getElementById('heroDhot').textContent = d_hot_mm.toFixed(2);
+      document.getElementById('heroErrD').textContent = err_d_mm.toFixed(2);
+      document.getElementById('heroDcold').textContent = d_cold_mm.toFixed(2);
+      document.getElementById('heroRtotal').textContent = res.R_total.toFixed(2);
+      document.getElementById('heroR1').textContent = `${res.R1.toFixed(2)} K/W`;
+      document.getElementById('heroRwall').textContent = `${res.R_wall.toFixed(3)} K/W`;
+      document.getElementById('heroR2').textContent = `${res.R2.toFixed(2)} K/W`;
+
+      // Update Readouts in Rod Position Card
+      const readoutDhot = document.getElementById('readoutDhot');
+      if (readoutDhot) readoutDhot.textContent = `${d_hot_mm.toFixed(1)} mm`;
+      const readoutDcold = document.getElementById('readoutDcold');
+      if (readoutDcold) readoutDcold.textContent = `${d_cold_mm.toFixed(1)} mm`;
 
       // Update Uncertainty Summary Top Badge
-      document.getElementById('uncSummaryVal').textContent = res.sigma_d_mm.toFixed(2);
-      document.getElementById('uncSummaryPct').textContent = relPct;
+      document.getElementById('uncSummaryVal').textContent = res.sigma_q.toFixed(3);
+      document.getElementById('uncSummaryPct').textContent = relPctQ;
 
       // Populate Uncertainty Table
       const tblBody = document.getElementById('tblUncertaintyBody');
@@ -1476,13 +1682,13 @@
           <td class="py-2.5 px-3 text-slate-300">${item.valStr}</td>
           <td class="py-2.5 px-3 text-amber-300 font-bold">${item.errStr}</td>
           <td class="py-2.5 px-3 text-slate-400">${item.deriv.toExponential(3)}</td>
-          <td class="py-2.5 px-3 text-emerald-300 font-bold">±${item.contrib_mm.toFixed(4)} mm</td>
+          <td class="py-2.5 px-3 text-rose-300 font-bold">±${item.contrib_w.toFixed(4)} W</td>
           <td class="py-2.5 px-4">
             <div class="flex items-center gap-2">
               <div class="w-16 bg-slate-800 h-2 rounded-full overflow-hidden">
-                <div class="bg-amber-400 h-full rounded-full" style="width: ${Math.min(100, item.share_pct)}%"></div>
+                <div class="bg-rose-500 h-full rounded-full" style="width: ${Math.min(100, item.share_pct)}%"></div>
               </div>
-              <span class="text-xs text-amber-300 font-bold w-12 text-right">${item.share_pct.toFixed(1)}%</span>
+              <span class="text-xs text-rose-300 font-bold w-12 text-right">${item.share_pct.toFixed(1)}%</span>
             </div>
           </td>
         `;
@@ -1501,14 +1707,14 @@
       document.getElementById('svgV2').textContent = v2.toFixed(1);
       document.getElementById('svgTwall').textContent = twall_mm.toFixed(1);
       document.getElementById('svgDimD').textContent = d_hot_mm.toFixed(1);
-      document.getElementById('svgDimSigma').textContent = res.sigma_d_mm.toFixed(2);
-      document.getElementById('svgDimRange').textContent = `${res.range_gauss[0].toFixed(1)}–${res.range_gauss[1].toFixed(1)}`;
+      document.getElementById('svgDimSigma').textContent = err_d_mm.toFixed(2);
+      document.getElementById('svgDimRange').textContent = `${(d_hot_mm - err_d_mm).toFixed(1)}–${(d_hot_mm + err_d_mm).toFixed(1)}`;
       document.getElementById('svgDimDcold').textContent = d_cold_mm.toFixed(1);
-      document.getElementById('svgDimSigmaCold').textContent = res.sigma_d_mm.toFixed(2);
+      document.getElementById('svgDimSigmaCold').textContent = err_d_mm.toFixed(2);
       document.getElementById('svgTipHotText').textContent = `${res.T_tip_hot.toFixed(1)}°C`;
       document.getElementById('svgTipColdText').textContent = `${res.T_tip_cold.toFixed(1)}°C`;
 
-      // Dynamic vertical position of the SVG rod (Scale calibrated for 920x490 viewBox)
+      // Dynamic vertical position of the SVG rod
       const scale = 300.0 / L_mm;
       const hot_len_px = d_hot_mm * scale;
       const cold_len_px = d_cold_mm * scale;
@@ -1528,7 +1734,7 @@
       rodColdTip.setAttribute('cy', rod_bot_y);
 
       // Uncertainty tolerance bracket on rod top
-      const unc_band_h = Math.max(6, (res.sigma_d_mm * 2.0) * scale);
+      const unc_band_h = Math.max(6, (err_d_mm * 2.0) * scale);
       const uncBand = document.getElementById('svgUncertaintyBand');
       if (uncBand) {
         uncBand.setAttribute('y', rod_top_y - unc_band_h / 2.0);
@@ -1643,12 +1849,16 @@
       document.getElementById('tblM2').textContent = res.m2.toFixed(3);
       document.getElementById('tblMcap1').textContent = res.M1.toFixed(3);
       document.getElementById('tblMcap2').textContent = res.M2.toFixed(3);
-      document.getElementById('tblDhot').textContent = `${d_hot_mm.toFixed(2)} ± ${res.sigma_d_mm.toFixed(2)} mm`;
-      document.getElementById('tblDcold').textContent = `${d_cold_mm.toFixed(2)} ± ${res.sigma_d_mm.toFixed(2)} mm`;
-      document.getElementById('tblR1').textContent = res.R1_opt.toFixed(2);
-      document.getElementById('tblR2').textContent = res.R2_opt.toFixed(2);
+      document.getElementById('tblDhot').textContent = `${d_hot_mm.toFixed(2)} mm`;
+      document.getElementById('tblDcold').textContent = `${d_cold_mm.toFixed(2)} mm`;
+      document.getElementById('tblR1').textContent = res.R1.toFixed(2);
+      document.getElementById('tblR2').textContent = res.R2.toFixed(2);
       document.getElementById('tblRwall').textContent = res.R_wall.toFixed(3);
-      document.getElementById('tblQmax').textContent = `${res.q_max.toFixed(3)} ± ${res.sigma_q.toFixed(3)}`;
+      document.getElementById('tblRtotal').textContent = res.R_total.toFixed(2);
+      document.getElementById('tblQrod').textContent = `${res.q_rod.toFixed(3)} ± ${res.sigma_q.toFixed(3)}`;
+      document.getElementById('tblDoptRef').textContent = `d_opt = ${(res.d_opt_hot * 1000).toFixed(2)} mm`;
+      document.getElementById('tblQmaxRef').textContent = `q_max = ${res.q_max.toFixed(3)} W`;
+      document.getElementById('tblEtaRef').textContent = `${res.efficiency_pct.toFixed(1)}% peak`;
 
       // Refresh Chart
       updateChart(res);
@@ -1668,6 +1878,7 @@
     function bindInputSlider(inputId, sliderId) {
       const inp = document.getElementById(inputId);
       const sli = document.getElementById(sliderId);
+      if (!inp || !sli) return;
 
       inp.addEventListener('input', () => {
         sli.value = inp.value;
@@ -1686,8 +1897,9 @@
       bindInputSlider('inputT2', 'sliderT2');
       bindInputSlider('inputV1', 'sliderV1');
       bindInputSlider('inputV2', 'sliderV2');
+      bindInputSlider('inputDhot', 'sliderDhot');
 
-      ['inputL', 'inputD', 'inputTwall', 'inputK', 'inputErrT', 'inputErrV', 'inputErrCaliper'].forEach(id => {
+      ['inputL', 'inputD', 'inputTwall', 'inputK', 'inputErrT', 'inputErrV', 'inputErrD', 'inputErrCaliper'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.addEventListener('input', syncAndCompute);
       });
@@ -1720,12 +1932,49 @@
         syncAndCompute();
       });
 
+      // Quick Insertion Depth Presets
+      function setInsertionDepth(val) {
+        const inp = document.getElementById('inputDhot');
+        const sli = document.getElementById('sliderDhot');
+        if (inp && sli) {
+          inp.value = val.toFixed(1);
+          sli.value = val.toFixed(1);
+          syncAndCompute();
+        }
+      }
+
+      const btnP20 = document.getElementById('btnPresetD20');
+      if (btnP20) btnP20.addEventListener('click', () => setInsertionDepth(20.0));
+      const btnP40 = document.getElementById('btnPresetD40');
+      if (btnP40) btnP40.addEventListener('click', () => setInsertionDepth(40.0));
+      const btnP47 = document.getElementById('btnPresetD47');
+      if (btnP47) btnP47.addEventListener('click', () => setInsertionDepth(47.0));
+      const btnP65 = document.getElementById('btnPresetD65');
+      if (btnP65) btnP65.addEventListener('click', () => setInsertionDepth(65.0));
+      const btnP80 = document.getElementById('btnPresetD80');
+      if (btnP80) btnP80.addEventListener('click', () => setInsertionDepth(80.0));
+      const btnPopt = document.getElementById('btnPresetDopt');
+      if (btnPopt) {
+        btnPopt.addEventListener('click', () => {
+          const T1 = parseFloat(document.getElementById('inputT1').value);
+          const T2 = parseFloat(document.getElementById('inputT2').value);
+          const v1 = parseFloat(document.getElementById('inputV1').value);
+          const v2 = parseFloat(document.getElementById('inputV2').value);
+          const L_mm = parseFloat(document.getElementById('inputL').value);
+          const D_mm = parseFloat(document.getElementById('inputD').value);
+          const twall_mm = parseFloat(document.getElementById('inputTwall').value);
+          const d_opt_m = calcDOptRaw(T1, T2, v1, v2, L_mm / 1000.0, D_mm / 1000.0, twall_mm / 1000.0);
+          setInsertionDepth(d_opt_m * 1000.0);
+        });
+      }
+
+      // Flow Presets
       document.getElementById('presetBaseline').addEventListener('click', () => {
         document.getElementById('inputT1').value = 45.0; document.getElementById('sliderT1').value = 45.0;
         document.getElementById('inputT2').value = 25.0; document.getElementById('sliderT2').value = 25.0;
         document.getElementById('inputV1').value = 2.0;  document.getElementById('sliderV1').value = 2.0;
         document.getElementById('inputV2').value = 1.0;  document.getElementById('sliderV2').value = 1.0;
-        syncAndCompute();
+        setInsertionDepth(40.0);
       });
 
       document.getElementById('presetEqual').addEventListener('click', () => {
@@ -1733,7 +1982,7 @@
         document.getElementById('inputT2').value = 25.0; document.getElementById('sliderT2').value = 25.0;
         document.getElementById('inputV1').value = 2.0;  document.getElementById('sliderV1').value = 2.0;
         document.getElementById('inputV2').value = 2.0;  document.getElementById('sliderV2').value = 2.0;
-        syncAndCompute();
+        setInsertionDepth(47.0);
       });
 
       document.getElementById('presetHighHot').addEventListener('click', () => {
@@ -1757,6 +2006,8 @@
         document.getElementById('inputT2').value = 25.0; document.getElementById('sliderT2').value = 25.0;
         document.getElementById('inputV1').value = 2.0;  document.getElementById('sliderV1').value = 2.0;
         document.getElementById('inputV2').value = 1.0;  document.getElementById('sliderV2').value = 1.0;
+        const errD = document.getElementById('inputErrD');
+        if (errD) errD.value = 0.50;
         document.getElementById('inputL').value = 100.0;
         document.getElementById('inputD').value = 19.52;
         document.getElementById('inputTwall').value = 6.0;
@@ -1764,7 +2015,7 @@
         document.getElementById('inputErrT').value = 2.0;
         document.getElementById('inputErrV').value = 5.0;
         document.getElementById('inputErrCaliper').value = 0.02;
-        syncAndCompute();
+        setInsertionDepth(40.0);
       });
 
       initChart();

@@ -1,10 +1,10 @@
-# Two-Chamber Pin Fin Heat Transfer Optimization & Error Propagation
+# Two-Chamber Pin Fin Heat Transfer Solver & Error Propagation
 
 [![GitHub Pages](https://img.shields.io/badge/Live_Demo-GitHub_Pages-blue?style=flat&logo=github)](https://rishabhshahiitgn.github.io/HMT_project/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Field](https://img.shields.io/badge/Discipline-Heat_%26_Mass_Transfer-orange.svg)]()
 
-An interactive engineering web application, thermodynamic solver, and **experimental error propagation framework** for optimizing the insertion depth ($d$) of an aluminum pin fin spanning between two forced-convection wind-tunnel chambers separated by an insulating partition wall.
+An interactive engineering web application, thermodynamic solver, and **experimental error propagation framework** for calculating the conjugate heat transfer rate ($q$) through an aluminum pin fin across two forced-convection wind-tunnel chambers for various insertion depths ($d$).
 
 Developed for the **Heat & Mass Transfer (HMT)** laboratory project at the **Indian Institute of Technology Gandhinagar (IITGN)**.
 
@@ -14,17 +14,21 @@ Developed for the **Heat & Mass Transfer (HMT)** laboratory project at the **Ind
 
 Given:
 - A cylindrical **Aluminum 6082** pin fin of total length $L = 100\text{ mm}$ and outer diameter $D = 19.52\text{ mm}$.
-- An insulating separation layer of thickness $t_{\text{wall}} = 6.0\text{ mm}$ isolating the two chambers.
+- An insulating separation layer of thickness $t_{\text{wall}} = 6.0\text{ mm}$ isolating the two chambers ($L_{\text{eff}} = 94.0\text{ mm}$).
 - **Hot Chamber**: Steady-state air temperature $T_1$ and cross-flow velocity $v_1$.
 - **Cold Chamber**: Steady-state air temperature $T_2$ and cross-flow velocity $v_2$.
+- **Insertion Depth ($d$)**: User-selected rod exposure inside the hot chamber ($d_{\text{cold}} = L_{\text{eff}} - d$).
 - **Experimental Uncertainties**:
   - Thermocouple temperature measurement error: $\pm 2.0^\circ\text{C}$ ($\delta T_1 = \pm 2^\circ\text{C}$, $\delta T_2 = \pm 2^\circ\text{C}$)
-  - Anemometer air velocity measurement error: $\pm 5.0\%$ ($\frac{\delta v}{v} = 0.05$)
+  - Micromanometer air velocity measurement error: $\pm 5.0\%$ ($\frac{\delta v}{v} = 0.05$)
+  - Rod positioning/clamping error: $\pm 0.50\text{ mm}$ ($\delta d = \pm 0.50\text{ mm}$)
   - Vernier caliper least count for dimensions: $\pm 0.02\text{ mm}$ ($\delta L = \delta D = \delta t_{\text{wall}} = \pm 0.02\text{ mm}$)
 
-**Goals**:
-1. Determine the **optimum exposed length $d$ in the hot chamber** ($d_{\text{opt,hot}}$) that maximizes the steady-state heat transfer rate ($q_{\text{max}}$).
-2. Perform rigorous **error propagation** via Gauss's Kline-McClintock variance formula to report the **experimental uncertainty $\pm \delta d$** and the resulting **feasible tolerance range $[d_{\min}, d_{\max}]$**.
+**Primary Deliverable**:
+Calculate the **steady-state heat transfer rate through the Aluminum rod ($q$)** for any chosen insertion depth $d$, and perform rigorous **error propagation** via Gauss's Kline-McClintock variance formula to report the **experimental uncertainty $\pm \delta q$** and $1\sigma$ feasible bounds $[q_{\min}, q_{\max}]$.
+
+**Theoretical Benchmark**:
+Compare operating performance against the theoretical calculus optimum ($d_{\text{opt}}, q_{\text{max}}$) where $\frac{d R_{\text{total}}}{dd} = 0$.
 
 ---
 
@@ -101,44 +105,45 @@ $$d_{\text{opt,cold}} = L_{\text{eff}} - d_{\text{opt,hot}} = \frac{L_{\text{eff
 
 ---
 
-### 7. Experimental Error Propagation (Kline-McClintock Method)
+### 7. Experimental Error Propagation on Heat Rate $q$ (Kline-McClintock Method)
 
-The standard uncertainty $\sigma_d$ is propagated from all experimental variables using the Gauss error formula:
+The standard uncertainty $\sigma_q$ on the rod heat transfer rate is propagated from all experimental measurements using the Gauss Kline-McClintock formula:
 
-$$\sigma_d = \sqrt{ \sum_{i} \left( \frac{\partial d}{\partial x_i} \delta x_i \right)^2 }$$
+$$\sigma_q = \sqrt{ \sum_{i} \left( \frac{\partial q}{\partial x_i} \delta x_i \right)^2 }$$
 
-where $x_i \in \{T_1, T_2, v_1, v_2, L, D, t_{\text{wall}}\}$.
+where $x_i \in \{T_1, T_2, v_1, v_2, d, L, D, t_{\text{wall}}, k\}$.
 
-#### Typical Baseline Uncertainty Budget ($T_1=45^\circ\text{C}, T_2=25^\circ\text{C}, v_1=2\text{ m/s}, v_2=1\text{ m/s}$):
+#### Typical Baseline Uncertainty Budget ($T_1=45^\circ\text{C}, T_2=25^\circ\text{C}, v_1=2\text{ m/s}, v_2=1\text{ m/s}, d=40\text{ mm}$):
 | Variable ($x_i$) | Nominal Value | Instrument Error ($\delta x_i$) | Error Contribution ($|c_i|$) | Variance Share (%) |
 |---|---|---|---|---|
-| **Hot Velocity ($v_1$)** | $2.0\text{ m/s}$ | $\pm 0.10\text{ m/s}$ ($\pm 5\%$) | $\pm 0.301\text{ mm}$ | **50.8%** |
-| **Cold Velocity ($v_2$)** | $1.0\text{ m/s}$ | $\pm 0.05\text{ m/s}$ ($\pm 5\%$) | $\pm 0.296\text{ mm}$ | **49.1%** |
-| **Rod Length ($L$)** | $100.0\text{ mm}$ | $\pm 0.02\text{ mm}$ (Vernier LC) | $\pm 0.009\text{ mm}$ | **0.05%** |
-| **Wall Thickness ($t_{\text{wall}}$)** | $6.0\text{ mm}$ | $\pm 0.02\text{ mm}$ (Vernier LC) | $\pm 0.009\text{ mm}$ | **0.05%** |
-| **Hot Temp ($T_1$)** | $45.0^\circ\text{C}$ | $\pm 2.0^\circ\text{C}$ (Thermocouple) | $\pm 0.005\text{ mm}$ | **0.01%** |
-| **Cold Temp ($T_2$)** | $25.0^\circ\text{C}$ | $\pm 2.0^\circ\text{C}$ (Thermocouple) | $\pm 0.004\text{ mm}$ | **0.01%** |
-| **Diameter ($D$)** | $19.52\text{ mm}$ | $\pm 0.02\text{ mm}$ (Vernier LC) | $\pm 0.0001\text{ mm}$ | **< 0.01%** |
+| **Hot Temp ($T_1$)** | $45.0^\circ\text{C}$ | $\pm 2.0^\circ\text{C}$ (Thermocouple) | $\pm 0.0790\text{ W}$ | **49.1%** |
+| **Cold Temp ($T_2$)** | $25.0^\circ\text{C}$ | $\pm 2.0^\circ\text{C}$ (Thermocouple) | $\pm 0.0793\text{ W}$ | **49.4%** |
+| **Cold Velocity ($v_2$)** | $1.0\text{ m/s}$ | $\pm 0.05\text{ m/s}$ ($\pm 5\%$) | $\pm 0.0100\text{ W}$ | **0.8%** |
+| **Hot Velocity ($v_1$)** | $2.0\text{ m/s}$ | $\pm 0.10\text{ m/s}$ ($\pm 5\%$) | $\pm 0.0097\text{ W}$ | **0.7%** |
+| **Insertion Depth ($d$)**| $40.0\text{ mm}$ | $\pm 0.50\text{ mm}$ (Positioning) | $\pm 0.0010\text{ W}$ | **< 0.1%** |
+| **Rod Diameter ($D$)** | $19.52\text{ mm}$ | $\pm 0.02\text{ mm}$ (Vernier LC) | $\pm 0.0005\text{ W}$ | **< 0.01%** |
+| **Rod Length ($L$)** | $100.0\text{ mm}$ | $\pm 0.02\text{ mm}$ (Vernier LC) | $\pm 0.0001\text{ W}$ | **< 0.01%** |
+| **Wall Thickness ($t_w$)**| $6.0\text{ mm}$ | $\pm 0.02\text{ mm}$ (Vernier LC) | $\pm 0.0002\text{ W}$ | **< 0.01%** |
 
 #### Key Experimental Findings:
-1. **Optimum Insertion Length**: $d = 42.88 \pm 0.42\text{ mm}$ ($\pm 0.99\%$).
-2. **Recommended $1\sigma$ Range**: $[42.46\text{ mm} — 43.31\text{ mm}]$.
-3. **Worst-Case Conservative Bounds**: $[42.26\text{ mm} — 43.51\text{ mm}]$.
-4. **Dominant Source of Uncertainty**: Air velocity measurements contribute **~99.9%** of the total variance in $d$, because $d$ is governed by $\sqrt{h_1 / h_2} \propto (v_1 / v_2)^{0.25}$.
-5. **Temperature Influence**: Thermocouple errors cancel out in the ratio $\sqrt{h_1 / h_2}$, but propagate directly into the overall driving potential $\Delta T = T_1 - T_2$, giving an uncertainty of $\pm 14.1\%$ in the maximum heat transfer rate ($q_{\text{max}} = 0.795 \pm 0.112\text{ W}$).
+1. **Measured Heat Transfer Rate**: At $d = 40.0\text{ mm}$, $q = 0.792 \pm 0.113\text{ W}$ ($\pm 14.2\%$).
+2. **Recommended $1\sigma$ Feasible Range**: $[0.679\text{ W} — 0.905\text{ W}]$.
+3. **Comparison to Theoretical Peak**: Operates at $99.6\%$ of theoretical optimum ($q_{\text{max}} = 0.795\text{ W}$ at $d_{\text{opt}} = 42.88\text{ mm}$).
+4. **Dominant Uncertainty Source**: Thermocouple uncertainties ($\pm 2^\circ\text{C}$) drive **~98.5%** of the total variance in $q$ because the driving thermal potential $\Delta T = T_1 - T_2 = 20^\circ\text{C}$ carries a compounding $\pm 14\%$ uncertainty.
+5. **Robustness to Insertion Positioning**: Even with $\pm 0.5\text{ mm}$ rod clamping error, the positioning contribution to $\delta q$ is minuscule ($< 0.1\%$ variance) due to the flat curvature of $q(d)$ around the optimum.
 
 ---
 
 ## 💻 Web Application Features
 
-1. **Live Synchronized Controls**: Real-time sliders and number boxes for temperatures, air velocities, and instrument error tolerances.
-2. **Comprehensive Hero Callout**: Displays nominal $d$, $\pm \delta d$, standard range $[d_{\min}, d_{\max}]$, and worst-case bounds.
-3. **Interactive Scaled 2D SVG Schematic**: Displays the hot duct, 6 mm separation wall, and cold duct, with dynamic vertical shifting of the pin fin and visual tolerance band indicators.
+1. **Direct Insertion Length Control**: Real-time slider and numeric inputs for $d$, with live dual readouts of $d$ (hot) and $d_{\text{cold}}$ (cold), plus quick preset buttons ($20, 40, 47, 65, 80\text{ mm}$ and "Snap Peak").
+2. **Comprehensive Hero Callout**: Displays nominal $q_{\text{rod}}$, experimental uncertainty $\pm \delta q$, $1\sigma$ range $[q_{\min}, q_{\max}]$, and operating efficiency ratio relative to theoretical peak.
+3. **Interactive Scaled 2D SVG Schematic**: Displays the hot duct, 6 mm separation wall, and cold duct, with dynamic vertical shifting of the pin fin to match $d$ exactly, live tip temperatures, and dimension callouts.
 4. **Interactive Charts (Chart.js)**:
-   - $q(d)$ vs $d$ with shaded uncertainty confidence band.
-   - $R_{\text{total}}(d)$ series resistance curve.
+   - $q(d)$ vs $d$ curve across the full insertion spectrum with an animated active operating marker at selected $d$ and shaded uncertainty confidence band.
+   - $R_{\text{total}}(d)$ series resistance curve with component breakdown.
    - Axial temperature distribution $T(y)$ from tip to tip.
-5. **Full Uncertainty Budget & Parameter Table**: Parameter-by-parameter sensitivity analysis and variance breakdown.
+5. **Full Kline-McClintock Sensitivity Breakdown**: Parameter-by-parameter sensitivity analysis, error contributions, and variance shares.
 6. **Print / Lab Report Generator**: One-click print styling for reports.
 
 ---
