@@ -209,61 +209,92 @@
         <div class="bg-slate-900 border-2 border-amber-500/40 rounded-2xl p-5 shadow-xl space-y-4 relative overflow-hidden">
           <div class="absolute top-0 right-0 w-24 h-24 bg-amber-500/5 rounded-bl-full pointer-events-none"></div>
           <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-            <h2 class="text-sm font-bold uppercase tracking-wider text-amber-300 flex items-center gap-2">
-              <i data-lucide="ruler" class="w-4 h-4 text-amber-400"></i> Rod Position & Insertion Length (d)
+            <h2 class="text-sm font-bold uppercase tracking-wider text-sky-300 flex items-center gap-2">
+              <i data-lucide="ruler" class="w-4 h-4 text-sky-400"></i> Rod Position & Exposure Depths
             </h2>
-            <span class="text-[11px] font-mono font-semibold text-amber-300 bg-amber-950/70 px-2.5 py-0.5 rounded-full border border-amber-800/60">Primary Input</span>
+            <span class="text-[11px] font-mono font-semibold text-sky-300 bg-sky-950/70 px-2.5 py-0.5 rounded-full border border-sky-800/60">
+              Measured in Cold Chamber
+            </span>
           </div>
 
-          <!-- Hot Chamber Insertion Depth (d) -->
-          <div class="space-y-2">
+          <!-- 1. Cold Chamber Measured Distance (d_cold) - PRIMARY -->
+          <div class="space-y-2 bg-sky-950/20 p-3 rounded-xl border border-sky-900/50">
             <div class="flex justify-between items-center text-xs">
-              <label for="inputDhot" class="font-bold text-slate-200 flex items-center gap-1.5">
-                <span>Hot Chamber Exposure (<span class="text-amber-300 font-mono">d</span>)</span>
+              <label for="inputDcold" class="font-bold text-sky-200 flex items-center gap-1.5">
+                <i data-lucide="gauge" class="w-3.5 h-3.5 text-sky-400"></i>
+                <span>Cold Chamber Distance (<span class="text-sky-300 font-mono font-bold">d_cold</span>)</span>
+                <span class="text-[10px] text-sky-400/80 font-normal">[Vernier Caliper / Upper Duct]</span>
               </label>
               <div class="flex items-center gap-1">
-                <input id="inputDhot" type="number" min="1.0" max="93.0" step="0.5" value="40.0" class="w-20 bg-slate-950 border border-amber-500/50 text-amber-300 text-right px-2 py-1 rounded font-mono text-sm font-bold focus:ring-1 focus:ring-amber-500 outline-none" />
+                <input id="inputDcold" type="number" min="1.0" max="93.0" step="0.5" value="54.0" class="w-20 bg-slate-950 border border-sky-500/50 text-sky-300 text-right px-2 py-1 rounded font-mono text-sm font-bold focus:ring-1 focus:ring-sky-500 outline-none" />
                 <span class="text-slate-400 font-mono text-xs">mm</span>
               </div>
             </div>
-            <input id="sliderDhot" type="range" min="1.0" max="93.0" step="0.5" value="40.0" class="w-full accent-amber-400 bg-slate-800 h-2 rounded-lg cursor-pointer" />
+            <input id="sliderDcold" type="range" min="1.0" max="93.0" step="0.5" value="54.0" class="w-full accent-sky-400 bg-slate-800 h-2 rounded-lg cursor-pointer" />
             <div class="flex justify-between text-[10px] text-slate-400 font-mono">
               <span>1.0 mm (Shallow)</span>
-              <span class="text-slate-300">47.0 mm (Symmetric)</span>
+              <span class="text-sky-300">47.0 mm (Symmetric)</span>
+              <span>93.0 mm (Deep)</span>
+            </div>
+          </div>
+
+          <!-- 2. Hot Chamber Insertion Length (d_hot) - COUPLED -->
+          <div class="space-y-2 bg-rose-950/20 p-3 rounded-xl border border-rose-900/50">
+            <div class="flex justify-between items-center text-xs">
+              <label for="inputDhot" class="font-bold text-rose-200 flex items-center gap-1.5">
+                <i data-lucide="flame" class="w-3.5 h-3.5 text-rose-400"></i>
+                <span>Hot Chamber Exposure (<span class="text-rose-300 font-mono font-bold">d</span> / <span class="text-rose-300 font-mono font-bold">d_hot</span>)</span>
+                <span class="text-[10px] text-rose-400/80 font-normal">[Lower Duct: L_eff - d_cold]</span>
+              </label>
+              <div class="flex items-center gap-1">
+                <input id="inputDhot" type="number" min="1.0" max="93.0" step="0.5" value="40.0" class="w-20 bg-slate-950 border border-rose-500/50 text-rose-300 text-right px-2 py-1 rounded font-mono text-sm font-bold focus:ring-1 focus:ring-rose-500 outline-none" />
+                <span class="text-slate-400 font-mono text-xs">mm</span>
+              </div>
+            </div>
+            <input id="sliderDhot" type="range" min="1.0" max="93.0" step="0.5" value="40.0" class="w-full accent-rose-400 bg-slate-800 h-2 rounded-lg cursor-pointer" />
+            <div class="flex justify-between text-[10px] text-slate-400 font-mono">
+              <span>1.0 mm (Shallow)</span>
+              <span class="text-rose-300">47.0 mm (Symmetric)</span>
               <span>93.0 mm (Deep)</span>
             </div>
           </div>
 
           <!-- Live Exposure Readout Cards -->
           <div class="grid grid-cols-2 gap-2 pt-1 text-xs font-mono">
-            <div class="bg-rose-950/30 p-2.5 rounded-lg border border-rose-900/40">
-              <span class="text-[10px] text-rose-300 uppercase block font-sans">Hot Chamber Exposure:</span>
-              <span id="readoutDhot" class="text-sm font-bold text-rose-300">40.0 mm</span>
+            <div class="bg-sky-950/30 p-2.5 rounded-lg border border-sky-900/50">
+              <div class="flex items-center justify-between text-[10px] text-sky-400 uppercase font-sans font-bold">
+                <span>Cold Chamber (Measured):</span>
+                <span class="text-[9px] px-1 py-0.2 bg-sky-900/60 rounded border border-sky-700/50">Caliper</span>
+              </div>
+              <span id="readoutDcold" class="text-base font-bold text-sky-300">54.0 mm</span>
             </div>
-            <div class="bg-sky-950/30 p-2.5 rounded-lg border border-sky-900/40">
-              <span class="text-[10px] text-sky-300 uppercase block font-sans">Cold Chamber Exposure:</span>
-              <span id="readoutDcold" class="text-sm font-bold text-sky-300">54.0 mm</span>
+            <div class="bg-rose-950/30 p-2.5 rounded-lg border border-rose-900/50">
+              <div class="flex items-center justify-between text-[10px] text-rose-400 uppercase font-sans font-bold">
+                <span>Hot Chamber (Derived):</span>
+                <span class="text-[9px] px-1 py-0.2 bg-rose-900/60 rounded border border-rose-700/50">94 - d_c</span>
+              </div>
+              <span id="readoutDhot" class="text-base font-bold text-rose-300">40.0 mm</span>
             </div>
           </div>
 
           <!-- Quick Insertion Depth Presets -->
           <div class="pt-2 border-t border-slate-800/80 space-y-1.5">
-            <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 block font-sans">Explore Various Insertion Depths (d):</span>
+            <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 block font-sans">Quick Measured Depth Presets (d_cold):</span>
             <div class="grid grid-cols-3 gap-1.5 text-[11px] font-mono">
               <button id="btnPresetD20" class="px-2 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg border border-slate-700 transition text-center">
-                d = 20 mm
+                d_c = 74 mm <span class="text-[10px] text-slate-400 block font-sans">(d_h=20)</span>
               </button>
               <button id="btnPresetD40" class="px-2 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg border border-slate-700 transition text-center">
-                d = 40 mm
+                d_c = 54 mm <span class="text-[10px] text-sky-300 block font-sans">(d_h=40)</span>
               </button>
               <button id="btnPresetD47" class="px-2 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg border border-slate-700 transition text-center">
-                d = 47 mm (Sym)
+                d_c = 47 mm <span class="text-[10px] text-amber-300 block font-sans">(Symmetric)</span>
               </button>
               <button id="btnPresetD65" class="px-2 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg border border-slate-700 transition text-center">
-                d = 65 mm
+                d_c = 29 mm <span class="text-[10px] text-slate-400 block font-sans">(d_h=65)</span>
               </button>
               <button id="btnPresetD80" class="px-2 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg border border-slate-700 transition text-center">
-                d = 80 mm
+                d_c = 14 mm <span class="text-[10px] text-slate-400 block font-sans">(d_h=80)</span>
               </button>
               <button id="btnPresetDopt" class="px-2 py-1.5 bg-amber-950/80 hover:bg-amber-900 text-amber-300 font-bold rounded-lg border border-amber-800/80 transition flex items-center justify-center gap-1 text-center">
                 <i data-lucide="sparkles" class="w-3 h-3 text-amber-400"></i> Snap Peak
@@ -1679,10 +1710,6 @@
       const P1 = parseFloat(document.getElementById('inputP1').value);
       const P2 = parseFloat(document.getElementById('inputP2').value);
 
-      const d_input_el = document.getElementById('inputDhot');
-      const d_slider_el = document.getElementById('sliderDhot');
-      let d_mm = parseFloat(d_input_el ? d_input_el.value : 40.0);
-
       const L_mm = parseFloat(document.getElementById('inputL').value);
       const D_mm = parseFloat(document.getElementById('inputD').value);
       const twall_mm = parseFloat(document.getElementById('inputTwall').value);
@@ -1707,19 +1734,40 @@
       const L_eff_mm = L_mm - twall_mm;
       const max_d = Math.max(2.0, L_eff_mm - 1.0);
 
-      if (d_slider_el) d_slider_el.max = max_d.toFixed(1);
-      if (d_input_el) d_input_el.max = max_d.toFixed(1);
+      const cold_in = document.getElementById('inputDcold');
+      const cold_sl = document.getElementById('sliderDcold');
+      const hot_in = document.getElementById('inputDhot');
+      const hot_sl = document.getElementById('sliderDhot');
 
-      if (d_mm < 1.0) d_mm = 1.0;
-      if (d_mm > max_d) d_mm = max_d;
+      if (cold_sl) cold_sl.max = max_d.toFixed(1);
+      if (cold_in) cold_in.max = max_d.toFixed(1);
+      if (hot_sl) hot_sl.max = max_d.toFixed(1);
+      if (hot_in) hot_in.max = max_d.toFixed(1);
+
+      let d_hot_mm = parseFloat(hot_in ? hot_in.value : 40.0);
+      if (isNaN(d_hot_mm)) d_hot_mm = 40.0;
+      d_hot_mm = Math.max(1.0, Math.min(max_d, d_hot_mm));
+
+      let d_cold_mm = L_eff_mm - d_hot_mm;
+      if (d_cold_mm < 1.0) {
+        d_cold_mm = 1.0;
+        d_hot_mm = L_eff_mm - d_cold_mm;
+      }
+
+      if (hot_in && document.activeElement !== hot_in) hot_in.value = d_hot_mm.toFixed(1);
+      if (hot_sl && document.activeElement !== hot_sl) hot_sl.value = d_hot_mm.toFixed(1);
+      if (cold_in && document.activeElement !== cold_in) cold_in.value = d_cold_mm.toFixed(1);
+      if (cold_sl && document.activeElement !== cold_sl) cold_sl.value = d_cold_mm.toFixed(1);
+
+      const d_mm = d_hot_mm;
 
       const res = calculateSystemWithUncertainty({
         T1, T2, P1, P2, d_mm, L_mm, D_mm, twall_mm, k_al,
         err_T, err_p_pct, err_d_mm, err_caliper_mm
       });
 
-      const d_hot_mm = res.d_selected_mm;
-      const d_cold_mm = res.d_cold_mm;
+      const d_hot_calc = res.d_selected_mm;
+      const d_cold_calc = res.d_cold_mm;
 
       // Update Calculated Velocity Badges in Environmental Input Card
       const dispV1 = document.getElementById('dispV1');
@@ -2034,7 +2082,48 @@
       bindInputSlider('inputT2', 'sliderT2');
       bindInputSlider('inputP1', 'sliderP1');
       bindInputSlider('inputP2', 'sliderP2');
-      bindInputSlider('inputDhot', 'sliderDhot');
+      // Two-way coupled bindings for Cold Chamber (Measured) & Hot Chamber (Derived) controls
+      const coldIn = document.getElementById('inputDcold');
+      const coldSl = document.getElementById('sliderDcold');
+      const hotIn = document.getElementById('inputDhot');
+      const hotSl = document.getElementById('sliderDhot');
+
+      function syncFromCold(val) {
+        const L_mm = parseFloat(document.getElementById('inputL').value);
+        const twall_mm = parseFloat(document.getElementById('inputTwall').value);
+        const L_eff_mm = L_mm - twall_mm;
+        let c = parseFloat(val);
+        if (isNaN(c)) c = 54.0;
+        c = Math.max(1.0, Math.min(L_eff_mm - 1.0, c));
+        const h = Math.max(1.0, Math.min(L_eff_mm - 1.0, L_eff_mm - c));
+
+        if (coldIn && document.activeElement !== coldIn) coldIn.value = c.toFixed(1);
+        if (coldSl && document.activeElement !== coldSl) coldSl.value = c.toFixed(1);
+        if (hotIn) hotIn.value = h.toFixed(1);
+        if (hotSl) hotSl.value = h.toFixed(1);
+        syncAndCompute();
+      }
+
+      function syncFromHot(val) {
+        const L_mm = parseFloat(document.getElementById('inputL').value);
+        const twall_mm = parseFloat(document.getElementById('inputTwall').value);
+        const L_eff_mm = L_mm - twall_mm;
+        let h = parseFloat(val);
+        if (isNaN(h)) h = 40.0;
+        h = Math.max(1.0, Math.min(L_eff_mm - 1.0, h));
+        const c = Math.max(1.0, Math.min(L_eff_mm - 1.0, L_eff_mm - h));
+
+        if (hotIn && document.activeElement !== hotIn) hotIn.value = h.toFixed(1);
+        if (hotSl && document.activeElement !== hotSl) hotSl.value = h.toFixed(1);
+        if (coldIn) coldIn.value = c.toFixed(1);
+        if (coldSl) coldSl.value = c.toFixed(1);
+        syncAndCompute();
+      }
+
+      if (coldIn) coldIn.addEventListener('input', () => syncFromCold(coldIn.value));
+      if (coldSl) coldSl.addEventListener('input', () => syncFromCold(coldSl.value));
+      if (hotIn) hotIn.addEventListener('input', () => syncFromHot(hotIn.value));
+      if (hotSl) hotSl.addEventListener('input', () => syncFromHot(hotSl.value));
 
       ['inputL', 'inputD', 'inputTwall', 'inputK', 'inputErrT', 'inputErrP', 'inputErrD', 'inputErrCaliper'].forEach(id => {
         const el = document.getElementById(id);
@@ -2070,14 +2159,23 @@
       });
 
       // Quick Insertion Depth Presets
-      function setInsertionDepth(val) {
-        const inp = document.getElementById('inputDhot');
-        const sli = document.getElementById('sliderDhot');
-        if (inp && sli) {
-          inp.value = val.toFixed(1);
-          sli.value = val.toFixed(1);
-          syncAndCompute();
-        }
+      function setInsertionDepth(valHot) {
+        const L_mm = parseFloat(document.getElementById('inputL').value);
+        const twall_mm = parseFloat(document.getElementById('inputTwall').value);
+        const L_eff_mm = L_mm - twall_mm;
+        const h = Math.max(1.0, Math.min(L_eff_mm - 1.0, valHot));
+        const c = L_eff_mm - h;
+
+        const hotIn = document.getElementById('inputDhot');
+        const hotSl = document.getElementById('sliderDhot');
+        const coldIn = document.getElementById('inputDcold');
+        const coldSl = document.getElementById('sliderDcold');
+
+        if (hotIn) hotIn.value = h.toFixed(1);
+        if (hotSl) hotSl.value = h.toFixed(1);
+        if (coldIn) coldIn.value = c.toFixed(1);
+        if (coldSl) coldSl.value = c.toFixed(1);
+        syncAndCompute();
       }
 
       const btnP20 = document.getElementById('btnPresetD20');
