@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Two-Chamber Pin Fin Heat Transfer Optimization & Error Propagation | HMT Project</title>
-  <meta name="description" content="Analytical & Numerical Solver with Experimental Error Propagation for Optimum Insertion Length (d) of an Aluminum Pin Fin in a Two-Chamber Wind Tunnel." />
+  <title>Depth-Wise Heat Transfer Through a Two-Chamber Aluminum Pin Fin | ME 334 HMT Project</title>
+  <meta name="description" content="ME 334 Heat & Mass Transfer (Group 3, IIT Gandhinagar) — Steady-state analytical solver, Kline-McClintock uncertainty analysis, and experimental/ANSYS Fluent benchmark for a two-chamber aluminum pin fin." />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -82,18 +82,21 @@
         <div>
           <div class="flex items-center gap-2">
             <h1 class="text-lg font-bold text-white tracking-tight">Two-Chamber Pin Fin Heat Transfer Solver</h1>
-            <span class="px-2 py-0.5 text-xs font-semibold rounded-full bg-rose-950 text-rose-300 border border-rose-800/60">HMT Project</span>
+            <span class="px-2 py-0.5 text-xs font-semibold rounded-full bg-rose-950 text-rose-300 border border-rose-800/60">ME 334 • Group 3</span>
           </div>
-          <p class="text-xs text-slate-400">Calculation of Conjugate Heat Transfer <span class="font-mono text-rose-300 font-semibold">(q)</span> for Variable Insertion Depth <span class="font-mono text-amber-300 font-semibold">(d)</span> across Steady-State Wind Tunnels</p>
+          <p class="text-xs text-slate-400">Depth-Wise Heat Transfer Rate <span class="font-mono text-rose-300 font-semibold">(q)</span> & Overall Conductance <span class="font-mono text-sky-300 font-semibold">(G)</span> for Controlled Insertion Depth <span class="font-mono text-amber-300 font-semibold">(d)</span></p>
         </div>
       </div>
 
-      <div class="flex items-center space-x-3 no-print">
+      <div class="flex flex-wrap items-center gap-2.5 no-print">
+        <a href="./hmt_project.pdf" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 text-xs font-semibold text-amber-200 hover:text-white bg-amber-950/70 hover:bg-amber-900/80 rounded-lg transition border border-amber-700/60 flex items-center gap-1.5">
+          <i data-lucide="file-text" class="w-3.5 h-3.5 text-amber-400"></i> Final Report (PDF)
+        </a>
         <button id="resetDefaultsBtn" class="px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-lg transition border border-slate-700 flex items-center gap-1.5">
           <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Baseline
         </button>
         <button onclick="window.print()" class="px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-lg transition border border-slate-700 flex items-center gap-1.5">
-          <i data-lucide="printer" class="w-3.5 h-3.5"></i> Print Report
+          <i data-lucide="printer" class="w-3.5 h-3.5"></i> Print Summary
         </button>
         <a href="https://github.com/RishabhShahIITGN/HMT_project" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 text-xs font-semibold text-white bg-brand-600 hover:bg-brand-500 rounded-lg transition flex items-center gap-1.5 shadow-md shadow-brand-500/20">
           <i data-lucide="github" class="w-4 h-4"></i> GitHub Repo
@@ -172,14 +175,20 @@
           </div>
         </div>
 
-        <!-- Thermal Resistance Breakdown -->
+        <!-- Thermal Resistance & Conductance -->
         <div class="md:col-span-3 space-y-1.5">
           <div class="text-xs font-semibold uppercase tracking-wider text-sky-400 flex items-center gap-1.5">
-            <i data-lucide="layers" class="w-3.5 h-3.5"></i> Resistance Network
+            <i data-lucide="layers" class="w-3.5 h-3.5"></i> Resistance & Conductance
           </div>
-          <div class="flex items-baseline gap-1.5">
-            <span id="heroRtotal" class="text-2xl font-bold text-sky-300 font-mono">25.26</span>
-            <span class="text-sm font-semibold text-slate-400 font-mono">K/W</span>
+          <div class="flex items-baseline justify-between gap-2">
+            <div class="flex items-baseline gap-1">
+              <span id="heroRtotal" class="text-2xl font-bold text-sky-300 font-mono">25.26</span>
+              <span class="text-xs font-semibold text-slate-400 font-mono">K/W</span>
+            </div>
+            <div class="text-right">
+              <span class="text-[10px] text-slate-400 block">Conductance G</span>
+              <span id="heroG" class="text-sm font-bold text-emerald-300 font-mono">0.0396 W/K</span>
+            </div>
           </div>
           <div class="space-y-0.5 text-[11px] font-mono text-slate-400">
             <div class="flex justify-between">
@@ -352,7 +361,7 @@
                   <span class="text-slate-400 font-mono">Pa</span>
                 </div>
               </div>
-              <input id="sliderP1" type="range" min="0.1" max="30.0" step="0.1" value="2.2" class="w-full accent-rose-500 bg-slate-800 h-1.5 rounded-lg cursor-pointer" />
+              <input id="sliderP1" type="range" min="0.05" max="30.0" step="0.05" value="2.2" class="w-full accent-rose-500 bg-slate-800 h-1.5 rounded-lg cursor-pointer" />
               <div class="flex justify-between text-[10px] text-slate-400 font-mono">
                 <span>0.1 Pa</span>
                 <span>15.0 Pa</span>
@@ -415,7 +424,7 @@
                   <span class="text-slate-400 font-mono">Pa</span>
                 </div>
               </div>
-              <input id="sliderP2" type="range" min="0.1" max="30.0" step="0.1" value="0.6" class="w-full accent-sky-500 bg-slate-800 h-1.5 rounded-lg cursor-pointer" />
+              <input id="sliderP2" type="range" min="0.05" max="30.0" step="0.05" value="0.6" class="w-full accent-sky-500 bg-slate-800 h-1.5 rounded-lg cursor-pointer" />
               <div class="flex justify-between text-[10px] text-slate-400 font-mono">
                 <span>0.1 Pa</span>
                 <span>15.0 Pa</span>
@@ -442,8 +451,15 @@
           <div class="space-y-2 pt-2 border-t border-slate-800">
             <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block font-sans">Lab Flow Presets (Micromanometer ΔP):</span>
             <div class="grid grid-cols-2 gap-2 text-xs">
+              <button id="presetExp61" class="col-span-2 px-3 py-2 rounded-lg bg-emerald-950/60 hover:bg-emerald-900/70 text-emerald-200 text-left border border-emerald-700/60 transition flex items-center justify-between">
+                <div>
+                  <span class="font-bold block text-emerald-300 font-sans">Final Report Experiment (d = 61 mm, ANSYS Benchmark)</span>
+                  <span class="text-[10px] text-emerald-200/80 font-mono">T: 74/31°C • ΔP: 0.40/0.50 Pa (0.89/0.93 m/s) ➔ q = 1.263 W</span>
+                </div>
+                <i data-lucide="flask-conical" class="w-4 h-4 text-emerald-400 shrink-0 ml-2"></i>
+              </button>
               <button id="presetBaseline" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-left border border-slate-700 transition">
-                <span class="font-bold block text-white font-sans">Default Lab Run</span>
+                <span class="font-bold block text-white font-sans">Design Stage Baseline</span>
                 <span class="text-[10px] text-slate-400 font-mono">ΔP: 2.22/0.59 Pa ➔ 2.0/1.0 m/s</span>
               </button>
               <button id="presetEqual" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-left border border-slate-700 transition">
@@ -861,6 +877,143 @@
       </div>
     </div>
 
+    <!-- Final Report Benchmarks: Experimental Depth Sweep (Table 5) & ANSYS Fluent Comparison (Table 6) -->
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+        <div>
+          <h2 class="text-base font-bold text-white flex items-center gap-2">
+            <i data-lucide="flask-conical" class="w-5 h-5 text-emerald-400"></i> Final Report Results: Experimental Depth Sweep & ANSYS Fluent Benchmark
+          </h2>
+          <p class="text-xs text-slate-400 mt-0.5">
+            Recorded steady-state measurements from <a href="./hmt_project.pdf" target="_blank" class="text-amber-300 hover:underline font-semibold">hmt_project.pdf</a> (open-loop 1200 W heater; steady state reached in ~30 min vs. lumped rod $\tau \approx 9.2\text{ min}$)
+          </p>
+        </div>
+        <a href="./hmt_project.pdf" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-emerald-950/70 hover:bg-emerald-900 text-emerald-300 border border-emerald-700/60 transition flex items-center gap-1.5">
+          <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Open Full Paper (PDF)
+        </a>
+      </div>
+
+      <!-- ANSYS Fluent vs 1D Fin Model Highlight Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+        <div class="bg-slate-950/80 border border-emerald-800/50 rounded-xl p-4 space-y-1">
+          <span class="text-[10px] font-mono uppercase text-emerald-400 font-bold">Measured Sample Point (d = 61 mm)</span>
+          <div class="text-xl font-extrabold font-mono text-white">q = 1.263 ± 0.096 W</div>
+          <p class="text-[11px] text-slate-400 font-mono">G = 0.0294 W/K • T₁=74°C, T₂=31°C, V₁=0.89, V₂=0.93 m/s</p>
+        </div>
+        <div class="bg-slate-950/80 border border-sky-800/50 rounded-xl p-4 space-y-1">
+          <span class="text-[10px] font-mono uppercase text-sky-400 font-bold">ANSYS Fluent 2026 R1 CHT</span>
+          <div class="text-xl font-extrabold font-mono text-sky-300">q_CFD = 1.516 W</div>
+          <p class="text-[11px] text-slate-400">16.7% higher than 1D model (duct blockage, front-stagnation h, &amp; exposed hot tip).</p>
+        </div>
+        <div class="bg-slate-950/80 border border-amber-800/50 rounded-xl p-4 space-y-1">
+          <span class="text-[10px] font-mono uppercase text-amber-400 font-bold">Open-Loop Invariance (Conductance G)</span>
+          <div class="text-xl font-extrabold font-mono text-amber-300">ΔG &lt; 2.5%</div>
+          <p class="text-[11px] text-slate-400">Normalizing q by (T₁ − T₂) eliminates open-loop heater drift across the sweep.</p>
+        </div>
+      </div>
+
+      <!-- Experimental Sweep Table (Table 5 from hmt_project.pdf) -->
+      <div class="overflow-x-auto rounded-xl border border-slate-800">
+        <table class="w-full text-left text-xs font-sans">
+          <thead class="bg-slate-950 text-slate-300 uppercase font-mono tracking-wider text-[11px] border-b border-slate-800">
+            <tr>
+              <th class="py-2.5 px-3">d_hot (mm)</th>
+              <th class="py-2.5 px-3">d_cold (mm)</th>
+              <th class="py-2.5 px-3">T₁ (°C)</th>
+              <th class="py-2.5 px-3">T₂ (°C)</th>
+              <th class="py-2.5 px-3">Δp₁ / Δp₂ (Pa)</th>
+              <th class="py-2.5 px-3">V₁ / V₂ (m/s)</th>
+              <th class="py-2.5 px-3">q ± δq (W)</th>
+              <th class="py-2.5 px-3">G (W/K)</th>
+              <th class="py-2.5 px-3 text-right no-print">Action</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800/60 font-mono text-slate-300">
+            <tr class="hover:bg-slate-800/40 transition">
+              <td class="py-2 px-3 font-bold text-rose-300">25.0</td>
+              <td class="py-2 px-3 text-sky-300">69.0</td>
+              <td class="py-2 px-3">74.75</td>
+              <td class="py-2 px-3">31.25</td>
+              <td class="py-2 px-3">0.37 / 0.46</td>
+              <td class="py-2 px-3">0.85 / 0.89</td>
+              <td class="py-2 px-3 text-white font-semibold">1.068 ± 0.089</td>
+              <td class="py-2 px-3 text-emerald-300">0.0245</td>
+              <td class="py-2 px-3 text-right no-print"><button class="load-exp-run px-2 py-1 rounded bg-slate-800 hover:bg-sky-700 text-sky-300 hover:text-white text-[10px] border border-slate-700 transition" data-t1="74.75" data-t2="31.25" data-p1="0.37" data-p2="0.46" data-d="25.0">Load</button></td>
+            </tr>
+            <tr class="hover:bg-slate-800/40 transition">
+              <td class="py-2 px-3 font-bold text-rose-300">35.0</td>
+              <td class="py-2 px-3 text-sky-300">59.0</td>
+              <td class="py-2 px-3">72.00</td>
+              <td class="py-2 px-3">30.50</td>
+              <td class="py-2 px-3">0.36 / 0.46</td>
+              <td class="py-2 px-3">0.84 / 0.89</td>
+              <td class="py-2 px-3 text-white font-semibold">1.211 ± 0.101</td>
+              <td class="py-2 px-3 text-emerald-300">0.0292</td>
+              <td class="py-2 px-3 text-right no-print"><button class="load-exp-run px-2 py-1 rounded bg-slate-800 hover:bg-sky-700 text-sky-300 hover:text-white text-[10px] border border-slate-700 transition" data-t1="72.00" data-t2="30.50" data-p1="0.36" data-p2="0.46" data-d="35.0">Load</button></td>
+            </tr>
+            <tr class="hover:bg-slate-800/40 transition">
+              <td class="py-2 px-3 font-bold text-rose-300">45.0</td>
+              <td class="py-2 px-3 text-sky-300">49.0</td>
+              <td class="py-2 px-3">75.00</td>
+              <td class="py-2 px-3">31.25</td>
+              <td class="py-2 px-3">0.40 / 0.50</td>
+              <td class="py-2 px-3">0.89 / 0.93</td>
+              <td class="py-2 px-3 text-white font-semibold">1.400 ± 0.106</td>
+              <td class="py-2 px-3 text-emerald-300">0.0320</td>
+              <td class="py-2 px-3 text-right no-print"><button class="load-exp-run px-2 py-1 rounded bg-slate-800 hover:bg-sky-700 text-sky-300 hover:text-white text-[10px] border border-slate-700 transition" data-t1="75.00" data-t2="31.25" data-p1="0.40" data-p2="0.50" data-d="45.0">Load</button></td>
+            </tr>
+            <tr class="hover:bg-slate-800/40 transition">
+              <td class="py-2 px-3 font-bold text-rose-300">53.0</td>
+              <td class="py-2 px-3 text-sky-300">41.0</td>
+              <td class="py-2 px-3">75.50</td>
+              <td class="py-2 px-3">30.50</td>
+              <td class="py-2 px-3">0.40 / 0.51</td>
+              <td class="py-2 px-3">0.89 / 0.94</td>
+              <td class="py-2 px-3 text-white font-semibold">1.426 ± 0.105</td>
+              <td class="py-2 px-3 text-emerald-300">0.0317</td>
+              <td class="py-2 px-3 text-right no-print"><button class="load-exp-run px-2 py-1 rounded bg-slate-800 hover:bg-sky-700 text-sky-300 hover:text-white text-[10px] border border-slate-700 transition" data-t1="75.50" data-t2="30.50" data-p1="0.40" data-p2="0.51" data-d="53.0">Load</button></td>
+            </tr>
+            <tr class="bg-emerald-950/25 hover:bg-emerald-950/40 transition">
+              <td class="py-2 px-3 font-extrabold text-amber-300">61.0 ★</td>
+              <td class="py-2 px-3 font-bold text-sky-300">33.0</td>
+              <td class="py-2 px-3">74.00</td>
+              <td class="py-2 px-3">31.00</td>
+              <td class="py-2 px-3">0.40 / 0.50</td>
+              <td class="py-2 px-3">0.89 / 0.93</td>
+              <td class="py-2 px-3 text-amber-300 font-bold">1.263 ± 0.096</td>
+              <td class="py-2 px-3 text-emerald-300 font-bold">0.0294</td>
+              <td class="py-2 px-3 text-right no-print"><button class="load-exp-run px-2 py-1 rounded bg-emerald-800/80 hover:bg-emerald-600 text-white text-[10px] border border-emerald-600 transition font-bold" data-t1="74.00" data-t2="31.00" data-p1="0.40" data-p2="0.50" data-d="61.0">Load</button></td>
+            </tr>
+            <tr class="hover:bg-slate-800/40 transition">
+              <td class="py-2 px-3 font-bold text-rose-300">70.0</td>
+              <td class="py-2 px-3 text-sky-300">24.0</td>
+              <td class="py-2 px-3">71.00</td>
+              <td class="py-2 px-3">32.00</td>
+              <td class="py-2 px-3">0.33 / 0.47</td>
+              <td class="py-2 px-3">0.80 / 0.90</td>
+              <td class="py-2 px-3 text-white font-semibold">0.939 ± 0.079</td>
+              <td class="py-2 px-3 text-emerald-300">0.0241</td>
+              <td class="py-2 px-3 text-right no-print"><button class="load-exp-run px-2 py-1 rounded bg-slate-800 hover:bg-sky-700 text-sky-300 hover:text-white text-[10px] border border-slate-700 transition" data-t1="71.00" data-t2="32.00" data-p1="0.33" data-p2="0.47" data-d="70.0">Load</button></td>
+            </tr>
+            <tr class="hover:bg-slate-800/40 transition">
+              <td class="py-2 px-3 font-bold text-rose-300">80.0</td>
+              <td class="py-2 px-3 text-sky-300">14.0</td>
+              <td class="py-2 px-3">71.75</td>
+              <td class="py-2 px-3">30.25</td>
+              <td class="py-2 px-3">0.44 / 0.48</td>
+              <td class="py-2 px-3">0.93 / 0.91</td>
+              <td class="py-2 px-3 text-white font-semibold">0.684 ± 0.055</td>
+              <td class="py-2 px-3 text-emerald-300">0.0165</td>
+              <td class="py-2 px-3 text-right no-print"><button class="load-exp-run px-2 py-1 rounded bg-slate-800 hover:bg-sky-700 text-sky-300 hover:text-white text-[10px] border border-slate-700 transition" data-t1="71.75" data-t2="30.25" data-p1="0.44" data-p2="0.48" data-d="80.0">Load</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-[11px] text-slate-400">
+        ★ Highlighted row (<span class="font-mono text-amber-300">d = 61.0 mm</span>) corresponds to the full sample calculation, uncertainty budget (±0.1 Pa micromanometer resolution), and ANSYS Fluent CHT benchmark in the final paper.
+      </p>
+    </div>
+
     <!-- Step-by-Step Engineering Calculations & Thermodynamic Summary Table -->
     <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4">
@@ -1012,6 +1165,13 @@
               <td class="py-2.5 px-4 text-slate-400">R₁ + R_wall + R₂</td>
               <td colspan="2" id="tblRtotal" class="py-2.5 px-3 text-center font-bold text-sky-300">25.26</td>
               <td class="py-2.5 px-3 text-slate-400">K/W</td>
+            </tr>
+            <tr class="hover:bg-slate-800/30 bg-emerald-950/20">
+              <td class="py-2.5 px-4 font-sans font-medium text-emerald-200">Overall Conductance</td>
+              <td class="py-2.5 px-3 text-emerald-300 font-bold">G</td>
+              <td class="py-2.5 px-4 text-slate-400">1 / R_total = q / (T₁ − T₂)</td>
+              <td colspan="2" id="tblG" class="py-2.5 px-3 text-center font-bold text-emerald-300">0.0396</td>
+              <td class="py-2.5 px-3 text-slate-400">W/K</td>
             </tr>
             <tr class="hover:bg-slate-800/30 bg-rose-950/20">
               <td class="py-2.5 px-4 font-sans font-medium text-rose-200">Rod Heat Transfer Rate (Primary Output)</td>
@@ -1239,15 +1399,22 @@
 
   <!-- Footer -->
   <footer class="border-t border-slate-800 bg-slate-950 py-6 mt-12 text-slate-400 text-xs">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="flex items-center space-x-2">
-        <i data-lucide="graduation-cap" class="w-4 h-4 text-sky-400"></i>
-        <span>Heat & Mass Transfer (HMT) Project | Indian Institute of Technology Gandhinagar</span>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="space-y-1 text-center md:text-left">
+        <div class="flex items-center justify-center md:justify-start space-x-2 text-slate-300 font-medium">
+          <i data-lucide="graduation-cap" class="w-4 h-4 text-sky-400"></i>
+          <span>ME 334: Heat &amp; Mass Transfer (Group 3) | Indian Institute of Technology Gandhinagar</span>
+        </div>
+        <p class="text-[11px] text-slate-500">
+          Team: Dhrumil Bhutaiya • Dev Panchal • Rishabh Shah • Shubham Chandak • Abhishek Tagalpallewar • Siddhantkumar Thute
+        </p>
       </div>
       <div class="flex items-center space-x-4">
-        <span>Rishabh Shah</span>
+        <a href="./hmt_project.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-amber-300 transition flex items-center gap-1">
+          <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Final Report
+        </a>
         <span>•</span>
-        <a href="https://github.com/RishabhShahIITGN/HMT_project" target="_blank" class="hover:text-white transition flex items-center gap-1">
+        <a href="https://github.com/RishabhShahIITGN/HMT_project" target="_blank" rel="noopener noreferrer" class="hover:text-white transition flex items-center gap-1">
           <i data-lucide="github" class="w-3.5 h-3.5"></i> HMT_project
         </a>
       </div>
@@ -1796,6 +1963,8 @@
       document.getElementById('heroErrD').textContent = err_d_mm.toFixed(2);
       document.getElementById('heroDcold').textContent = d_cold_mm.toFixed(2);
       document.getElementById('heroRtotal').textContent = res.R_total.toFixed(2);
+      const heroG = document.getElementById('heroG');
+      if (heroG) heroG.textContent = `${(1.0 / res.R_total).toFixed(4)} W/K`;
       document.getElementById('heroR1').textContent = `${res.R1.toFixed(2)} K/W`;
       document.getElementById('heroRwall').textContent = `${res.R_wall.toFixed(3)} K/W`;
       document.getElementById('heroR2').textContent = `${res.R2.toFixed(2)} K/W`;
@@ -2040,6 +2209,8 @@
       document.getElementById('tblR2').textContent = res.R2.toFixed(2);
       document.getElementById('tblRwall').textContent = res.R_wall.toFixed(3);
       document.getElementById('tblRtotal').textContent = res.R_total.toFixed(2);
+      const tblG = document.getElementById('tblG');
+      if (tblG) tblG.textContent = (1.0 / res.R_total).toFixed(4);
       document.getElementById('tblQrod').textContent = `${res.q_rod.toFixed(3)} ± ${res.sigma_q.toFixed(3)}`;
       document.getElementById('tblDoptRef').textContent = `d_opt = ${(res.d_opt_hot * 1000).toFixed(2)} mm`;
       document.getElementById('tblQmaxRef').textContent = `q_max = ${res.q_max.toFixed(3)} W`;
@@ -2204,12 +2375,41 @@
       }
 
       // Flow Presets (Micromanometer Differential Pressure in Pa)
+      function loadOperatingRun(t1, t2, p1, p2, dHot) {
+        document.getElementById('inputT1').value = t1;
+        document.getElementById('sliderT1').value = t1;
+        document.getElementById('inputT2').value = t2;
+        document.getElementById('sliderT2').value = t2;
+        document.getElementById('inputP1').value = p1;
+        document.getElementById('sliderP1').value = p1;
+        document.getElementById('inputP2').value = p2;
+        document.getElementById('sliderP2').value = p2;
+        if (dHot !== null && dHot !== undefined) {
+          setInsertionDepth(dHot);
+        } else {
+          syncAndCompute();
+        }
+      }
+
+      const btnExp61 = document.getElementById('presetExp61');
+      if (btnExp61) {
+        btnExp61.addEventListener('click', () => loadOperatingRun(74.0, 31.0, 0.40, 0.50, 61.0));
+      }
+
+      document.querySelectorAll('.load-exp-run').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const t1 = parseFloat(btn.dataset.t1);
+          const t2 = parseFloat(btn.dataset.t2);
+          const p1 = parseFloat(btn.dataset.p1);
+          const p2 = parseFloat(btn.dataset.p2);
+          const dHot = parseFloat(btn.dataset.d);
+          loadOperatingRun(t1, t2, p1, p2, dHot);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
       document.getElementById('presetBaseline').addEventListener('click', () => {
-        document.getElementById('inputT1').value = 45.0; document.getElementById('sliderT1').value = 45.0;
-        document.getElementById('inputT2').value = 25.0; document.getElementById('sliderT2').value = 25.0;
-        document.getElementById('inputP1').value = 2.22; document.getElementById('sliderP1').value = 2.2;
-        document.getElementById('inputP2').value = 0.59; document.getElementById('sliderP2').value = 0.6;
-        setInsertionDepth(40.0);
+        loadOperatingRun(45.0, 25.0, 2.22, 0.59, 40.0);
       });
 
       document.getElementById('presetEqual').addEventListener('click', () => {

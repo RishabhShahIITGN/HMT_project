@@ -99,7 +99,9 @@ def calc_q_with_pressure(T1, T2, P1, P2, d, L=0.100, D=0.01952, t_wall=0.006, k_
 
 def solve_heat_transfer_for_d(T1, T2, P1=2.22, P2=0.59, v1=None, v2=None, d=0.040,
                               L=0.100, D=0.01952, t_wall=0.006, k_al=170.0,
-                              err_T=2.0, err_p_pct=5.0, err_d=0.0005, err_caliper=0.00002):
+                              err_T=2.0, err_p_pct=5.0, err_p_pa=None, err_d=0.0005, err_caliper=0.00002,
+                              err_k=2.0):
+    """Solve 1D conjugate fin heat transfer, conductance G, and Kline-McClintock uncertainty."""
     # If velocities not explicitly given, compute from micromanometer dynamic pressure
     air1 = get_air_properties(T1)
     air2 = get_air_properties(T2)
@@ -133,6 +135,7 @@ def solve_heat_transfer_for_d(T1, T2, P1=2.22, P2=0.59, v1=None, v2=None, d=0.04
     R1 = 1.0 / (M1 * math.tanh(m1 * d))
     R2 = 1.0 / (M2 * math.tanh(m2 * d_cold))
     R_total = R1 + R_wall + R2
+    G_conductance = 1.0 / R_total
     delta_T = T1 - T2
     q_rod = delta_T / R_total
 
@@ -148,13 +151,13 @@ def solve_heat_transfer_for_d(T1, T2, P1=2.22, P2=0.59, v1=None, v2=None, d=0.04
     # Error propagation on q (Kline-McClintock)
     delta_T1 = err_T
     delta_T2 = err_T
-    delta_P1 = (err_p_pct / 100.0) * P1
-    delta_P2 = (err_p_pct / 100.0) * P2
+    delta_P1 = err_p_pa if err_p_pa is not None else (err_p_pct / 100.0) * P1
+    delta_P2 = err_p_pa if err_p_pa is not None else (err_p_pct / 100.0) * P2
     delta_d_val = err_d
     delta_L = err_caliper
     delta_D = err_caliper
     delta_tw = err_caliper
-    delta_k = 2.0
+    delta_k = err_k
 
     param_list = [
         ('T1',  T1, delta_T1, lambda val: calc_q_with_pressure(val, T2, P1, P2, d, L, D, t_wall, k_al)),
@@ -205,6 +208,7 @@ def solve_heat_transfer_for_d(T1, T2, P1=2.22, P2=0.59, v1=None, v2=None, d=0.04
         'R2': R2,
         'R_wall': R_wall,
         'R_total': R_total,
+        'G': G_conductance,
         'd_opt_hot': d_opt_hot,
         'q_max': q_max,
         'efficiency_pct': efficiency_pct,
@@ -252,4 +256,18 @@ if __name__ == '__main__':
         pct = (q_val / res['q_max']) * 100.0
         marker = " <-- PEAK" if abs(d_test_mm - res['d_opt_hot']*1000) < 0.1 else (" <-- ACTIVE" if abs(d_test_mm - d_chosen*1000) < 0.1 else "")
         print(f"  {d_test_mm:6.1f} | {94.0 - d_test_mm:11.1f} | {r_tot:13.2f} | {q_val:9.3f} | {pct:8.1f}%{marker}")
+
+    print("\n==================================================================")
+    print(" Final Report Experimental Benchmark (hmt_project.pdf, d = 61 mm)")
+    print("==================================================================")
+    exp_res = solve_heat_transfer_for_d(
+        T1=74.0, T2=31.0, P1=0.40, P2=0.50, d=0.061,
+        err_T=2.0, err_p_pa=0.10, err_d=0.00002, err_caliper=0.00002, err_k=2.89
+    )
+    print(f"Temperatures : T1 = 74.0 °C, T2 = 31.0 °C (ΔT = 43.0 K)")
+    print(f"Manometer ΔP : ΔP1 = 0.40 Pa -> v1 = {exp_res['v1']:.3f} m/s | ΔP2 = 0.50 Pa -> v2 = {exp_res['v2']:.3f} m/s")
+    print(f"Exposures    : d_hot = 61.0 mm, d_cold = 33.0 mm")
+    print(f"Resistances  : R1 = {exp_res['R1']:.2f}, R_wall = {exp_res['R_wall']:.3f}, R2 = {exp_res['R2']:.2f} => R_tot = {exp_res['R_total']:.2f} K/W")
+    print(f"Conductance G: {exp_res['G']:.4f} W/K")
+    print(f"Heat Rate q  : {exp_res['q_rod']:.3f} +/- {exp_res['sigma_q']:.3f} W (ANSYS Fluent CHT: 1.516 W)")
 
